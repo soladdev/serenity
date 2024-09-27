@@ -57,10 +57,10 @@
   },
   "scripts": {
     "start": "NODE_OPTIONS=--openssl-legacy-provider craco start",
-    "build": "NODE_OPTIONS=--openssl-legacy-provider craco --max_old_space_size=4096 build",
+    "build": "NODE_OPTIONS=--openssl-legacy-provider craco --max_old_space_size=4096 build --noEmit",
     "serve": "serve -s build -l 4000",
-    "build-ci": "DISABLE_ESLINT_PLUGIN=true GENERATE_SOURCEMAP=false craco --max_old_space_size=4096 build",
-    "build-prod": "GENERATE_SOURCEMAP=false craco --max_old_space_size=4096 build",
+    "build-ci": "DISABLE_ESLINT_PLUGIN=true GENERATE_SOURCEMAP=false craco --max_old_space_size=4096 build --noEmit",
+    "build-prod": "GENERATE_SOURCEMAP=false craco --max_old_space_size=4096 build --noEmit",
     "test": "craco test",
     "eject": "craco eject",
     "prepare": "husky install"

@@ -25,10 +25,6 @@
     "noEmit": true,
     "jsx": "react"
   },
-  "include": [
-    "src"
-  ],
-  "files": [
-    "src/typings.d.ts"
-  ]
+  "include": ["src"],
+  "files": ["src/typings.d.ts"]
 }
