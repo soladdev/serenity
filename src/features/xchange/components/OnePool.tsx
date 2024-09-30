@@ -1,6 +1,5 @@
 import React, { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useToasts } from 'react-toast-notifications';
 import Ethereum from '@api/etheriumWeb3';
 import { ModalShadowLayer } from '@features/avatars/components/avatarsPopup/avatarsPopup.styles';
 import { LandPlotCollapseButtonWrapper } from '@features/lands/styles/landPlot.styles';
@@ -89,7 +88,6 @@ export const OnePool: React.FC<Props> = ({
   const [slpBalance, setSlpBalance] = React.useState<number>(-1);
   const [toStake, setToStake] = React.useState<number>(0);
   const [toUnstake, setToUnstake] = React.useState<number>(0);
-  const { addToast } = useToasts();
   const [pendingTimer, setPendingTimer] = React.useState<NodeJS.Timeout>();
   const [pendingColony, setPendingColony] = React.useState<number>(-1);
   const [tvl, setTvl] = React.useState<string>('...');
@@ -229,7 +227,7 @@ export const OnePool: React.FC<Props> = ({
         )
         .send({ from: address }),
       {
-        addToast,
+        // addToast,
         eventName: `Approve for ${NETWORK_DATA.MINING_POOLS[miningIndex].lpTicker}`,
         chainData,
         onConfirm: () => setAllowed('allowed'),
@@ -237,7 +235,7 @@ export const OnePool: React.FC<Props> = ({
         onPending: () => setAllowed('pending')
       }
     );
-  }, [getSLP, miningIndex, address, addToast, chainData]);
+  }, [getSLP, miningIndex, address, chainData]);
 
   const stake = React.useCallback(
     async (amount: number | string) => {
@@ -254,7 +252,7 @@ export const OnePool: React.FC<Props> = ({
           : new BN((1e18 * valueToSet).toFixed(0));
 
       txWrapper(getLM().methods.deposit(_amount).send({ from: address }), {
-        addToast,
+        // addToast,
         eventName: `Stake ${amount} ${NETWORK_DATA.MINING_POOLS[miningIndex].lpTicker}`,
         chainData,
         onConfirm() {
@@ -278,7 +276,7 @@ export const OnePool: React.FC<Props> = ({
         }
       });
     },
-    [addToast, chainData, getLM, miningIndex, multiplier]
+    [chainData, getLM, miningIndex, multiplier]
   );
 
   const unstake = React.useCallback(
@@ -298,7 +296,7 @@ export const OnePool: React.FC<Props> = ({
             )
           : new BN((1e18 * amountValue).toFixed(0));
       txWrapper(getLM().methods.withdraw(_amount).send({ from: address }), {
-        addToast,
+        // addToast,
         eventName:
           amount === 0
             ? 'Claim from Liquidity Mining'
@@ -332,7 +330,7 @@ export const OnePool: React.FC<Props> = ({
         }
       });
     },
-    [addToast, chainData, getLM, miningIndex, onCLNYBalanceUpdate, multiplier]
+    [chainData, getLM, miningIndex, onCLNYBalanceUpdate, multiplier]
   );
 
   const onUnstakeInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {

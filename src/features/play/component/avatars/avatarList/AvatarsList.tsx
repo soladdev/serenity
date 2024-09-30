@@ -8,7 +8,6 @@ import React, {
 } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import Select from 'react-select';
-import { useToasts } from 'react-toast-notifications';
 import QuestsBackend from '@api/questsBackend';
 import useCryoChambers from '@features/cryochambers/hooks/useCryoChambers';
 import { PROFESSION_RARITY } from '@features/global/constants';
@@ -104,7 +103,6 @@ export const AvatarsList = ({
   const { cryoManager, gameManager } = useContracts();
   const { tokens } = useBalance();
   const { address } = usePersonalInfo();
-  const { addToast } = useToasts();
   const dispatch = useDispatch();
   const { isAvatarsMintingAvailable, isMissionsAvailable } = useFlags();
   const [isInitialLoad, setInitialLoad] = useState(
@@ -177,13 +175,13 @@ export const AvatarsList = ({
         if (
           parseInt(cryoChamberInfo?.energy ?? '0') <= selectedToFreeze.length
         ) {
-          addToast('Energy limit reached', { appearance: 'error' });
+          // addToast('Energy limit reached', { appearance: 'error' });
         } else {
           setToFreeze((frozen) => [...frozen, token]);
         }
       }
     },
-    [addToast, cryoChamberInfo?.energy, selectedToFreeze]
+    [cryoChamberInfo?.energy, selectedToFreeze]
   );
 
   const onCardSelect = useCallback(

@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { connect, useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { useToasts } from 'react-toast-notifications';
 import MiningQuestApi from '@api/miningQuestApi';
 import QuestsBackend from '@api/questsBackend';
 import { useAvatars } from '@avatars/hooks/useAvatars';
@@ -20,7 +19,6 @@ import { Game } from 'phaser';
 const MiningMission = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { addToast } = useToasts();
 
   const location = useLocation();
   const { address } = usePersonalInfo();
@@ -40,7 +38,7 @@ const MiningMission = () => {
         });
 
         if (!data.success) {
-          addToast('Error. Try again later.', { appearance: 'error' });
+          // addToast('Error. Try again later.', { appearance: 'error' });
           return navigate('/play/0');
         }
 

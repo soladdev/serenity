@@ -107,7 +107,9 @@ class MiningQuestApi {
       return { flag: true };
     } else {
       // @ts-ignore
-      const checkDifferentTime = JSON.parse(MiningQuestApi.getActiveSignature());
+      const checkDifferentTime = JSON.parse(
+        MiningQuestApi.getActiveSignature()
+      );
       const { date, time, signature, dataSignMsg } =
         checkDifferentTime.activeSignatureTime;
       const nowDate: string =
@@ -173,7 +175,9 @@ class MiningQuestApi {
       mixpanel.track('Mining mission signature received', { address });
       if (MiningQuestApi.getActiveSignature() !== null) {
         // @ts-ignore
-        const _activeSignature = JSON.parse(MiningQuestApi.getActiveSignature());
+        const _activeSignature = JSON.parse(
+          MiningQuestApi.getActiveSignature()
+        );
         return {
           signature: _activeSignature.activeSignatureTime.signature,
           messageKey: _activeSignature.activeSignatureTime.dataSignMsg
@@ -191,8 +195,8 @@ class MiningQuestApi {
     callback
   }: { callback?: () => void } & Partial<CommonMiningAPIPayloadType> &
     CommonSignaturePayloadType): Promise<Partial<StartRouteResponseType> | void> => {
-      MiningQuestApi.landId = landId;
-      MiningQuestApi.avatarId = avatarId;
+    MiningQuestApi.landId = landId;
+    MiningQuestApi.avatarId = avatarId;
     try {
       const signatureData = await MiningQuestApi.getInitialSignature({
         landId,
@@ -505,7 +509,7 @@ class MiningQuestApi {
         .send({ from: window.address }),
       {
         // @ts-ignore
-        addToast: window.toast,
+        // addToast: window.toast,
         eventName: 'Mission reward claiming',
         chainData: CURRENT_CHAIN,
         onFail() {

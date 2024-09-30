@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { useToasts } from 'react-toast-notifications';
 import { copyTextToClipboard } from '@features/globus/utils/methods';
 import { UserModal } from '@features/profile/components/userModal/userModal';
 import { CHAIN_TABS, USER_TABS } from '@features/profile/constants';
@@ -41,7 +40,6 @@ import {
 } from './userInfo.styles';
 
 export const UserInfo = () => {
-  const { addToast } = useToasts();
   const { address } = usePersonalInfo();
   const [currentTab, setCurrentTab] = useState<number>(0);
   const [chainTab, setChainTab] = useState(['Harmony', 0]);
@@ -282,9 +280,9 @@ export const UserInfo = () => {
                   onClick={() => {
                     if (discordName.length > 0) {
                       copyTextToClipboard(discordName).then(() => {
-                        addToast('Discord user id copied!', {
-                          appearance: 'success'
-                        });
+                        // addToast('Discord user id copied!', {
+                        //   appearance: 'success'
+                        // });
                       });
                     }
                   }}

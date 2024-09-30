@@ -1,6 +1,5 @@
 import { useCallback, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useToasts } from 'react-toast-notifications';
 import { trackUserEvent } from '@global/utils/analytics';
 import { formatRequestWrapperPayload } from '@global/utils/gas';
 import { txWrapper } from '@global/utils/tx-wrapper';
@@ -22,7 +21,6 @@ import useMetamask from '@features/global/hooks/useMetamask';
 
 const useCryoChambers = () => {
   const dispatch = useDispatch();
-  const { addToast } = useToasts();
   const { makeCallRequest } = useMetamask();
   const address = useSelector(addressSelector) ?? window.address;
   const userAvatars = useSelector(userAvatarsSelector) ?? [];
@@ -50,7 +48,7 @@ const useCryoChambers = () => {
     const payload = await formatRequestWrapperPayload(address);
     setIsBuyProcess(true);
     txWrapper(window.GM.methods.purchaseCryochamber().send({ ...payload }), {
-      addToast,
+      // addToast,
       eventName: 'Purchase cryochamber',
       chainData: CURRENT_CHAIN,
       onConfirm: async () => {
@@ -65,7 +63,7 @@ const useCryoChambers = () => {
       },
       onPending: () => {}
     });
-  }, [addToast, getChambersInfo]);
+  }, [getChambersInfo]);
 
   const buyCryochamberEnergy = useCallback(
     async (amount: string | number) => {
@@ -76,7 +74,7 @@ const useCryoChambers = () => {
           .purchaseCryochamberEnergy(amount)
           .send({ ...payload }),
         {
-          addToast,
+          // addToast,
           eventName: 'Buy cryochamber energy',
           chainData: CURRENT_CHAIN,
           onConfirm: async () => {
@@ -91,7 +89,7 @@ const useCryoChambers = () => {
         }
       );
     },
-    [addToast, getChambersInfo]
+    [getChambersInfo]
   );
 
   const getFrozenItems = useCallback(
@@ -127,7 +125,7 @@ const useCryoChambers = () => {
       txWrapper(
         window.CH.methods.putAvatarsInCryochamber(avas).send({ ...payload }),
         {
-          addToast,
+          // addToast,
           eventName: 'Set avatars to cryochamber',
           chainData: CURRENT_CHAIN,
           onConfirm: async () => {
@@ -149,7 +147,7 @@ const useCryoChambers = () => {
         }
       );
     },
-    [addToast, getChambersInfo, getExpectedXPBonus, getFrozenItems, userAvatars]
+    [getChambersInfo, getExpectedXPBonus, getFrozenItems, userAvatars]
   );
 
   return {

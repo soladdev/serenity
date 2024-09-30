@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useToasts } from 'react-toast-notifications';
 import { freeReserve } from '@features/globus/utils/reserveHelper';
 import { WHITE } from '@global/styles/variables';
 import { EMPTY_ADDRESS } from '@global/utils/etc';
@@ -90,7 +89,6 @@ export const CartContent = ({ itemsCount }: { itemsCount: number }) => {
   const cartItems = useSelector(cartItemsSelector) ?? [];
   const isClaiming = useSelector(cartClaimingSelector) ?? false;
   const dispatch = useDispatch();
-  const { addToast } = useToasts();
   const gm = useSelector(userGameManagerSelector);
   const { makeCallRequest } = useMetamask();
 
@@ -108,7 +106,7 @@ export const CartContent = ({ itemsCount }: { itemsCount: number }) => {
       });
       setFinalPrice((parseInt(value ?? '0') * 1e-18).toFixed(2));
     })();
-  }, [addToast, gm, itemsCount]);
+  }, [gm, itemsCount]);
 
   const buttonAdditionalStyles = {
     fontSize: '12px',

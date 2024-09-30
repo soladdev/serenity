@@ -1,6 +1,5 @@
 import React from 'react';
 import isDev from 'react-is-dev';
-import { useToasts } from 'react-toast-notifications';
 import useFlags from '@global/hooks/useFlags';
 import { METAMASK_EVENTS, MetamaskWrapperType } from '@global/types';
 import { logDevInfo } from '@global/utils/analytics';
@@ -9,7 +8,6 @@ import { callWrapper, txWrapper } from '@global/utils/tx-wrapper';
 import { CURRENT_CHAIN } from '@root/settings/chains';
 
 const useMetamask = () => {
-  const { addToast } = useToasts();
   const { networkConfig } = useFlags();
   const useIsDev = isDev(React);
 
@@ -28,7 +26,7 @@ const useMetamask = () => {
         params: [...params],
         from: address,
         type: CURRENT_CHAIN.x2,
-        addToast,
+        // addToast,
         errorText: errorText ?? `Error with ${networkConfig.CHAIN} chain`,
         onFail: onError
       });
@@ -74,7 +72,7 @@ const useMetamask = () => {
         ...transactionOptions
       }),
       {
-        addToast,
+        // addToast,
         eventName: eventName ?? `${method} Event`,
         onFail: onError,
         onConfirm: onSuccess,

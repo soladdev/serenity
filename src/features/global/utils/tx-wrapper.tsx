@@ -25,10 +25,10 @@ export const callWrapper = async function <T = string | BN>(
     onFail?: () => void | Promise<void>;
     errorText?: string;
     // нужно только если есть errorText
-    addToast?: (
-      data: string | React.ReactNode,
-      params: Record<string, string>
-    ) => void;
+    // addToast?: (
+    //   data: string | React.ReactNode,
+    //   params: Record<string, string>
+    // ) => void;
     overrideDefault?: T;
   }
 ): Promise<T | undefined> {
@@ -39,7 +39,6 @@ export const callWrapper = async function <T = string | BN>(
     type,
     onFail,
     errorText,
-    addToast,
     overrideDefault
   } = data;
   for (let i = 0; i < 4; i++) {
@@ -54,7 +53,7 @@ export const callWrapper = async function <T = string | BN>(
 
   await onFail?.(); // проглотим потенциальную ошибку в onFail
   if (errorText && addToast) {
-    addToast(errorText, { appearance: 'error' });
+    // addToast(errorText, { appearance: 'error' });
   }
   return overrideDefault;
 };
@@ -66,37 +65,37 @@ export const txWrapper = (
     onConfirm?: (data: Contract) => void;
     onFail?: (error: string) => void;
     eventName: string;
-    addToast: (
-      data: string | React.ReactNode,
-      params: Record<string, string>
-    ) => void;
+    // addToast: (
+    //   data: string | React.ReactNode,
+    //   params: Record<string, string>
+    // ) => void;
     success?: string;
     pending?: string;
     chainData: ChainData;
   }
 ) => {
-  const { onPending, onConfirm, onFail, eventName, addToast } = params;
+  const { onPending, onConfirm, onFail, eventName } = params;
   let errorFired = false;
   tx.on('transactionHash', (hash: string) => {
-    addToast(
-      <>
-        [PENDING] {params.pending ?? eventName}{' '}
-        <a
-          href={params.chainData.explorer + '/tx/' + hash}
-          target="_blank"
-          rel="noreferrer"
-        >
-          see on {params.chainData.name}
-        </a>
-      </>,
-      { appearance: 'info' }
-    );
+    // addToast(
+    //   <>
+    //     [PENDING] {params.pending ?? eventName}{' '}
+    //     <a
+    //       href={params.chainData.explorer + '/tx/' + hash}
+    //       target="_blank"
+    //       rel="noreferrer"
+    //     >
+    //       see on {params.chainData.name}
+    //     </a>
+    //   </>,
+    //   { appearance: 'info' }
+    // );
     onPending?.(hash);
   });
   tx.then((data) => {
-    addToast(params.success ?? `[SUCCESS] ${eventName}`, {
-      appearance: 'success'
-    });
+    // addToast(params.success ?? `[SUCCESS] ${eventName}`, {
+    //   appearance: 'success'
+    // });
     onConfirm?.(data);
   });
   tx.catch((error: Error) => {
@@ -104,11 +103,11 @@ export const txWrapper = (
       return;
     }
     errorFired = true;
-    addToast(
-      params.success ??
-        `[ERROR] ${eventName}: ${error.message ?? error.toString()}`,
-      { appearance: 'error' }
-    );
+    // addToast(
+    //   params.success ??
+    //     `[ERROR] ${eventName}: ${error.message ?? error.toString()}`,
+    //   { appearance: 'error' }
+    // );
     onFail?.(error.message ?? error.toString());
     console.log(error);
   });
@@ -117,7 +116,7 @@ export const txWrapper = (
       return;
     }
     errorFired = true;
-    addToast(params.success ?? `[ERROR] ${eventName}`, { appearance: 'error' });
+    // addToast(params.success ?? `[ERROR] ${eventName}`, { appearance: 'error' });
     onFail?.('Tx failed');
     console.log(err);
   });

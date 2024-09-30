@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useToasts } from 'react-toast-notifications';
 import { lats, longs } from '@features/globus/constants';
 import {
   PartedMarsMainWrapper,
@@ -64,7 +63,6 @@ export const OpenGlobus = ({ height, allTokens, myTokens }: Props) => {
   const allTokensSet = React.useRef<Set<number>>(new Set());
   const onePlotFee = React.useRef<number>(0);
   const gm = useSelector(userGameManagerSelector);
-  const { addToast } = useToasts();
   const address = useSelector(addressSelector);
   const isCartOpened = useSelector(cartStateSelector);
   const isMyLandsOpened = useSelector(isMyLandSelector);
@@ -102,7 +100,7 @@ export const OpenGlobus = ({ height, allTokens, myTokens }: Props) => {
       onePlotFee.current =
         Math.floor(parseInt(value?.toString() ?? '0') * 1e-18 * 100) / 100;
     });
-  }, [gm, address, addToast]);
+  }, [gm, address]);
 
   const addCartEntity = React.useCallback(
     (token: number, color = 'rgba(60,0,60,0.5)'): entity.Entity | null => {
@@ -245,9 +243,9 @@ export const OpenGlobus = ({ height, allTokens, myTokens }: Props) => {
   window.addToCart = React.useCallback(
     (token: number, sender: unknown) => {
       if (cartItems?.length >= 10) {
-        addToast('Maximum land plots in the cart reached', {
-          appearance: 'error'
-        });
+        // addToast('Maximum land plots in the cart reached', {
+        //   appearance: 'error'
+        // });
         return;
       }
 
@@ -265,7 +263,7 @@ export const OpenGlobus = ({ height, allTokens, myTokens }: Props) => {
           }
         })
         .catch(() => {
-          addToast('Reservation error', { appearance: 'error' });
+          // addToast('Reservation error', { appearance: 'error' });
         });
 
       (sender as HTMLElement).onclick = () =>
@@ -273,7 +271,7 @@ export const OpenGlobus = ({ height, allTokens, myTokens }: Props) => {
         window?.goToCart(sender);
       (sender as HTMLElement).innerText = 'Go to cart';
     },
-    [cartItems?.length, dispatch, addToast]
+    [cartItems?.length, dispatch]
   );
 
   React.useEffect(() => {

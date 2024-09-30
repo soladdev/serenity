@@ -1,6 +1,5 @@
 import { useCallback, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useToasts } from 'react-toast-notifications';
 import { trackUserEvent } from '@global/utils/analytics';
 import { callWrapper, txWrapper } from '@global/utils/tx-wrapper';
 import { CURRENT_CHAIN } from '@root//settings/chains';
@@ -24,7 +23,6 @@ export const useRevshare = () => {
   const [isPending, setIsPending] = useState<boolean>(false);
   const personalRevshare = useSelector(personalRevshareSelector) ?? '...';
   const missionLandRevshare = useSelector(missionLandRevshareSelector);
-  const { addToast } = useToasts();
 
   const getPersonalRevshare = useCallback(() => {
     if (!address || !NETWORK_DATA.REVSHARE) return;
@@ -34,7 +32,7 @@ export const useRevshare = () => {
       from: address,
       type: CURRENT_CHAIN.x2,
       onFail() {
-        addToast('Personal revshare fetch failed', { appearance: 'error' });
+        // addToast('Personal revshare fetch failed', { appearance: 'error' });
         mixpanel.track('Personal revshare fetch failed');
         console.log('Personal revshare fetch failed');
       }
@@ -52,7 +50,7 @@ export const useRevshare = () => {
         from: address,
         type: CURRENT_CHAIN.x2,
         onFail() {
-          addToast('Land revshare fetch failed', { appearance: 'error' });
+          // addToast('Land revshare fetch failed', { appearance: 'error' });
           mixpanel.track('Land revshare fetch failed');
         }
       }).then((result) => {
@@ -71,7 +69,7 @@ export const useRevshare = () => {
       trackUserEvent('Rev share clicked', { address });
 
       txWrapper(mm.methods.setAccountRevshare(value).send({ from: address }), {
-        addToast,
+        // addToast,
         eventName: 'Set personal revshare value',
         chainData: CURRENT_CHAIN,
         onConfirm: () => {

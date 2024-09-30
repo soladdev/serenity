@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation } from 'react-router-dom';
-import { useToasts } from 'react-toast-notifications';
 import { transformReferralAddress } from '@features/revshare/utils/referralProgram';
 import { ADD_ETH_REQUEST_PAYLOAD } from '@global/constants';
 import { useBalance } from '@global/hooks/useBalance';
@@ -72,7 +71,6 @@ const usePersonalInfo = (withInitialize = false) => {
   // UTILS
   const dispatch = useDispatch();
   const location = useLocation();
-  const { addToast, removeToast } = useToasts();
 
   // FEATURES
   const { initializeContracts } = useContracts();
@@ -175,7 +173,7 @@ const usePersonalInfo = (withInitialize = false) => {
       try {
         chainId = await web3.current.eth.getChainId();
       } catch (error) {
-        addToast(error.message, { appearance: 'error' });
+        // addToast(error.message, { appearance: 'error' });
         return;
       }
       trackGoogleAnalyticsEvent('chain.connecting', { id: chainId });
@@ -251,7 +249,6 @@ const usePersonalInfo = (withInitialize = false) => {
       });
     },
     [
-      addToast,
       disconnect,
       getAccountAssets,
       addressRef.current,
@@ -295,7 +292,7 @@ const usePersonalInfo = (withInitialize = false) => {
           params: [{ chainId }]
         });
         if (toastData.id !== '') {
-          removeToast(toastData.id);
+          // removeToast(toastData.id);
           toastData.id = '';
         }
         await connect('injected');
@@ -312,39 +309,40 @@ const usePersonalInfo = (withInitialize = false) => {
               params: [ADD_ETH_REQUEST_PAYLOAD(chainId)]
             });
             if (toastData.id !== '') {
-              removeToast(toastData.id);
+              // removeToast(toastData.id);
               toastData.id = '';
             }
             await connect('injected');
           } catch (error) {
-            addToast(error?.message ?? 'Switch error', { appearance: 'error' });
+            // addToast(error?.message ?? 'Switch error', { appearance: 'error' });
           }
         }
       }
-    } else addToast('Metamask not found', { appearance: 'error' });
+    } else {//addToast('Metamask not found', { appearance: 'error' });
+      }
   }, []);
 
   const showWrongChain = React.useCallback(() => {
     if (toastData.id !== '') {
       return;
     }
-    addToast(
-      wrongChainToast(() => {
-        trackUserEvent('Switch chain clicked');
-        return switchNetwork(toastData);
-      }),
-      {
-        appearance: 'info',
-        autoDismiss: false,
-        onDismiss: () => {
-          toastData.id = '';
-        }
-      },
-      (id: string) => {
-        toastData.id = id;
-      }
-    );
-  }, []);
+  //   addToast(
+  //     wrongChainToast(() => {
+  //       trackUserEvent('Switch chain clicked');
+  //       return switchNetwork(toastData);
+  //     }),
+  //     {
+  //       appearance: 'info',
+  //       autoDismiss: false,
+  //       onDismiss: () => {
+  //         toastData.id = '';
+  //       }
+  //     },
+  //     (id: string) => {
+  //       toastData.id = id;
+  //     }
+  //   );
+  // }, []);
 
   React.useEffect(() => {
     (async () => {
@@ -355,7 +353,7 @@ const usePersonalInfo = (withInitialize = false) => {
   }, [connect]);
 
   window.connect = connect;
-  window.toast = addToast;
+  // window.toast = addToast;
   window.logEvent = (name: string, payload: Record<string, any>) =>
     trackUserEvent(name, payload);
 

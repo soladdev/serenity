@@ -8,7 +8,6 @@ import React, {
 } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
-import { useToasts } from 'react-toast-notifications';
 import QuestsBackend from '@api/questsBackend';
 import { useAvatars } from '@avatars/hooks/useAvatars';
 import useAvatarsMeta from '@avatars/hooks/useAvatarsMeta';
@@ -78,7 +77,6 @@ type AvatarsPopupProps = {
 export const AvatarsPopup = ({ onBalanceUpdate }: AvatarsPopupProps) => {
   const dispatch = useDispatch();
   const navigator = useNavigate();
-  const { addToast } = useToasts();
 
   const isMinting = useSelector(isAvatarsMinting);
   const address = useSelector(addressSelector);
@@ -143,9 +141,9 @@ export const AvatarsPopup = ({ onBalanceUpdate }: AvatarsPopupProps) => {
     try {
       const isAble = await isAbleToMint();
       if (!isAble) {
-        addToast(`Minting limit reached`, {
-          appearance: 'error'
-        });
+        // addToast(`Minting limit reached`, {
+        //   appearance: 'error'
+        // });
         dispatch(setAvatarMinting(false));
         return;
       }

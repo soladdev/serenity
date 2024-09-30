@@ -1,5 +1,4 @@
 import { useDispatch, useSelector } from 'react-redux';
-import { useToasts } from 'react-toast-notifications';
 import useContracts from '@global/hooks/useContracts';
 import useMetamask from '@global/hooks/useMetamask';
 import usePersonalInfo from '@global/hooks/usePersonalInfo';
@@ -20,7 +19,6 @@ import {
 
 const useLootboxes = () => {
   const dispatch = useDispatch();
-  const { addToast } = useToasts();
   const isPopupActive = useSelector(lootboxPopupStateSelector);
   const userLootboxes = useSelector(userLootboxesListSelector);
   const selectedCollectionItem = useSelector(collectionItemToDisplaySelector);
@@ -64,9 +62,10 @@ const useLootboxes = () => {
       onError: () => {},
       onSuccess: (price) => {
         if (!price.valid) {
-          return addToast('Oracle not available, CLNY price fetch failed', {
-            appearance: 'error'
-          });
+          return 
+          // addToast('Oracle not available, CLNY price fetch failed', {
+          //   appearance: 'error'
+          // });
         }
         callback?.(price);
       }

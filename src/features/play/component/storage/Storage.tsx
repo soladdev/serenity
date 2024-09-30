@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useToasts } from 'react-toast-notifications';
 import { useGears } from '@features/gear/hooks/useGears';
 import { Loader } from '@features/global/components/loader/loader';
 import useLootboxes from '@features/lootboxes/hooks/useLootboxes';
@@ -26,7 +25,6 @@ import {
 const Storage = () => {
   // UTILS
   const dispatch = useDispatch();
-  const { addToast } = useToasts();
   const { isLootboxesAvailable } = useFlags();
   const loader = useSelector(collectionLoader);
 
@@ -47,7 +45,7 @@ const Storage = () => {
     } else {
       setIsLoaded(true);
     }
-  }, [addToast, dispatch, setIsLoaded, isInitialized]);
+  }, [dispatch, setIsLoaded, isInitialized]);
 
   let title = `Your storage: ${
     isLoaded && !loader

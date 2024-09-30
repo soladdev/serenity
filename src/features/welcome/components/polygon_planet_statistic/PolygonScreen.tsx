@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { useToasts } from 'react-toast-notifications';
 import { fromWeiValue } from '@features/global/utils/fromWei';
 import PolygonBackend from '@root/api/polygonBackend';
 import { Cristal } from '@root/images/icons/Cristal';
@@ -20,7 +19,6 @@ import {
 } from './polygonScreen.styles';
 
 export const PolygonScreen = () => {
-  const { addToast } = useToasts();
   const [plotsInfo, setPlotsInfo] = useState({
     available: '...',
     claimed: '...'
@@ -41,7 +39,7 @@ export const PolygonScreen = () => {
         setStats(statsData);
         setPlotsInfo(landData);
       } catch (err) {
-        addToast('Stats fetching failed', { appearance: 'error' });
+        // addToast('Stats fetching failed', { appearance: 'error' });
         setStats({ burned: '0', avg: '0', minted: '0', max: '0' });
         setPlotsInfo({ available: '...', claimed: '...' });
       }

@@ -43,7 +43,7 @@ const PopupFeesSection: React.FC<Props> = ({
     if (!fee && !occupied) {
       callWrapper<string | BN>(gm, {
         method: 'getFee',
-        addToast: () => {},
+        // addToast: () => {},
         errorText: 'Fail getting claiming fees',
         params: [1, localStorage.getItem('referralAddress') ?? EMPTY_ADDRESS],
         from: address,

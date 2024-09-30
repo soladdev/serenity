@@ -7,7 +7,6 @@ import React, {
 } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
-import { useToasts } from 'react-toast-notifications';
 import TypeAnimation from 'react-type-animation';
 import Ethereum from '@api/etheriumWeb3';
 import QuestsBackend from '@api/questsBackend';
@@ -61,7 +60,6 @@ export const DecryptScreen = () => {
   const { words, textLinesCount, lettersPerLine, history } = useDecrypt();
   const params = useParams();
   const navigator = useNavigate();
-  const { addToast } = useToasts();
   const { id: landId = '' } = params;
   const [activeSignature, setActiveSignature] = useState<{
     sign: string;
@@ -81,9 +79,9 @@ export const DecryptScreen = () => {
   const failCallback = async (text: string, isRedirect: boolean = true) => {
     mixpanel.track('Decrypt mission failed', { address });
 
-    addToast(text, {
-      appearance: 'error'
-    });
+    // addToast(text, {
+    //   appearance: 'error'
+    // });
     isRedirect && setTimeout(() => navigator('/'), 2500);
     dispatch(changeQuestStep(FLOW_STEPS.selectScreen));
 
@@ -266,9 +264,9 @@ export const DecryptScreen = () => {
                     const attemptsToSet = attempts > 0 ? attempts - 1 : 0;
                     if (attemptsToSet === 0 && activeSignature) {
                       isFailed.current = true;
-                      addToast('Decrypt mission failed, please try again', {
-                        appearance: 'error'
-                      });
+                      // addToast('Decrypt mission failed, please try again', {
+                      //   appearance: 'error'
+                      // });
                       mixpanel.track(
                         'Decrypt mission failed, attempts are over',
                         { address }

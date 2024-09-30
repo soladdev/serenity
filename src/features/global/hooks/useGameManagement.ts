@@ -1,5 +1,4 @@
 import { useDispatch, useSelector } from 'react-redux';
-import { useToasts } from 'react-toast-notifications';
 import QuestsBackend from '@api/questsBackend';
 import { trackUserEvent } from '@global/utils/analytics';
 import { formatRequestWrapperPayload } from '@global/utils/gas';
@@ -31,7 +30,6 @@ import useMetamask from './useMetamask';
 
 const useGameManagement = () => {
   const dispatch = useDispatch();
-  const { addToast } = useToasts();
 
   const { makeCallRequest } = useMetamask();
 
@@ -103,7 +101,7 @@ const useGameManagement = () => {
     trackUserEvent(`${free ? 'Move' : 'Place'} ${objType} clicked`);
 
     txWrapper(window.GM.methods[method](...args).send(payload), {
-      addToast,
+      // addToast,
       eventName: `${!free ? 'Replacing' : 'Placing'} ${objType}`,
       chainData: CURRENT_CHAIN,
       onConfirm: async () => {

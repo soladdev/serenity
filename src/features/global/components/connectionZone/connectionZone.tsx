@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useToasts } from 'react-toast-notifications';
 import useMediaQuery from '@features/global/hooks/useMediaQuery';
 import {
   copyTextToClipboard,
@@ -57,11 +56,9 @@ export const ConnectionZone = ({
   address: string;
   onConnect: () => void;
 }) => {
-
-  const { wallet } = useWalletHook()
+  const { wallet } = useWalletHook();
   const dispatch = useDispatch();
   const popupRef = useRef<HTMLDivElement>(null);
-  const { addToast } = useToasts();
   const balance = useSelector(userBalanceSelector);
   const clnyBalance = useSelector(clnyBalanceSelector);
   const showConnectionPopup = useSelector(isConnectionPopupSelector);
@@ -122,13 +119,12 @@ export const ConnectionZone = ({
           <WalletMultiButton />
           <WalletDisconnectButton />
         </div>
-         <Button
+        <Button
           text="Connect wallet"
           variant="common"
           onClick={() => onConnect()}
         />
       </div>
-     
     );
   }
 
@@ -217,15 +213,15 @@ export const ConnectionZone = ({
                     event.preventDefault();
                     copyTextToClipboard(address)
                       .then(() => {
-                        addToast('Address has been copied to clipboard', {
-                          appearance: 'success'
-                        });
+                        // addToast('Address has been copied to clipboard', {
+                        //   appearance: 'success'
+                        // });
                       })
                       .catch((error) => {
                         console.error(error);
-                        addToast('Copying to clipboard has failed', {
-                          appearance: 'error'
-                        });
+                        // addToast('Copying to clipboard has failed', {
+                        //   appearance: 'error'
+                        // });
                       });
                   }}
                 >

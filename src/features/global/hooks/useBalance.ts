@@ -1,6 +1,5 @@
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useToasts } from 'react-toast-notifications';
 import { useAvatars } from '@avatars/hooks/useAvatars';
 import { freeReserve } from '@features/globus/utils/reserveHelper';
 import {
@@ -110,7 +109,6 @@ export const useBalance = () => {
 
   // UTILS
   const dispatch = useDispatch();
-  const { addToast } = useToasts();
   const softTimer = React.useRef<NodeJS.Timeout>();
 
   const updateCLNYBalance = React.useCallback(
@@ -414,9 +412,9 @@ export const useBalance = () => {
       } catch (error) {
         trackGoogleAnalyticsEvent('collect_all.error');
 
-        addToast(`${NETWORK_DATA.TOKEN_NAME} collecting error!`, {
-          appearance: TOASTS_APPEARANCE.error
-        });
+        // addToast(`${NETWORK_DATA.TOKEN_NAME} collecting error!`, {
+        //   appearance: TOASTS_APPEARANCE.error
+        // });
       }
     },
     [dispatch, fetchUserBalance, gameManager, setGameManager, tokens]

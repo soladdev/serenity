@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { useToasts } from 'react-toast-notifications';
 import PolygonBackend from '@api/polygonBackend';
 import ToggleSwitch from '@features/global/components/toggler/toggleButton';
 import { freeReserve } from '@features/globus/utils/reserveHelper';
@@ -108,7 +107,6 @@ export const LandsSidebar = () => {
 };
 
 export const NoLandsSidebarView = () => {
-  const { addToast } = useToasts();
   const { isLoadingTokens, tokens } = useBalance();
   const { isHarmonyChains } = useFlags();
   const { isInitialized } = usePersonalInfo();
@@ -130,7 +128,7 @@ export const NoLandsSidebarView = () => {
     if (isHarmonyChains) {
       return window.open(LINKS.harmony.nftKey, '_blank');
     } else {
-      addToast('You can buy new lands on the globe', { appearance: 'info' });
+      // addToast('You can buy new lands on the globe', { appearance: 'info' });
     }
   };
 

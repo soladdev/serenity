@@ -9,7 +9,6 @@ import {
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
-import { useToasts } from 'react-toast-notifications';
 import useCryoChambers from '@features/cryochambers/hooks/useCryoChambers';
 import { LootboxItem } from '@features/lootboxes/components/lootboxItem/lootboxItem';
 import useOutsideClick from '@global/hooks/useOutsideClick';
@@ -101,7 +100,6 @@ export const AvatarsSelect = () => {
 
   const { makeCallRequest } = useMetamask();
 
-  const { addToast } = useToasts();
   const [actualTab, setActualTab] = useState(TABS.avatars);
   const [isAvatarCryoSelectMode, setAvatarCryoSelectMode] = useState(false);
   const [selectedToFreeze, setToFreeze] = useState<Array<number | string>>([]);
@@ -167,7 +165,7 @@ export const AvatarsSelect = () => {
         });
       }
     }
-  }, [addToast, address, dispatch, isLootBoxTab]);
+  }, [address, dispatch, isLootBoxTab]);
 
   useOutsideClick(overlayRef, () => {
     dispatch(setAvatarEdit(''));
@@ -386,13 +384,13 @@ export const AvatarsSelect = () => {
         if (
           parseInt(cryoChamberInfo?.energy ?? '0') <= selectedToFreeze.length
         ) {
-          addToast('Energy limit reached', { appearance: 'error' });
+          // addToast('Energy limit reached', { appearance: 'error' });
         } else {
           setToFreeze((frozen) => [...frozen, token]);
         }
       }
     },
-    [addToast, cryoChamberInfo?.energy, selectedToFreeze]
+    [cryoChamberInfo?.energy, selectedToFreeze]
   );
 
   const modalContent = useMemo(() => {

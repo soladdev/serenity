@@ -3,7 +3,6 @@ import React, { useEffect, useState } from 'react';
 import { usePageVisibility } from 'react-page-visibility';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
-import { useToasts } from 'react-toast-notifications';
 import Ethereum from '@api/etheriumWeb3';
 import QuestsBackend from '@api/questsBackend';
 import { FLOW_STEPS, SUBSCREEN_STEPS } from '@features/missions/constants';
@@ -38,7 +37,6 @@ export const CodingQuest = () => {
     setAnswerSignature
   } = useQuests();
   const params = useParams();
-  const { addToast } = useToasts();
   const address = useSelector(addressSelector);
   const navigator = useNavigate();
   const selectedAvatar = useSelector(selectedAvatarSelector) ?? '';
@@ -50,9 +48,9 @@ export const CodingQuest = () => {
   const failCallback = (text: string, isRedirect: boolean = true) => {
     mixpanel.track('Coding quest failed', { address });
 
-    addToast(text, {
-      appearance: 'error'
-    });
+    // addToast(text, {
+    //   appearance: 'error'
+    // });
     isRedirect && setTimeout(() => navigator('/'), 2500);
     dispatch(changeQuestStep(FLOW_STEPS.selectScreen));
   };

@@ -6,7 +6,6 @@ import React, {
   useEffect,
   useState
 } from 'react';
-import { useToasts } from 'react-toast-notifications';
 import Ethereum from '@api/etheriumWeb3';
 import {
   ButtonSave,
@@ -56,7 +55,6 @@ export const UserModal = ({
   twitterName,
   discordName
 }: Props) => {
-  const { addToast } = useToasts();
   const { address } = usePersonalInfo();
   const [error, setError] = useState<string>('');
   const [flagNickNameError, setFlagNickNameError] = useState<boolean>(false);
@@ -134,9 +132,9 @@ export const UserModal = ({
           const jsonData = await response.json();
 
           if (jsonData?.errors || jsonData.status >= 300) {
-            addToast(`${jsonData.message}`, {
-              appearance: 'error'
-            });
+            // addToast(`${jsonData.message}`, {
+            //   appearance: 'error'
+            // });
             setActive(false);
           } else {
             setActive(false);
@@ -152,9 +150,9 @@ export const UserModal = ({
       mixpanel.track('Profile signature not received', {
         address
       });
-      addToast('Profile signature not received', {
-        appearance: 'error'
-      });
+      // addToast('Profile signature not received', {
+      //   appearance: 'error'
+      // });
       setActive(false);
     } else {
       mixpanel.track('Profile signature received', { address });
@@ -182,9 +180,9 @@ export const UserModal = ({
         const jsonData = await response.json();
 
         if (jsonData?.errors || jsonData.status >= 300) {
-          addToast(`${jsonData.message}`, {
-            appearance: 'error'
-          });
+          // addToast(`${jsonData.message}`, {
+          //   appearance: 'error'
+          // });
           setActive(false);
         } else {
           setActive(false);

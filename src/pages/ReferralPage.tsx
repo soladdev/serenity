@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
-import { useToasts } from 'react-toast-notifications';
 import { MarsNavDisconnectButton } from '@features/global/styles/app.styles';
 import { RGB_BLACK } from '@features/global/styles/variables';
 import { trackUserEvent } from '@global/utils/analytics';
@@ -291,7 +290,6 @@ const TwitterText = styled.p`
 `;
 
 export const ReferralPage = () => {
-  const { addToast } = useToasts();
   const navigate = useNavigate();
   const gm = useSelector(userGameManagerSelector) ?? window.GM;
   const [referrals, setReferrals] = useState<string | number>('...');
@@ -310,7 +308,7 @@ export const ReferralPage = () => {
       method: 'referralsCount',
       params: [address],
       from: address ?? window.address,
-      addToast,
+      // addToast,
       type: CURRENT_CHAIN.x2,
       onFail() {
         console.log('Referrals count fetch failed', address);
@@ -325,7 +323,7 @@ export const ReferralPage = () => {
       params: [address],
       from: address ?? window.address,
       type: CURRENT_CHAIN.x2,
-      addToast,
+      // addToast,
       onFail() {
         console.log('Earned count fetch failed', address);
       }
