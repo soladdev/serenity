@@ -318,31 +318,32 @@ const usePersonalInfo = (withInitialize = false) => {
           }
         }
       }
-    } else {//addToast('Metamask not found', { appearance: 'error' });
-      }
+    } else {
+      //addToast('Metamask not found', { appearance: 'error' });
+    }
   }, []);
 
   const showWrongChain = React.useCallback(() => {
     if (toastData.id !== '') {
       return;
     }
-  //   addToast(
-  //     wrongChainToast(() => {
-  //       trackUserEvent('Switch chain clicked');
-  //       return switchNetwork(toastData);
-  //     }),
-  //     {
-  //       appearance: 'info',
-  //       autoDismiss: false,
-  //       onDismiss: () => {
-  //         toastData.id = '';
-  //       }
-  //     },
-  //     (id: string) => {
-  //       toastData.id = id;
-  //     }
-  //   );
-  // }, []);
+    //   addToast(
+    //     wrongChainToast(() => {
+    //       trackUserEvent('Switch chain clicked');
+    //       return switchNetwork(toastData);
+    //     }),
+    //     {
+    //       appearance: 'info',
+    //       autoDismiss: false,
+    //       onDismiss: () => {
+    //         toastData.id = '';
+    //       }
+    //     },
+    //     (id: string) => {
+    //       toastData.id = id;
+    //     }
+    //   );
+  }, []);
 
   React.useEffect(() => {
     (async () => {

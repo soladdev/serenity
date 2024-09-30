@@ -52,7 +52,7 @@ export const callWrapper = async function <T = string | BN>(
   }
 
   await onFail?.(); // проглотим потенциальную ошибку в onFail
-  if (errorText && addToast) {
+  if (errorText) {
     // addToast(errorText, { appearance: 'error' });
   }
   return overrideDefault;
