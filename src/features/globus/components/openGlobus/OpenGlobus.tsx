@@ -14,7 +14,7 @@ import {
 import { getReserve, reserve } from '@features/globus/utils/reserveHelper';
 import { EMPTY_ADDRESS } from '@global/utils/etc';
 import {
-  entity,
+  Entity,
   Extent,
   Globe,
   layer,
@@ -47,11 +47,8 @@ interface Props {
 
 export const OpenGlobus = ({ height, allTokens, myTokens }: Props) => {
   const globe = React.useRef<Globe>();
-  const cartEntites: Map<number, entity.Entity> = React.useMemo(
-    () => new Map(),
-    []
-  );
-  const reservedEntities: Map<number, entity.Entity> = React.useMemo(
+  const cartEntites: Map<number, Entity> = React.useMemo(() => new Map(), []);
+  const reservedEntities: Map<number, Entity> = React.useMemo(
     () => new Map(),
     []
   );
@@ -103,15 +100,15 @@ export const OpenGlobus = ({ height, allTokens, myTokens }: Props) => {
   }, [gm, address]);
 
   const addCartEntity = React.useCallback(
-    (token: number, color = 'rgba(60,0,60,0.5)'): entity.Entity | null => {
+    (token: number, color = 'rgba(60,0,60,0.5)'): Entity | null => {
       const { x, y } = parseTokenNumber(token) ?? {};
       if (x === undefined || y === undefined) return null;
       const [lat1, lat2]: [number, number] = [toLat(y), toLat(y + 1)];
       const [long1, long2]: [number, number] = [toLong(x), toLong(x + 1)];
 
-      const _entity = new entity.Entity({
+      const _entity = new Entity({
         geometry: {
-          type: 'Polygon',
+          type: 'POLYGON',
           coordinates: [
             [
               [long1, lat1],
@@ -124,7 +121,7 @@ export const OpenGlobus = ({ height, allTokens, myTokens }: Props) => {
           style: {
             fillColor: color,
             lineColor: 'rgba(255,255,255,0.1)',
-            lineWidth: '3px'
+            lineWidth: 3
           }
         }
       });
@@ -164,7 +161,7 @@ export const OpenGlobus = ({ height, allTokens, myTokens }: Props) => {
     if (!allTokens || !myTokens) {
       return;
     }
-    const entities: entity.Entity[] = [];
+    const entities: Entity[] = [];
     for (const token of myTokens) {
       if (myTokensSet.current.has(+token)) {
         continue;
@@ -174,9 +171,9 @@ export const OpenGlobus = ({ height, allTokens, myTokens }: Props) => {
       const [lat1, lat2]: [number, number] = [toLat(y), toLat(y + 1)];
       const [long1, long2]: [number, number] = [toLong(x), toLong(x + 1)];
 
-      const _entity = new entity.Entity({
+      const _entity = new Entity({
         geometry: {
-          type: 'Polygon',
+          type: 'POLYGON',
           coordinates: [
             [
               [long1, lat1],
@@ -189,7 +186,7 @@ export const OpenGlobus = ({ height, allTokens, myTokens }: Props) => {
           style: {
             fillColor: 'rgba(0,255,255,0.5)',
             lineColor: 'rgba(255,255,255,0.1)',
-            lineWidth: '3px'
+            lineWidth: 3
           }
         }
       });
@@ -207,9 +204,9 @@ export const OpenGlobus = ({ height, allTokens, myTokens }: Props) => {
       const [lat1, lat2]: [number, number] = [toLat(y), toLat(y + 1)];
       const [long1, long2]: [number, number] = [toLong(x), toLong(x + 1)];
 
-      const _entity = new entity.Entity({
+      const _entity = new Entity({
         geometry: {
-          type: 'Polygon',
+          type: 'POLYGON',
           coordinates: [
             [
               [long1, lat1],
@@ -222,7 +219,7 @@ export const OpenGlobus = ({ height, allTokens, myTokens }: Props) => {
           style: {
             fillColor: 'rgba(255,0,255,0.5)',
             lineColor: 'rgba(255,255,255,0.1)',
-            lineWidth: '3px'
+            lineWidth: 3
           }
         }
       });
@@ -287,7 +284,7 @@ export const OpenGlobus = ({ height, allTokens, myTokens }: Props) => {
         cartEntites.delete(item);
       }
     }
-    const entitiesToAdd: entity.Entity[] = [];
+    const entitiesToAdd: Entity[] = [];
     for (const item of Array.from(currentSet)) {
       if (!cartEntites.has(item)) {
         const entity = addCartEntity(item);
@@ -311,7 +308,7 @@ export const OpenGlobus = ({ height, allTokens, myTokens }: Props) => {
     []
   ));
 
-  let lastEntity = React.useRef<entity.Entity>();
+  let lastEntity = React.useRef<Entity>();
   let currentToken = React.useRef<number>();
   const setCurrentTokenNumber = React.useCallback(
     (tokenNumber: number | null) => {
@@ -326,9 +323,9 @@ export const OpenGlobus = ({ height, allTokens, myTokens }: Props) => {
         if (lastEntity.current) {
           tokensLayer.current!.removeEntity(lastEntity.current);
         }
-        lastEntity.current = new entity.Entity({
+        lastEntity.current = new Entity({
           geometry: {
-            type: 'Polygon',
+            type: 'POLYGON',
             coordinates: [
               [
                 [long1, lat1],
@@ -341,7 +338,7 @@ export const OpenGlobus = ({ height, allTokens, myTokens }: Props) => {
             style: {
               fillColor: 'rgba(255,0,0,0.5)',
               lineColor: 'rgba(255,255,255,0.1)',
-              lineWidth: '3px'
+              lineWidth: 3
             }
           }
         });
