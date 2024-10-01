@@ -1,10 +1,10 @@
 import React, { Fragment } from 'react';
 import ReactDOM from 'react-dom';
 import { Provider } from 'react-redux';
-import * as buffer from "buffer";
+import * as buffer from 'buffer';
 (window as any).Buffer = buffer.Buffer;
 
-
+import { ToastProvider } from 'react-toast-notifications';
 import { Music } from '@features/global/components/musics/Music';
 import { store } from '@redux/store';
 import GlobalStyle from '@root/features/global/styles/global.styles';
@@ -20,15 +20,14 @@ mixpanel.init(process.env.REACT_APP_MIXPANEL_TOKEN ?? '', { debug: true });
 mixpanel.track('App initialized');
 
 ReactDOM.render(
-    <Provider store={store}>
-      <Fragment>
-          <SolWalletProvider>
-            <AppRouter />
-          </SolWalletProvider>
-       
-        <GlobalStyle />
-        <Music />
-      </Fragment>
-    </Provider>,
+  <Provider store={store}>
+    <Fragment>
+      <SolWalletProvider>
+        <AppRouter />
+      </SolWalletProvider>
+      <GlobalStyle />
+      <Music />
+    </Fragment>
+  </Provider>,
   document.getElementById(ROOT_ID)
 );

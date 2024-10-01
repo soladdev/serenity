@@ -8,6 +8,12 @@ const MainAppContainer = styled.div`
   position: relative;
 `;
 
+const WalletButtonGroup = styled.div`
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+`;
+
 const MarsNavConnectedModal = styled.div`
   width: 388px;
   height: 133px;
@@ -393,6 +399,7 @@ const MobileTableWalletBlock = styled.div`
 
 export {
   BlockButton,
+  WalletButtonGroup,
   commonFlexColumn,
   commonFlexLine,
   GamePageBackButton,
