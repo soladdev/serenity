@@ -162,7 +162,7 @@ const MissionsCounterWrapper = styled.div<{
 `;
 
 const MissionsSpan = styled.span<{ pl?: string }>`
-  padding-left: ${({ pl }) => `${pl}` ?? ''};
+  padding-left: ${({ pl }) => `${pl}`};
 `;
 
 const AvatarStatsTopPanel = styled.div<{
@@ -174,9 +174,8 @@ const AvatarStatsTopPanel = styled.div<{
   position: absolute;
   display: flex;
   align-items: center;
-  justify-content: ${({ justifyContent }) =>
-    `${justifyContent}` ?? 'space-between'};
-  background: ${({ bg }) => `${bg}` ?? ''};
+  justify-content: ${({ justifyContent }) => `${justifyContent}`};
+  background: ${({ bg }) => `${bg}`};
   height: 20px;
   padding-left: 10px;
   padding-right: 10px;

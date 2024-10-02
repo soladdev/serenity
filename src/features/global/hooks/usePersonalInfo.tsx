@@ -171,7 +171,7 @@ const usePersonalInfo = (withInitialize = false) => {
 
       let chainId: number = 0;
       try {
-        chainId = await web3.current.eth.getChainId();
+        chainId = Number(await web3.current.eth.getChainId());
       } catch (error) {
         // addToast(error.message, { appearance: 'error' });
         return;

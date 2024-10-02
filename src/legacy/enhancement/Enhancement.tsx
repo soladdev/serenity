@@ -89,18 +89,23 @@ export const Enhancement: React.FC<Props> = ({
 
   const isFirstUpdate = isAvailable === '0';
 
-  const getClnySpeedLabel = (val: string | number) => {
-    if (NETWORK_DATA.ECONOMY !== 'fixed') {
-      return `+ ${val} ${val > 1 ? 'shares' : 'share'}`;
+  const getClnySpeedLabel = (val: number | string) => {
+    const value = typeof val === 'number' ? val : parseFloat(val);
+    const { ECONOMY, REVSHARE, TOKEN_NAME } = NETWORK_DATA;
+
+    if (ECONOMY !== 'fixed') {
+      return `+ ${value} ${value > 1 ? 'shares' : 'share'}`;
     }
-    return NETWORK_DATA.REVSHARE
-      ? `Max + ${val} ${NETWORK_DATA.TOKEN_NAME}/day`
-      : `+ ${val} ${NETWORK_DATA.TOKEN_NAME}/day`;
+
+    return REVSHARE
+      ? `Max + ${value} ${TOKEN_NAME}/day`
+      : `+ ${value} ${TOKEN_NAME}/day`;
   };
 
   const getClnySpeedLevel = (val: string | number) => {
+    const value = typeof val === 'number' ? val : parseFloat(val);
     if (NETWORK_DATA.ECONOMY !== 'fixed') {
-      return `${val} ${val > 1 ? 'shares' : 'share'}`;
+      return `${value} ${value > 1 ? 'shares' : 'share'}`;
     }
 
     return NETWORK_DATA.REVSHARE ? (

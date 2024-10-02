@@ -237,7 +237,7 @@ const NoAddressChangeWrapper = styled.div`
 const ParagraphQuests = styled.p<{
   fontSize?: string;
 }>`
-  font-size: ${({ fontSize }) => `${fontSize}` ?? ''};
+  font-size: ${({ fontSize }) => `${fontSize}`};
 `;
 
 const GameRootWrapper = styled.div`
