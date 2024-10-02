@@ -7,7 +7,7 @@ import React, {
 } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
-import TypeAnimation from 'react-type-animation';
+import { TypeAnimation } from 'react-type-animation';
 import Ethereum from '@api/etheriumWeb3';
 import QuestsBackend from '@api/questsBackend';
 import { LeaveScreen } from '@features/missions/components/quests/codingQuest/leaveScreen';
@@ -339,7 +339,7 @@ export const DecryptScreen = () => {
       <div style={{ display: 'flex', flexDirection: 'column' }}>
         {new Array(textLinesCount).fill('').map((_, idx) => {
           return makeUIRow(
-            isLineWithWord(idx) ? wordsToSet.pop() ?? null : null,
+            isLineWithWord(idx) ? (wordsToSet.pop() ?? null) : null,
             idx
           );
         })}

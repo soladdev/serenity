@@ -14,7 +14,7 @@ const AvatarCardWrapper = styled.div<{
     isSelected ? '1px solid #34FF61' : '1px solid rgba(255, 124, 37, 1)'};
   box-sizing: border-box;
   position: relative;
-  background-image: ${({ backgroundImg }) => `url(${backgroundImg})` ?? ''};
+  background-image: ${({ backgroundImg }) => `url(${backgroundImg})`};
   background-size: contain;
   background-color: lightslategray;
   cursor: pointer;

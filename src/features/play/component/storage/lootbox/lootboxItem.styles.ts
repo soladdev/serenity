@@ -11,7 +11,7 @@ const LootboxCardWrapper = styled.div<{
   border: 0.5px solid #737272;
   box-sizing: border-box;
   position: relative;
-  background-image: ${({ backgroundImg }) => `url(${backgroundImg})` ?? ''};
+  background-image: ${({ backgroundImg }) => `url(${backgroundImg})`};
   background-size: contain;
   background-color: lightslategray;
   ${({ gear }) => {
