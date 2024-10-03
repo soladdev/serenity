@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
 import QuestsBackend from '@api/questsBackend';
 import { useAvatars } from '@avatars/hooks/useAvatars';
-import useMetamask from '@features/global/hooks/useMetamask';
+// import useMetamask from '@features/global/hooks/useMetamask';
 import useLootboxes from '@features/lootboxes/hooks/useLootboxes';
 import {
   FLOW_STEPS,
@@ -91,7 +91,7 @@ const buttonToImageMapper = (template: string) => {
 export const ButtonsLayer: React.FC = () => {
   const { step, activeQuest, subScreenStep } = useQuests();
   const { id: landId } = useParams();
-  const { makeCallRequest } = useMetamask();
+  // const { makeCallRequest } = useMetamask();
   const tokens = useSelector(tokensSelector);
   const avatars = useSelector(userAvatarsSelector);
   const address = useSelector(addressSelector);
@@ -103,7 +103,7 @@ export const ButtonsLayer: React.FC = () => {
   const backendData = useSelector(backendDataSelector) ?? false;
   const rewards = useSelector(missionRewardsSelector) ?? [];
   const [isClaiming, setIsClaiming] = useState(false);
-  const { makeSendRequest } = useMetamask();
+  // const { makeSendRequest } = useMetamask();
   const selectedAvatar = useSelector(selectedAvatarSelector) ?? '';
 
   const isLootboxesFunc = NETWORK_DATA.LOOTBOXES;
@@ -280,87 +280,87 @@ export const ButtonsLayer: React.FC = () => {
         const { signature, message } = dataToParse;
         const { s, r, v } = signatureToVrs(signature);
 
-        makeSendRequest({
-          contract: window.GM,
-          method: 'finishMission',
-          params: [message, v, r, s],
-          address,
-          eventName: 'Mission reward claiming',
-          onError() {
-            if (NETWORK_DATA.IS_HARMONY_TEST_METRICS) {
-              window.dataLayer.push({
-                event: 'claimXPFail',
-                address
-              });
-            }
-            setIsClaiming(false);
-          },
-          onLoad() {
-            setIsClaiming(true);
-          },
-          onSuccess() {
-            mixpanel.track(
-              activeQuest === QUEST_TYPES.coding
-                ? 'Coding mission rewards received'
-                : 'Decrypt mission rewards received',
-              {
-                address
-              }
-            );
+        // makeSendRequest({
+        //   contract: window.GM,
+        //   method: 'finishMission',
+        //   params: [message, v, r, s],
+        //   address,
+        //   eventName: 'Mission reward claiming',
+        //   onError() {
+        //     if (NETWORK_DATA.IS_HARMONY_TEST_METRICS) {
+        //       window.dataLayer.push({
+        //         event: 'claimXPFail',
+        //         address
+        //       });
+        //     }
+        //     setIsClaiming(false);
+        //   },
+        //   onLoad() {
+        //     setIsClaiming(true);
+        //   },
+        //   onSuccess() {
+        //     mixpanel.track(
+        //       activeQuest === QUEST_TYPES.coding
+        //         ? 'Coding mission rewards received'
+        //         : 'Decrypt mission rewards received',
+        //       {
+        //         address
+        //       }
+        //     );
 
-            if (NETWORK_DATA.IS_HARMONY_TEST_METRICS) {
-              window.dataLayer.push({
-                event: 'claimXPSuccess',
-                address
-              });
-            }
-            setIsClaiming(false);
-            const userAvatars = avatars ?? [];
+        //     if (NETWORK_DATA.IS_HARMONY_TEST_METRICS) {
+        //       window.dataLayer.push({
+        //         event: 'claimXPSuccess',
+        //         address
+        //       });
+        //     }
+        //     setIsClaiming(false);
+        //     const userAvatars = avatars ?? [];
 
-            setTimeout(async () => {
-              const limits = QuestsBackend.getLimits({
-                landIds: tokens ?? [],
-                avatarIds: userAvatars
-              });
+        //     setTimeout(async () => {
+        //       const limits = QuestsBackend.getLimits({
+        //         landIds: tokens ?? [],
+        //         avatarIds: userAvatars
+        //       });
 
-              const exp = getAvatarsXP(userAvatars);
+        //       const exp = getAvatarsXP(userAvatars);
 
-              const [limitsData, expData] = await Promise.all([limits, exp]);
+        //       const [limitsData, expData] = await Promise.all([limits, exp]);
 
-              dispatch(setLandsMissionsLimits(limitsData?.lands));
-              dispatch(setAvatarsMissionsLimits(limitsData?.avatars));
-              dispatch(
-                setAvatarsXPList(
-                  userAvatars.reduce(
-                    (acc: Record<string, any>, i: string, idx: number) => {
-                      acc[i] = expData[idx];
-                      return acc;
-                    },
-                    {}
-                  )
-                )
-              );
-              dispatch(changeQuestStep(FLOW_STEPS.restart));
-              dispatch(changeSubScreenStep(SUBSCREEN_STEPS.restart));
+        //       dispatch(setLandsMissionsLimits(limitsData?.lands));
+        //       dispatch(setAvatarsMissionsLimits(limitsData?.avatars));
+        //       dispatch(
+        //         setAvatarsXPList(
+        //           userAvatars.reduce(
+        //             (acc: Record<string, any>, i: string, idx: number) => {
+        //               acc[i] = expData[idx];
+        //               return acc;
+        //             },
+        //             {}
+        //           )
+        //         )
+        //       );
+        //       dispatch(changeQuestStep(FLOW_STEPS.restart));
+        //       dispatch(changeSubScreenStep(SUBSCREEN_STEPS.restart));
 
-              if (rewards.some((r) => r.type === 'accent') && isLootboxesFunc) {
-                await getLastMintedLootbox();
+        //       if (rewards.some((r) => r.type === 'accent') && isLootboxesFunc) {
+        //         await getLastMintedLootbox();
 
-                makeCallRequest<unknown[]>({
-                  contract: window.LB,
-                  method: 'allMyTokensPaginate',
-                  params: [0, 1000],
-                  address,
-                  errorText: 'Error getting owned lootboxes list'
-                }).then((lootboxes) => {
-                  dispatch(setLootboxesList(lootboxes));
-                });
+        //         makeCallRequest<unknown[]>({
+        //           contract: window.LB,
+        //           method: 'allMyTokensPaginate',
+        //           params: [0, 1000],
+        //           address,
+        //           errorText: 'Error getting owned lootboxes list'
+        //         }).then((lootboxes) => {
+        //           dispatch(setLootboxesList(lootboxes));
+        //         });
 
-                dispatch(togglePopup(true));
-              }
-            }, 3000);
-          }
-        });
+        //         dispatch(togglePopup(true));
+        //       }
+        //     }, 3000);
+        //   }
+        // });
       }
     ],
     restart: [

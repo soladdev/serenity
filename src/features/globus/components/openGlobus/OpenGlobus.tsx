@@ -34,7 +34,7 @@ import { addressSelector } from '@selectors/userStatsSelectors';
 import { toggleMyLandPopup } from '@slices/appPartsSlice';
 import { addItemToCart } from '@slices/cartSlice';
 import Web3 from 'web3';
-import useMetamask from '@features/global/hooks/useMetamask';
+// import useMetamask from '@features/global/hooks/useMetamask';
 
 interface Props {
   allTokens: string[] | null;
@@ -66,7 +66,7 @@ export const OpenGlobus = ({ height, allTokens, myTokens }: Props) => {
   const cartItems = useSelector(cartItemsSelector);
   const dispatch = useDispatch();
   const popup = React.useRef<Popup>();
-  const { makeCallRequest } = useMetamask();
+  // const { makeCallRequest } = useMetamask();
 
   React.useEffect(() => {
     const timer = setInterval(async () => {
@@ -86,17 +86,17 @@ export const OpenGlobus = ({ height, allTokens, myTokens }: Props) => {
       return;
     }
 
-    makeCallRequest<string>({
-      contract: gm,
-      method: 'getFee',
-      errorText: 'Fail getting claiming fees',
-      params: [1, localStorage.getItem('referralAddress') ?? EMPTY_ADDRESS],
-      address: window.address
-    }).then((value) => {
-      console.log({ value, address: window.address });
-      onePlotFee.current =
-        Math.floor(parseInt(value?.toString() ?? '0') * 1e-18 * 100) / 100;
-    });
+    // makeCallRequest<string>({
+    //   contract: gm,
+    //   method: 'getFee',
+    //   errorText: 'Fail getting claiming fees',
+    //   params: [1, localStorage.getItem('referralAddress') ?? EMPTY_ADDRESS],
+    //   address: window.address
+    // }).then((value) => {
+    //   console.log({ value, address: window.address });
+    //   onePlotFee.current =
+    //     Math.floor(parseInt(value?.toString() ?? '0') * 1e-18 * 100) / 100;
+    // });
   }, [gm, address]);
 
   const addCartEntity = React.useCallback(
@@ -350,7 +350,7 @@ export const OpenGlobus = ({ height, allTokens, myTokens }: Props) => {
 
   const mouseHandler = React.useCallback(
     (e: any) => {
-      if (popup.current?._visibility) return;
+      // if (popup.current?._visibility) return;
 
       const lonLat = globe.current!.planet.getLonLatFromPixelTerrain(e);
       if (!lonLat) return;
@@ -445,9 +445,9 @@ export const OpenGlobus = ({ height, allTokens, myTokens }: Props) => {
       target: 'viewDiv',
       name: 'Mars',
       layers: [osm, collection, ct, cartLayer.current, tokensLayer.current],
-      autoActivated: true,
-      useNightTexture: false,
-      useSpecularTexture: false,
+      autoActivate: true,
+      // useNightTexture: false,
+      // useSpecularTexture: false,
       skybox: scene.SkyBox.createDefault('res/'),
       sun: { active: false },
       minAltitude: 1000000,

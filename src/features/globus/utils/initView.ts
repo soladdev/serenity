@@ -195,8 +195,8 @@ export const initView = (
     },
     environment: {
       lighting: {
-        directShadowsEnabled: false,
-        ambientOcclusionEnabled: false
+        directShadowsEnabled: false
+        // ambientOcclusionEnabled: false
         // cameraTrackingEnabled: false,
       }
     }

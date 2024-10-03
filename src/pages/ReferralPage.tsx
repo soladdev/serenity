@@ -304,34 +304,34 @@ export const ReferralPage = () => {
   useEffect(() => {
     if (!gm || !address) return;
 
-    callWrapper<string>(gm, {
-      method: 'referralsCount',
-      params: [address],
-      from: address ?? window.address,
-      // addToast,
-      type: CURRENT_CHAIN.x2,
-      onFail() {
-        console.log('Referrals count fetch failed', address);
-      }
-    }).then((result) => {
-      if (result !== undefined) {
-        setReferrals(parseInt(result));
-      }
-    });
-    callWrapper<string>(gm, {
-      method: 'referrerEarned',
-      params: [address],
-      from: address ?? window.address,
-      type: CURRENT_CHAIN.x2,
-      // addToast,
-      onFail() {
-        console.log('Earned count fetch failed', address);
-      }
-    }).then((result) => {
-      if (result !== undefined) {
-        setEarned(parseInt(result));
-      }
-    });
+    // callWrapper<string>(gm, {
+    //   method: 'referralsCount',
+    //   params: [address],
+    //   from: address ?? window.address,
+    //   // addToast,
+    //   type: CURRENT_CHAIN.x2,
+    //   onFail() {
+    //     console.log('Referrals count fetch failed', address);
+    //   }
+    // }).then((result) => {
+    //   if (result !== undefined) {
+    //     setReferrals(parseInt(result));
+    //   }
+    // });
+    // callWrapper<string>(gm, {
+    //   method: 'referrerEarned',
+    //   params: [address],
+    //   from: address ?? window.address,
+    //   type: CURRENT_CHAIN.x2,
+    //   // addToast,
+    //   onFail() {
+    //     console.log('Earned count fetch failed', address);
+    //   }
+    // }).then((result) => {
+    //   if (result !== undefined) {
+    //     setEarned(parseInt(result));
+    //   }
+    // });
   }, [address, gm]);
 
   const transformAddress = useMemo(() => {

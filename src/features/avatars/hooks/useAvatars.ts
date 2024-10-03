@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { AVATAR_SPECIALITY_FALLBACK } from '@avatars/constants';
 import { AVATAR_ATTRIBUTES, AvatarMetaType } from '@avatars/types';
-import useMetamask from '@features/global/hooks/useMetamask';
+// import useMetamask from '@features/global/hooks/useMetamask';
 import { CONTRACT_METHODS } from '@features/global/types';
 import { LOCAL_STORAGE_KEYS } from '@global/constants';
 import useFlags from '@global/hooks/useFlags';
@@ -20,7 +20,7 @@ export const useAvatars = (metaLink?: string) => {
   const dispatch = useDispatch();
   const { isAvatarsMintingAvailable } = useFlags();
 
-  const { makeCallRequest } = useMetamask();
+  // const { makeCallRequest } = useMetamask();
 
   const selectedAvatar = useSelector(selectedAvatarSelector);
 
@@ -38,37 +38,39 @@ export const useAvatars = (metaLink?: string) => {
 
   const getUserAvatars = async (): Promise<string[]> => {
     if (!window.web3 || !address || !window.AM) return [];
-    const userAvatars = await makeCallRequest<string[]>({
-      contract: window.AM,
-      method: CONTRACT_METHODS.allMyTokens,
-      address
-    });
-    return userAvatars ?? [];
+    // const userAvatars = await makeCallRequest<string[]>({
+    //   contract: window.AM,
+    //   method: CONTRACT_METHODS.allMyTokens,
+    //   address
+    // });
+    // return userAvatars ?? [];
+    return [];
   };
 
   const getMyLastMintedAvatar = async (): Promise<number | undefined> => {
     if (!window.web3 || !address || !window.AM) return;
-    const lastAvatar = await makeCallRequest<string>({
-      contract: window.AM,
-      method: CONTRACT_METHODS.lastMintedByUser,
-      address
-    });
-    if (lastAvatar !== undefined) {
-      return +lastAvatar;
-    }
+    // const lastAvatar = await makeCallRequest<string>({
+    //   contract: window.AM,
+    //   method: CONTRACT_METHODS.lastMintedByUser,
+    //   address
+    // });
+    // if (lastAvatar !== undefined) {
+    //   return +lastAvatar;
+    // }
   };
 
   const getAvatarsNames = async (
     tokens: string[]
   ): Promise<string[] | undefined> => {
     if (!window.web3 || !address || !window.AM) return;
-    const avatarsNames = await makeCallRequest<string[]>({
-      contract: window.AM,
-      method: CONTRACT_METHODS.getNames,
-      params: [tokens],
-      address
-    });
-    return avatarsNames ?? [];
+    // const avatarsNames = await makeCallRequest<string[]>({
+    //   contract: window.AM,
+    //   method: CONTRACT_METHODS.getNames,
+    //   params: [tokens],
+    //   address
+    // });
+    // return avatarsNames ?? [];
+    return [];
   };
 
   const getAvatarsXP = async (tokens: string[]) => {
@@ -130,9 +132,9 @@ export const useAvatars = (metaLink?: string) => {
   const availableAttributes = avatarsMetaData?.attributes ?? [];
 
   const speciality = avatarsMetaData
-    ? availableAttributes.find(
+    ? (availableAttributes.find(
         (i) => i.trait_type === AVATAR_ATTRIBUTES.profession
-      )?.value ?? AVATAR_SPECIALITY_FALLBACK
+      )?.value ?? AVATAR_SPECIALITY_FALLBACK)
     : null;
 
   const calculateAvatarsXP = <T>(

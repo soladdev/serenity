@@ -18,21 +18,6 @@ export enum PROVIDER_EVENTS {
   chainChanged = 'chainChanged'
 }
 
-export type MetamaskWrapperType = {
-  address: string;
-  contract: Contract | Promise<Contract>;
-  type?: METAMASK_EVENTS.send | METAMASK_EVENTS.call;
-  method: string;
-  params?: any;
-  onSuccess?: (result?: any) => void;
-  onError?: (error?: any) => void;
-  onLoad?: (hash?: any) => void;
-  errorText?: string;
-  eventName?: string;
-  transactionOptions?: Record<string, any>;
-  responseType?: any;
-};
-
 export enum CONTRACT_METHODS {
   balanceOf = 'balanceOf',
   getFee = 'getFee',

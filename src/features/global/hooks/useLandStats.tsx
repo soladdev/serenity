@@ -9,7 +9,7 @@ import { useBalance } from '@global/hooks/useBalance';
 import useContracts from '@global/hooks/useContracts';
 import useFlags from '@global/hooks/useFlags';
 import useGameManagement from '@global/hooks/useGameManagement';
-import useMetamask from '@global/hooks/useMetamask';
+// import useMetamask from '@global/hooks/useMetamask';
 import usePersonalInfo from '@global/hooks/usePersonalInfo';
 import useRoutes from '@global/hooks/useRoutes';
 import { CONTRACT_METHODS, METAMASK_EVENTS } from '@global/types';
@@ -38,7 +38,7 @@ const useLandStats = (isCartItem: boolean = false, id?: number) => {
 
   // Utils
   const dispatch = useDispatch();
-  const { makeRequest } = useMetamask();
+  // const { makeRequest } = useMetamask();
   const { address, provider } = usePersonalInfo();
   const { gameManager, getGameManager } = useContracts();
   const { isFixedEconomy } = useFlags();
@@ -50,66 +50,66 @@ const useLandStats = (isCartItem: boolean = false, id?: number) => {
     async (callback?: () => void) => {
       if (isCartItem || !provider) return;
 
-      await makeRequest({
-        address,
-        type: METAMASK_EVENTS.call,
-        method: CONTRACT_METHODS.getEarned,
-        params: [id],
-        errorText: 'getEarned error',
-        contract: gameManager ?? getGameManager(),
-        onSuccess: (balance: number) => {
-          if (balance !== undefined) {
-            if (
-              lastFetchedBalance.current !== (balance * 10 ** -18).toFixed(4)
-            ) {
-              lastFetchedBalance.current = (balance * 10 ** -18).toFixed(4);
-              setEarned((balance * 10 ** -18).toFixed(4));
-            }
-          }
-        }
-      });
+      // await makeRequest({
+      //   address,
+      //   type: METAMASK_EVENTS.call,
+      //   method: CONTRACT_METHODS.getEarned,
+      //   params: [id],
+      //   errorText: 'getEarned error',
+      //   contract: gameManager ?? getGameManager(),
+      //   onSuccess: (balance: number) => {
+      //     if (balance !== undefined) {
+      //       if (
+      //         lastFetchedBalance.current !== (balance * 10 ** -18).toFixed(4)
+      //       ) {
+      //         lastFetchedBalance.current = (balance * 10 ** -18).toFixed(4);
+      //         setEarned((balance * 10 ** -18).toFixed(4));
+      //       }
+      //     }
+      //   }
+      // });
 
-      await makeRequest({
-        address,
-        type: METAMASK_EVENTS.call,
-        method: CONTRACT_METHODS.getAttributesMany,
-        params: [[id]],
-        errorText: 'getAttributesMany error',
-        contract: gameManager ?? getGameManager(),
-        onSuccess: (data: Record<string, string>[]) => {
-          callback?.();
-          if (data) {
-            const [bs, transport, ra, pp] = [
-              data[0]['2'],
-              data[0]['3'],
-              data[0]['4'],
-              data[0]['5']
-            ];
-            setHasBaseStation(!!parseInt(bs));
-            setTransportLevel(parseInt(transport));
-            setRobotAssemblyLevel(parseInt(ra));
-            setPowerProductionLevel(parseInt(pp));
-          }
-        },
-        onError: () => {
-          callback?.();
-        }
-      });
+      // await makeRequest({
+      //   address,
+      //   type: METAMASK_EVENTS.call,
+      //   method: CONTRACT_METHODS.getAttributesMany,
+      //   params: [[id]],
+      //   errorText: 'getAttributesMany error',
+      //   contract: gameManager ?? getGameManager(),
+      //   onSuccess: (data: Record<string, string>[]) => {
+      //     callback?.();
+      //     if (data) {
+      //       const [bs, transport, ra, pp] = [
+      //         data[0]['2'],
+      //         data[0]['3'],
+      //         data[0]['4'],
+      //         data[0]['5']
+      //       ];
+      //       setHasBaseStation(!!parseInt(bs));
+      //       setTransportLevel(parseInt(transport));
+      //       setRobotAssemblyLevel(parseInt(ra));
+      //       setPowerProductionLevel(parseInt(pp));
+      //     }
+      //   },
+      //   onError: () => {
+      //     callback?.();
+      //   }
+      // });
 
-      await makeRequest({
-        address,
-        type: METAMASK_EVENTS.call,
-        method: CONTRACT_METHODS.getEarningSpeed,
-        params: [id],
-        errorText: 'getEarningSpeed error',
-        contract: gameManager ?? getGameManager(),
-        onSuccess: (result: string) => {
-          if (result !== undefined) {
-            setEarningSpeed(parseInt(result));
-          }
-        },
-        onError: () => {}
-      });
+      // await makeRequest({
+      //   address,
+      //   type: METAMASK_EVENTS.call,
+      //   method: CONTRACT_METHODS.getEarningSpeed,
+      //   params: [id],
+      //   errorText: 'getEarningSpeed error',
+      //   contract: gameManager ?? getGameManager(),
+      //   onSuccess: (result: string) => {
+      //     if (result !== undefined) {
+      //       setEarningSpeed(parseInt(result));
+      //     }
+      //   },
+      //   onError: () => {}
+      // });
     },
     [address, isCartItem, id, provider]
   );
@@ -119,37 +119,37 @@ const useLandStats = (isCartItem: boolean = false, id?: number) => {
     trackUserEvent(`Upgrade ${type} clicked`, {
       level: level ?? 'no level provided'
     });
-    await makeRequest({
-      contract: gameManager ?? getGameManager(),
-      method,
-      params: level !== undefined ? [id, level] : [id],
-      type: METAMASK_EVENTS.send,
-      address,
-      eventName: `Build ${type} on Land Plot #${id}`,
-      onError: () => {
-        trackUserEvent(`Upgrade ${type} failed`, {
-          level: level ?? 'no level provided',
-          landId: id
-        });
+    // await makeRequest({
+    //   contract: gameManager ?? getGameManager(),
+    //   method,
+    //   params: level !== undefined ? [id, level] : [id],
+    //   type: METAMASK_EVENTS.send,
+    //   address,
+    //   eventName: `Build ${type} on Land Plot #${id}`,
+    //   onError: () => {
+    //     trackUserEvent(`Upgrade ${type} failed`, {
+    //       level: level ?? 'no level provided',
+    //       landId: id
+    //     });
 
-        if (!isGamePage) setIsBuyProcess('');
-      },
-      onSuccess: async () => {
-        trackUserEvent(`Upgrade ${type} succeed`, {
-          level: level ?? 'no level provided',
-          landId: id
-        });
+    //     if (!isGamePage) setIsBuyProcess('');
+    //   },
+    //   onSuccess: async () => {
+    //     trackUserEvent(`Upgrade ${type} succeed`, {
+    //       level: level ?? 'no level provided',
+    //       landId: id
+    //     });
 
-        try {
-          await collectAllLandInfo(`${id}`);
-          dispatch(setRepaintMode(true));
-          if (!isGamePage) setIsBuyProcess('');
-          await updateCLNYBalance(address);
-          await updateEarnedAll();
-          await updateEarned();
-        } catch (err) {}
-      }
-    });
+    //     try {
+    //       await collectAllLandInfo(`${id}`);
+    //       dispatch(setRepaintMode(true));
+    //       if (!isGamePage) setIsBuyProcess('');
+    //       await updateCLNYBalance(address);
+    //       await updateEarnedAll();
+    //       await updateEarned();
+    //     } catch (err) {}
+    //   }
+    // });
   };
 
   const buildBaseStation = async () => {

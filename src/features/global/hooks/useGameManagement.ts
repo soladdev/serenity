@@ -2,7 +2,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import QuestsBackend from '@api/questsBackend';
 import { trackUserEvent } from '@global/utils/analytics';
 import { formatRequestWrapperPayload } from '@global/utils/gas';
-import { txWrapper } from '@global/utils/tx-wrapper';
+// import { txWrapper } from '@global/utils/tx-wrapper';
 import { CURRENT_CHAIN } from '@root/settings/chains';
 import {
   baseAvailabilitySelector,
@@ -26,12 +26,12 @@ import {
 } from '@slices/gameManagementSlice';
 import { setLandsMissionsLimits } from '@slices/userStatsSlice';
 import { CONTRACT_METHODS } from '../types';
-import useMetamask from './useMetamask';
+// import useMetamask from './useMetamask';
 
 const useGameManagement = () => {
   const dispatch = useDispatch();
 
-  const { makeCallRequest } = useMetamask();
+  // const { makeCallRequest } = useMetamask();
 
   const tokens = useSelector(tokensSelector);
   const isBuildPending = useSelector(isBuildPendingSelector);
@@ -40,43 +40,44 @@ const useGameManagement = () => {
   const getObjectsCoords = async (tokenId: string) => {
     if (!window.RM || !address) return null;
 
-    return makeCallRequest<{
-      base: Record<string, any>;
-      robot: Record<string, any>;
-      power: Record<string, any>;
-      transport: Record<string, any>;
-    }>({
-      contract: window.RM,
-      method: CONTRACT_METHODS.getCoord,
-      params: [tokenId],
-      address
-    });
+    // return makeCallRequest<{
+    //   base: Record<string, any>;
+    //   robot: Record<string, any>;
+    //   power: Record<string, any>;
+    //   transport: Record<string, any>;
+    // }>({
+    //   contract: window.RM,
+    //   method: CONTRACT_METHODS.getCoord,
+    //   params: [tokenId],
+    //   address
+    // });
   };
 
   const getObjectsAvailability = async (tokenId: string) => {
-    if (!window.GM || !address) return null;
-    const data = await makeCallRequest<Array<Record<string, string>>>({
-      contract: window.GM,
-      method: CONTRACT_METHODS.getAttributesMany,
-      params: [[tokenId]],
-      address
-    });
+    // if (!window.GM || !address) return null;
+    return null;
+    // const data = await makeCallRequest<Array<Record<string, string>>>({
+    //   contract: window.GM,
+    //   method: CONTRACT_METHODS.getAttributesMany,
+    //   params: [[tokenId]],
+    //   address
+    // });
 
-    if (!data) {
-      return null;
-    }
-    const [bs, transport, ra, pp] = [
-      data[0]['2'],
-      data[0]['3'],
-      data[0]['4'],
-      data[0]['5']
-    ];
-    return {
-      bs,
-      transport,
-      ra,
-      pp
-    };
+    // if (!data) {
+    //   return null;
+    // }
+    // const [bs, transport, ra, pp] = [
+    //   data[0]['2'],
+    //   data[0]['3'],
+    //   data[0]['4'],
+    //   data[0]['5']
+    // ];
+    // return {
+    //   bs,
+    //   transport,
+    //   ra,
+    //   pp
+    // };
   };
 
   const extractCoords = (infoArr: Record<string, any>) => {
@@ -100,42 +101,42 @@ const useGameManagement = () => {
 
     trackUserEvent(`${free ? 'Move' : 'Place'} ${objType} clicked`);
 
-    txWrapper(window.GM.methods[method](...args).send(payload), {
-      // addToast,
-      eventName: `${!free ? 'Replacing' : 'Placing'} ${objType}`,
-      chainData: CURRENT_CHAIN,
-      onConfirm: async () => {
-        trackUserEvent(`${free ? 'Move' : 'Place'} ${objType} succeed`);
+    // txWrapper(window.GM.methods[method](...args).send(payload), {
+    //   // addToast,
+    //   eventName: `${!free ? 'Replacing' : 'Placing'} ${objType}`,
+    //   chainData: CURRENT_CHAIN,
+    //   onConfirm: async () => {
+    //     trackUserEvent(`${free ? 'Move' : 'Place'} ${objType} succeed`);
 
-        await collectAllLandInfo(tokenId).then(() => {
-          dispatch(changeGameMode(GAME_VIEW_MODES.navigation));
-          dispatch(selectObjectToSet(null));
-        });
+    //     await collectAllLandInfo(tokenId).then(() => {
+    //       dispatch(changeGameMode(GAME_VIEW_MODES.navigation));
+    //       dispatch(selectObjectToSet(null));
+    //     });
 
-        const limits = await QuestsBackend.getLimits({
-          // @ts-ignore
-          landIds: tokens,
-          avatarIds: []
-        });
+    //     const limits = await QuestsBackend.getLimits({
+    //       // @ts-ignore
+    //       landIds: tokens,
+    //       avatarIds: []
+    //     });
 
-        dispatch(setLandsMissionsLimits(limits?.lands));
-        dispatch(changeGameMode(GAME_VIEW_MODES.navigation));
-        await window.updateCLNY?.(window.address);
-        await onSuccess();
-        dispatch(setBuildPending(''));
-      },
-      onFail: async () => {
-        trackUserEvent(`${free ? 'Move' : 'Place'} ${objType} failed`);
+    //     dispatch(setLandsMissionsLimits(limits?.lands));
+    //     dispatch(changeGameMode(GAME_VIEW_MODES.navigation));
+    //     await window.updateCLNY?.(window.address);
+    //     await onSuccess();
+    //     dispatch(setBuildPending(''));
+    //   },
+    //   onFail: async () => {
+    //     trackUserEvent(`${free ? 'Move' : 'Place'} ${objType} failed`);
 
-        dispatch(changeGameMode(GAME_VIEW_MODES.navigation));
-        await window.updateCLNY?.(window.address);
-        onFail();
-        dispatch(setBuildPending(''));
-      },
-      onPending: () => {
-        dispatch(changeGameMode(GAME_VIEW_MODES.navigation));
-      }
-    });
+    //     dispatch(changeGameMode(GAME_VIEW_MODES.navigation));
+    //     await window.updateCLNY?.(window.address);
+    //     onFail();
+    //     dispatch(setBuildPending(''));
+    //   },
+    //   onPending: () => {
+    //     dispatch(changeGameMode(GAME_VIEW_MODES.navigation));
+    //   }
+    // });
   };
 
   const collectAllLandInfo = async (tokenId: string) => {

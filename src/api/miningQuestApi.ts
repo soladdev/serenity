@@ -2,7 +2,7 @@ import Ethereum from '@api/etheriumWeb3';
 import { getDefaultPostPayload } from '@global/utils/fetch';
 import { signatureToVrs } from '@global/utils/signatureToVrs';
 import { getMiningSignMessage } from '@global/utils/signs';
-import { txWrapper } from '@global/utils/tx-wrapper';
+// import { txWrapper } from '@global/utils/tx-wrapper';
 import { NETWORK_DATA } from '@root/settings';
 import { CURRENT_CHAIN } from '@root/settings/chains';
 import mixpanel from 'mixpanel-browser';
@@ -503,26 +503,26 @@ class MiningQuestApi {
   }) => {
     const { s, r, v } = signatureToVrs(signature);
 
-    txWrapper(
-      window.GM.methods
-        .finishMission(message, v, r, s)
-        .send({ from: window.address }),
-      {
-        // @ts-ignore
-        // addToast: window.toast,
-        eventName: 'Mission reward claiming',
-        chainData: CURRENT_CHAIN,
-        onFail() {
-          callback();
-          window.navigateHook('/play/0?withToggle=true');
-        },
-        onPending() {},
-        onConfirm() {
-          callback();
-          window.navigateHook('/play/0?withToggle=true');
-        }
-      }
-    );
+    // txWrapper(
+    //   window.GM.methods
+    //     .finishMission(message, v, r, s)
+    //     .send({ from: window.address }),
+    //   {
+    //     // @ts-ignore
+    //     // addToast: window.toast,
+    //     eventName: 'Mission reward claiming',
+    //     chainData: CURRENT_CHAIN,
+    //     onFail() {
+    //       callback();
+    //       window.navigateHook('/play/0?withToggle=true');
+    //     },
+    //     onPending() {},
+    //     onConfirm() {
+    //       callback();
+    //       window.navigateHook('/play/0?withToggle=true');
+    //     }
+    //   }
+    // );
   };
 }
 

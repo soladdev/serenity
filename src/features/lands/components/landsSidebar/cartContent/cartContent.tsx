@@ -11,7 +11,7 @@ import {
 import { userGameManagerSelector } from '@selectors/commonAppSelectors';
 import { resetCart } from '@slices/cartSlice';
 import styled from 'styled-components';
-import useMetamask from '@features/global/hooks/useMetamask';
+// import useMetamask from '@features/global/hooks/useMetamask';
 
 const CartContentWrapper = styled.div`
   display: flex;
@@ -90,21 +90,21 @@ export const CartContent = ({ itemsCount }: { itemsCount: number }) => {
   const isClaiming = useSelector(cartClaimingSelector) ?? false;
   const dispatch = useDispatch();
   const gm = useSelector(userGameManagerSelector);
-  const { makeCallRequest } = useMetamask();
+  // const { makeCallRequest } = useMetamask();
 
   useEffect(() => {
     (async () => {
-      const value = await makeCallRequest<string>({
-        contract: gm,
-        method: 'getFee',
-        errorText: 'Fail getting claiming fees',
-        params: [
-          itemsCount,
-          localStorage.getItem('referralAddress') ?? EMPTY_ADDRESS
-        ],
-        address
-      });
-      setFinalPrice((parseInt(value ?? '0') * 1e-18).toFixed(2));
+      // const value = await makeCallRequest<string>({
+      //   contract: gm,
+      //   method: 'getFee',
+      //   errorText: 'Fail getting claiming fees',
+      //   params: [
+      //     itemsCount,
+      //     localStorage.getItem('referralAddress') ?? EMPTY_ADDRESS
+      //   ],
+      //   address
+      // });
+      // setFinalPrice((parseInt(value ?? '0') * 1e-18).toFixed(2));
     })();
   }, [gm, itemsCount]);
 

@@ -70,7 +70,7 @@ import {
   CryochamberStatsWrapper,
   CryochamberUIMobile
 } from './avatarsSelect.styles';
-import useMetamask from '@features/global/hooks/useMetamask';
+// import useMetamask from '@features/global/hooks/useMetamask';
 
 enum TABS {
   avatars = 'avatars',
@@ -98,7 +98,7 @@ export const AvatarsSelect = () => {
   } = useCryoChambers();
   const { isMissionsPage } = useRoutes();
 
-  const { makeCallRequest } = useMetamask();
+  // const { makeCallRequest } = useMetamask();
 
   const [actualTab, setActualTab] = useState(TABS.avatars);
   const [isAvatarCryoSelectMode, setAvatarCryoSelectMode] = useState(false);
@@ -154,15 +154,15 @@ export const AvatarsSelect = () => {
     if (isLootBoxTab) {
       setActualTab(TABS.storage);
       if (NETWORK_DATA.LOOTBOXES) {
-        makeCallRequest<unknown[]>({
-          contract: window.LB,
-          method: 'allMyTokensPaginate',
-          params: [0, 1000],
-          address,
-          errorText: 'Error getting owned lootboxes list'
-        }).then(async (lootboxes) => {
-          dispatch(setLootboxesList(lootboxes));
-        });
+        // makeCallRequest<unknown[]>({
+        //   contract: window.LB,
+        //   method: 'allMyTokensPaginate',
+        //   params: [0, 1000],
+        //   address,
+        //   errorText: 'Error getting owned lootboxes list'
+        // }).then(async (lootboxes) => {
+        //   dispatch(setLootboxesList(lootboxes));
+        // });
       }
     }
   }, [address, dispatch, isLootBoxTab]);

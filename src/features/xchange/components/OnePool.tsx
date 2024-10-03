@@ -34,7 +34,7 @@ import { Loader } from '@global/components/loader/loader';
 import useOutsideClick from '@global/hooks/useOutsideClick';
 import { MarsNavMyLandClose } from '@global/styles/app.styles';
 import { halfUint256, maxUint256 } from '@global/utils/max-uint256';
-import { txWrapper } from '@global/utils/tx-wrapper';
+// import { txWrapper } from '@global/utils/tx-wrapper';
 import { weiToJsNum } from '@global/utils/wei-to-js-num';
 import { ArrowDown } from '@images/icons/ArrowDown';
 import { CloseIcon } from '@images/icons/CloseIcon';
@@ -219,22 +219,22 @@ export const OnePool: React.FC<Props> = ({
   }, [address, getLM, getSLP, miningIndex, setSlpBalance, multiplier]);
 
   const approve = React.useCallback(async () => {
-    txWrapper(
-      getSLP()
-        .methods.approve(
-          NETWORK_DATA.MINING_POOLS[miningIndex].contract,
-          maxUint256
-        )
-        .send({ from: address }),
-      {
-        // addToast,
-        eventName: `Approve for ${NETWORK_DATA.MINING_POOLS[miningIndex].lpTicker}`,
-        chainData,
-        onConfirm: () => setAllowed('allowed'),
-        onFail: () => setAllowed('no'),
-        onPending: () => setAllowed('pending')
-      }
-    );
+    // txWrapper(
+    //   getSLP()
+    //     .methods.approve(
+    //       NETWORK_DATA.MINING_POOLS[miningIndex].contract,
+    //       maxUint256
+    //     )
+    //     .send({ from: address }),
+    //   {
+    //     // addToast,
+    //     eventName: `Approve for ${NETWORK_DATA.MINING_POOLS[miningIndex].lpTicker}`,
+    //     chainData,
+    //     onConfirm: () => setAllowed('allowed'),
+    //     onFail: () => setAllowed('no'),
+    //     onPending: () => setAllowed('pending')
+    //   }
+    // );
   }, [getSLP, miningIndex, address, chainData]);
 
   const stake = React.useCallback(
@@ -251,30 +251,30 @@ export const OnePool: React.FC<Props> = ({
           ? new BN((valueToSet * 1e6).toFixed(0)).mul(new BN((1e12).toString()))
           : new BN((1e18 * valueToSet).toFixed(0));
 
-      txWrapper(getLM().methods.deposit(_amount).send({ from: address }), {
-        // addToast,
-        eventName: `Stake ${amount} ${NETWORK_DATA.MINING_POOLS[miningIndex].lpTicker}`,
-        chainData,
-        onConfirm() {
-          mixpanel.track('LM Stake succeed', { amount });
-          setSlpBalance((val) => val - (amount as number));
-          setStaked((val) => val + (amount as number));
-          setToStake(0);
-          setRetryFetchParams({}); // update data
-          setModalState('');
-          setTransferMode('');
-          setIsClaiming(false);
-        },
-        onFail() {
-          mixpanel.track('LM Stake failed', { amount });
-          setModalState('');
-          setTransferMode('');
-          setToStake(0);
-        },
-        onPending() {
-          setIsClaiming(true);
-        }
-      });
+      // txWrapper(getLM().methods.deposit(_amount).send({ from: address }), {
+      //   // addToast,
+      //   eventName: `Stake ${amount} ${NETWORK_DATA.MINING_POOLS[miningIndex].lpTicker}`,
+      //   chainData,
+      //   onConfirm() {
+      //     mixpanel.track('LM Stake succeed', { amount });
+      //     setSlpBalance((val) => val - (amount as number));
+      //     setStaked((val) => val + (amount as number));
+      //     setToStake(0);
+      //     setRetryFetchParams({}); // update data
+      //     setModalState('');
+      //     setTransferMode('');
+      //     setIsClaiming(false);
+      //   },
+      //   onFail() {
+      //     mixpanel.track('LM Stake failed', { amount });
+      //     setModalState('');
+      //     setTransferMode('');
+      //     setToStake(0);
+      //   },
+      //   onPending() {
+      //     setIsClaiming(true);
+      //   }
+      // });
     },
     [chainData, getLM, miningIndex, multiplier]
   );
@@ -295,40 +295,40 @@ export const OnePool: React.FC<Props> = ({
               new BN((1e12).toString())
             )
           : new BN((1e18 * amountValue).toFixed(0));
-      txWrapper(getLM().methods.withdraw(_amount).send({ from: address }), {
-        // addToast,
-        eventName:
-          amount === 0
-            ? 'Claim from Liquidity Mining'
-            : `Unstake ${amount} ${NETWORK_DATA.MINING_POOLS[miningIndex].lpTicker}`,
-        chainData,
-        onConfirm() {
-          setSlpBalance((val) => val + (amount as number));
-          setStaked((val) => val - (amount as number));
-          setToUnstake(0);
-          onCLNYBalanceUpdate(address); // user receives clny
-          setRetryFetchParams({}); // update data
-          setIsClaiming(false);
-          amount === 0
-            ? mixpanel.track('LM Collect succeed', { amount })
-            : mixpanel.track('LM Unstake succeed', { amount });
-          setModalState('');
-          setTransferMode('');
-        },
-        onFail() {
-          setToUnstake(0);
-          setIsClaiming(false);
-          amount === 0
-            ? mixpanel.track('LM Collect failed', { amount })
-            : mixpanel.track('LM Unstake failed', { amount });
-          setModalState('');
-          setTransferMode('');
-          setToUnstake(0);
-        },
-        onPending() {
-          setIsClaiming(true);
-        }
-      });
+      // txWrapper(getLM().methods.withdraw(_amount).send({ from: address }), {
+      //   // addToast,
+      //   eventName:
+      //     amount === 0
+      //       ? 'Claim from Liquidity Mining'
+      //       : `Unstake ${amount} ${NETWORK_DATA.MINING_POOLS[miningIndex].lpTicker}`,
+      //   chainData,
+      //   onConfirm() {
+      //     setSlpBalance((val) => val + (amount as number));
+      //     setStaked((val) => val - (amount as number));
+      //     setToUnstake(0);
+      //     onCLNYBalanceUpdate(address); // user receives clny
+      //     setRetryFetchParams({}); // update data
+      //     setIsClaiming(false);
+      //     amount === 0
+      //       ? mixpanel.track('LM Collect succeed', { amount })
+      //       : mixpanel.track('LM Unstake succeed', { amount });
+      //     setModalState('');
+      //     setTransferMode('');
+      //   },
+      //   onFail() {
+      //     setToUnstake(0);
+      //     setIsClaiming(false);
+      //     amount === 0
+      //       ? mixpanel.track('LM Collect failed', { amount })
+      //       : mixpanel.track('LM Unstake failed', { amount });
+      //     setModalState('');
+      //     setTransferMode('');
+      //     setToUnstake(0);
+      //   },
+      //   onPending() {
+      //     setIsClaiming(true);
+      //   }
+      // });
     },
     [chainData, getLM, miningIndex, onCLNYBalanceUpdate, multiplier]
   );

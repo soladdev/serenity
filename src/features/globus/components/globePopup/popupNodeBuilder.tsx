@@ -3,7 +3,7 @@ import ReactDOM from 'react-dom';
 import Ethereum from '@api/etheriumWeb3';
 import { generateBlockie } from '@global/utils/blockie.canvas';
 import { EMPTY_ADDRESS } from '@global/utils/etc';
-import { callWrapper } from '@global/utils/tx-wrapper';
+// import { callWrapper } from '@global/utils/tx-wrapper';
 import { BN } from '@harmony-js/crypto';
 import { CURRENT_CHAIN } from '@root/settings/chains';
 import Web3 from 'web3';
@@ -41,19 +41,19 @@ const PopupFeesSection: React.FC<Props> = ({
 
   React.useEffect(() => {
     if (!fee && !occupied) {
-      callWrapper<string | BN>(gm, {
-        method: 'getFee',
-        // addToast: () => {},
-        errorText: 'Fail getting claiming fees',
-        params: [1, localStorage.getItem('referralAddress') ?? EMPTY_ADDRESS],
-        from: address,
-        type: CURRENT_CHAIN.x2
-      }).then((_fee) => {
-        if (_fee && +_fee) {
-          externalState.fee = +Web3.utils.fromWei(_fee, 'ether');
-          setFee(externalState.fee);
-        }
-      });
+      // callWrapper<string | BN>(gm, {
+      //   method: 'getFee',
+      //   // addToast: () => {},
+      //   errorText: 'Fail getting claiming fees',
+      //   params: [1, localStorage.getItem('referralAddress') ?? EMPTY_ADDRESS],
+      //   from: address,
+      //   type: CURRENT_CHAIN.x2
+      // }).then((_fee) => {
+      //   if (_fee && +_fee) {
+      //     externalState.fee = +Web3.utils.fromWei(_fee, 'ether');
+      //     setFee(externalState.fee);
+      //   }
+      // });
     }
   }, [address]);
 
