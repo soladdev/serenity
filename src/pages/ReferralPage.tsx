@@ -5,7 +5,6 @@ import { MarsNavDisconnectButton } from '@features/global/styles/app.styles';
 import { RGB_BLACK } from '@features/global/styles/variables';
 import { trackUserEvent } from '@global/utils/analytics';
 import { fromWeiValue } from '@global/utils/fromWei';
-import { callWrapper } from '@global/utils/tx-wrapper';
 import { ArrowRight } from '@root/images/icons/ArrowDown';
 import { userGameManagerSelector } from '@selectors/commonAppSelectors';
 import { addressSelector } from '@selectors/userStatsSelectors';

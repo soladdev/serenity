@@ -66,7 +66,6 @@ export const LandsSidebar = () => {
   const { tokens } = useBalance();
   const isMobile = useMediaQuery(`(max-width: ${MOBILE_BREAKPOINT}px)`);
 
-
   const getContent = () => {
     if (sidebarType === 'cart') {
       return <CartList />;
@@ -116,19 +115,19 @@ export const NoLandsSidebarView = () => {
 
   const { mintNft } = useSolanaWeb3();
 
-  const mintLandSolana = async() => {
+  const mintLandSolana = async () => {
     try {
       await mintNft();
     } catch (error) {
       console.log(error);
     }
-  }
+  };
 
   const onBuyLandClick = () => {
     if (isHarmonyChains) {
       return window.open(LINKS.harmony.nftKey, '_blank');
     } else {
-      // addToast('You can buy new lands on the globe', { appearance: 'info' });
+      toast('You can buy new lands on the globe', { appearance: 'info' });
     }
   };
 
@@ -173,7 +172,11 @@ export const NoLandsSidebarView = () => {
           <br></br>
           <Button onClick={onBuyLandClick} text="Mint land" variant="common" />
           <p></p>
-          <Button onClick={() => mintLandSolana()} text="Mint land on Solana" variant="common" />
+          <Button
+            onClick={() => mintLandSolana()}
+            text="Mint land on Solana"
+            variant="common"
+          />
           <ButtonSubText>
             {NETWORK_DATA.ECONOMY === 'fixed'
               ? ''

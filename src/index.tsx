@@ -4,7 +4,7 @@ import { Provider } from 'react-redux';
 import * as buffer from 'buffer';
 (window as any).Buffer = buffer.Buffer;
 
-import { ToastProvider } from 'react-toast-notifications';
+import { ToastContainer } from 'react-toastify';
 import { Music } from '@features/global/components/musics/Music';
 import { store } from '@redux/store';
 import GlobalStyle from '@root/features/global/styles/global.styles';
@@ -28,6 +28,8 @@ ReactDOM.render(
       <GlobalStyle />
       <Music />
     </Fragment>
+    ,
+    <ToastContainer />
   </Provider>,
   document.getElementById(ROOT_ID)
 );
