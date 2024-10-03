@@ -62,6 +62,7 @@ import {
   SelectBlock,
   TitleBlock
 } from './avatarList.styled';
+import { AppDispatch } from '@redux/store';
 
 interface AvatarsListProps {
   isAvatarCryoSelectMode?: boolean;
@@ -103,7 +104,7 @@ export const AvatarsList = ({
   const { cryoManager, gameManager } = useContracts();
   const { tokens } = useBalance();
   const { address } = usePersonalInfo();
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
   const { isAvatarsMintingAvailable, isMissionsAvailable } = useFlags();
   const [isInitialLoad, setInitialLoad] = useState(
     !Boolean(userAvatars?.length)

@@ -42,7 +42,7 @@ const logDevInfo = (events: string[] | string, groupName?: string) => {
   const isDevMode = process.env.NODE_ENV === 'development';
   if (!isDevMode) return;
   if (Array.isArray(events)) {
-    console.group(`${groupName}:` ?? 'Dev logs:');
+    console.group(`${groupName}:`);
     events.forEach((event) => console.log(event));
     console.groupEnd();
     return;

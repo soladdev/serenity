@@ -118,15 +118,16 @@ export const avatarsSlice = createSlice({
       state.isAvatarsSelectMode = false;
     }
   },
-  extraReducers: {
-    [fetchAvatarsData.pending.toString()]: (state) => {
-      state.status = 'pending';
-      state.error = null;
-    },
-    [fetchAvatarsData.fulfilled.toString()]: (state, action) => {
-      state.status = 'fulfilled';
-      state.userFilterAvatars = action.payload;
-    }
+  extraReducers: (builder) => {
+    builder
+      .addCase(fetchAvatarsData.pending, (state) => {
+        state.status = 'pending';
+        state.error = null;
+      })
+      .addCase(fetchAvatarsData.fulfilled, (state, action) => {
+        state.status = 'fulfilled';
+        state.userFilterAvatars = action.payload;
+      });
   }
 });
 

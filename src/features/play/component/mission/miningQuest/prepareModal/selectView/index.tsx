@@ -97,7 +97,7 @@ export const PrepareSelectView = ({
                   <GearItemWrapper isSelected={isSelected} key={src}>
                     <GearItemImgWrapper
                       key={src}
-                      bgImg={`${src}.jpg` ?? ''}
+                      bgImg={`${src}.jpg`}
                       isLocked={locked}
                     >
                       <LootboxCardSignWrapper

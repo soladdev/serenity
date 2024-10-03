@@ -94,9 +94,7 @@ export const AvatarUI = ({ isQuestsView }: UserAvatarUIProps) => {
           </NameCompactText>
           <Speciality>{speciality ?? ''}</Speciality>
           <AvatarLvlXp>
-            {`LVL ${currentLevelFromXp(expValue)} | XP ${expValue}` ?? (
-              <>&nbsp;</>
-            )}
+            {`LVL ${currentLevelFromXp(expValue)} | XP ${expValue}`}
           </AvatarLvlXp>
         </NameSpecialityBlock>
       </AvatarBlock>
