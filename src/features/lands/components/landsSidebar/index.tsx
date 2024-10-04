@@ -16,6 +16,7 @@ import {
   LandPlotOuterWrapper,
   LandPlotTitleLine
 } from '@features/lands/styles/landPlotNew.styles';
+import { toast } from 'react-toastify';
 import { getClnySpeedLabel } from '@features/lands/utils/formating';
 import { navigateToGlobeLand } from '@features/lands/utils/globusNavigation';
 import { useRevshare } from '@features/revshare/hooks/useRevshare';
@@ -127,7 +128,7 @@ export const NoLandsSidebarView = () => {
     if (isHarmonyChains) {
       return window.open(LINKS.harmony.nftKey, '_blank');
     } else {
-      toast('You can buy new lands on the globe', { appearance: 'info' });
+      toast('You can buy new lands on the globe');
     }
   };
 

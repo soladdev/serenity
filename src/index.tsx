@@ -5,6 +5,7 @@ import * as buffer from 'buffer';
 (window as any).Buffer = buffer.Buffer;
 
 import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 import { Music } from '@features/global/components/musics/Music';
 import { store } from '@redux/store';
 import GlobalStyle from '@root/features/global/styles/global.styles';
