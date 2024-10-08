@@ -314,6 +314,13 @@ export const initView = (
     tokenRef.current = token === null ? null : token.toString();
   });
 
+  view.on('click', (event) => {
+    const point = view.toMap({ x: event.x, y: event.y }) ?? {};
+    const { latitude, longitude } = point as any;
+    const token = toTokenNumber(latitude, longitude);
+    console.log('🚀 ~ view.on ~ token:', token);
+  });
+
   logDevInfo('RENDERED VIEW');
 
   return {

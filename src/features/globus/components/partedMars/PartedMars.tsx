@@ -49,10 +49,14 @@ export const PartedMars = ({
     if (!hoverLayer.current) {
       return;
     }
+    console.log('=============================');
     hoverLayer.current.removeAll();
+    console.log(myTokens);
+    console.log(allTokens);
     if (myTokens === null || allTokens === null) {
       return;
     }
+    console.log('-----------------------------');
     if (curToken !== null) {
       const { x, y } = parseTokenNumber(curToken) ?? {};
       if (x !== undefined && y !== undefined) {
@@ -62,14 +66,10 @@ export const PartedMars = ({
         const polygon = {
           type: 'polygon',
           rings: [
-            // [longitudes[0], latitudes[0]],
-            // [longitudes[0], latitudes[1]],
-            // [longitudes[1], latitudes[1]],
-            // [longitudes[1], latitudes[0]]
-            [1000, 500],
-            [6000, 1000],
-            [2000, 2000],
-            [1000, 1000]
+            [longitudes[0], latitudes[0]],
+            [longitudes[0], latitudes[1]],
+            [longitudes[1], latitudes[1]],
+            [longitudes[1], latitudes[0]]
           ],
           spatialReference: { wkid: 104971 }
         };
@@ -146,7 +146,11 @@ export const PartedMars = ({
                 [longitudes[0], latitudes[0]],
                 [longitudes[0], latitudes[1]],
                 [longitudes[1], latitudes[1]],
-                [longitudes[1], latitudes[0]]
+                [longitudes[1], latitudes[0]],
+                [0, 500],
+                [6000, 1000],
+                [2000, 2000],
+                [1000, 0]
               ],
               spatialReference: { wkid: 104971 }
             };
