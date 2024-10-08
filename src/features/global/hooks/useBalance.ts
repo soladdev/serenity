@@ -90,6 +90,7 @@ export const useBalance = () => {
   const userBalance = useSelector(userBalanceSelector);
   const plotTokens = useSelector(tokensSelector);
   const tokens = useSelector(tokensSelector);
+  // const tokens = ["1000", "10000"]
   const isLoadingTokens = useSelector(isLoadingTokensSelector);
 
   const earnedAmount = useSelector(earnedAmountSelector);

@@ -1,5 +1,5 @@
 import React, { Fragment } from 'react';
-import ReactDOM from 'react-dom';
+import ReactDOM from 'react-dom/client';
 import { Provider } from 'react-redux';
 import * as buffer from 'buffer';
 (window as any).Buffer = buffer.Buffer;
@@ -19,8 +19,9 @@ import { SolWalletProvider } from './SolWalletProvider';
 const ROOT_ID = 'root';
 mixpanel.init(process.env.REACT_APP_MIXPANEL_TOKEN ?? '', { debug: true });
 mixpanel.track('App initialized');
+const root = ReactDOM.createRoot(document.getElementById(ROOT_ID));
 
-ReactDOM.render(
+root.render(
   <Provider store={store}>
     <Fragment>
       <SolWalletProvider>
@@ -31,6 +32,5 @@ ReactDOM.render(
     </Fragment>
     ,
     <ToastContainer />
-  </Provider>,
-  document.getElementById(ROOT_ID)
+  </Provider>
 );
