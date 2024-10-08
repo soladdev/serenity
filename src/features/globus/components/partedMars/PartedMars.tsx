@@ -62,10 +62,14 @@ export const PartedMars = ({
         const polygon = {
           type: 'polygon',
           rings: [
-            [longitudes[0], latitudes[0]],
-            [longitudes[0], latitudes[1]],
-            [longitudes[1], latitudes[1]],
-            [longitudes[1], latitudes[0]]
+            // [longitudes[0], latitudes[0]],
+            // [longitudes[0], latitudes[1]],
+            // [longitudes[1], latitudes[1]],
+            // [longitudes[1], latitudes[0]]
+            [1000, 500],
+            [6000, 1000],
+            [2000, 2000],
+            [1000, 1000]
           ],
           spatialReference: { wkid: 104971 }
         };

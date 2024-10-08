@@ -5,6 +5,7 @@ import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 import GraphicsLayer from '@arcgis/core/layers/GraphicsLayer';
 import TileLayer from '@arcgis/core/layers/TileLayer';
 import Map from '@arcgis/core/Map';
+import Color from '@arcgis/core/Color.js';
 import SceneView from '@arcgis/core/views/SceneView';
 import { toLat, toLong, toTokenNumber } from '@features/globus/utils/methods';
 import { logDevInfo } from '@global/utils/analytics';
@@ -199,6 +200,11 @@ export const initView = (
         // ambientOcclusionEnabled: false
         // cameraTrackingEnabled: false,
       }
+    },
+    highlightOptions: {
+      haloColor: new Color([255, 38, 150]),
+      color: new Color([255, 255, 255]),
+      fillOpacity: 0.3
     }
   });
 
