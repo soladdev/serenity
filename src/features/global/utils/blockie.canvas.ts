@@ -5,6 +5,7 @@ const COLORS: Record<string, [string, string, string, string]> = {
   hartest: ['#dd4', '#745', '#d23', ''],
   mumbai: ['#803bd4', '#b176ea', '#413f67', '^&'],
   polygon: ['#803bd4', '#b176ea', '#413f67', '^&'],
+  solana: ['#000', '#b176ea', '#413f67', '^&'],
   fuji: ['#dd4', '#745', '#d23', '']
 };
 
@@ -12,7 +13,7 @@ export const generateBlockie = (id: number, network?: string) => {
   const [color, bgcolor, spotcolor, seedSalt] =
     COLORS[
       network === undefined
-        ? process.env.REACT_APP_NETWORK ?? 'harmony'
+        ? (process.env.REACT_APP_NETWORK ?? 'harmony')
         : network
     ];
   return blockies({

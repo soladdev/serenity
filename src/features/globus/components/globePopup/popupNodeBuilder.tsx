@@ -1,6 +1,5 @@
 import React from 'react';
-import ReactDOM from 'react-dom';
-import Ethereum from '@api/etheriumWeb3';
+import ReactDOM from 'react-dom/client';
 import { generateBlockie } from '@global/utils/blockie.canvas';
 import { EMPTY_ADDRESS } from '@global/utils/etc';
 // import { callWrapper } from '@global/utils/tx-wrapper';
@@ -37,7 +36,6 @@ const PopupFeesSection: React.FC<Props> = ({
 }) => {
   // здесь редакс не получится использовать, потому что ниже свой ReactDOM.render вне общего контекста
   const [fee, setFee] = React.useState(externalState.fee);
-  const gm = Ethereum.getGameManager();
 
   React.useEffect(() => {
     if (!fee && !occupied) {
@@ -99,6 +97,16 @@ export const buildPopup = async ({
   claim,
   address
 }: Props): Promise<HTMLDivElement> => {
+  console.log(
+    longitudes,
+    latitudes,
+    token,
+    occupied,
+    balance,
+    currency,
+    claim,
+    address
+  );
   window.dataLayer.push({
     event: 'popup.render',
     token,
@@ -108,7 +116,9 @@ export const buildPopup = async ({
   });
 
   const popupNode = document.createElement('div');
-  ReactDOM.render(
+  const root = ReactDOM.createRoot(popupNode);
+
+  root.render(
     <div className="popup">
       <div className="popup__column" id="token_pic">
         <img
@@ -129,8 +139,8 @@ export const buildPopup = async ({
           address={address}
         />
       </div>
-    </div>,
-    popupNode
+    </div>
   );
-  return popupNode;
+  console.log('🚀 ~ root:', root);
+  return root;
 };

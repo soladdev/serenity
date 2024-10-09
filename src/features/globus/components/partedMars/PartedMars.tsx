@@ -7,7 +7,8 @@ import SceneView from '@arcgis/core/views/SceneView';
 import { buildPopup } from '@features/globus/components/globePopup/popupNodeBuilder';
 import {
   PartedMarsMainWrapper,
-  PartedMarsViewWrapper
+  PartedMarsViewWrapper,
+  MintButton
 } from '@features/globus/styles/partedMars.styles';
 import { initView } from '@features/globus/utils/initView';
 import {
@@ -48,6 +49,9 @@ export const PartedMars = ({
   const tokensLayer = React.useRef<GraphicsLayer | null>(null);
   const address = useSelector(addressSelector);
 
+  const mintNft = (num: number) => {
+    console.log(num);
+  };
   React.useEffect(() => {
     if (!hoverLayer.current) {
       return;
@@ -87,24 +91,34 @@ export const PartedMars = ({
           }
         };
 
+        const buttonHTML = `<MintButton onclick="mintNft('${1}')">Mint Nft</MintButton>`;
         const _curToken = curToken;
         const polygonGraphic = new Graphic({
           geometry: polygon,
-          symbol: markerSymbol
-          // popupTemplate: {
-          //   title: `Land Plot #${_curToken}`,
-          //   content: () =>
-          //     buildPopup({
-          //       longitudes,
-          //       latitudes,
-          //       token: +curToken,
-          //       occupied: allTokens.includes(`${curToken}`),
-          //       balance,
-          //       currency,
-          //       claim,
-          //       address
-          //     })
-          // }
+          symbol: markerSymbol,
+          attributes: {
+            Name: 'Diagram Infos',
+            Description: buttonHTML
+          },
+          popupTemplate: {
+            title: `Land Plot #${_curToken}`,
+            content: () => {
+              console.log(100);
+              return buttonHTML;
+              // return buildPopup({
+              //   longitudes,
+              //   latitudes,
+              //   token: +curToken,
+              //   // occupied: allTokens.includes(`${curToken}`),
+              //   occupied: false,
+              //   balance,
+              //   currency,
+              //   claim,
+              //   address
+              // });
+            }
+            // content: '{Description}'
+          }
         });
         hoverLayer.current.add(polygonGraphic);
       }

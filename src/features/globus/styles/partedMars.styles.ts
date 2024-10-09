@@ -14,4 +14,9 @@ const PartedMarsViewWrapper = styled.div<ContentWrapperType>`
   position: absolute;
 `;
 
-export { PartedMarsMainWrapper, PartedMarsViewWrapper };
+const MintButton = styled.button`
+  background-color: 'red';
+  border: 1px solid blue;
+`;
+
+export { PartedMarsMainWrapper, PartedMarsViewWrapper, MintButton };
