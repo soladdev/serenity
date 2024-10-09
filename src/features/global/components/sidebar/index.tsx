@@ -150,26 +150,26 @@ const Sidebar = ({ isMobile }: { isMobile: boolean }) => {
 
   const availableRoutes = useMemo(() => {
     return [
-      {
-        route: '/',
-        icon: HomeIcon,
-        isActive: true,
-        withCounter: false,
-        count: 0,
-        name: SIDEBAR_ROUTES_NAMES.home,
-        trackEvent: 'Home page clicked'
-      },
-      {
-        route: '/profile/',
-        onClick: () => {
-          return navigate('/profile/0');
-        },
-        icon: ProfileIcons,
-        isActive: true,
-        withCounter: false,
-        count: 0,
-        name: SIDEBAR_ROUTES_NAMES.profile
-      },
+      // {
+      //   route: '/',
+      //   icon: HomeIcon,
+      //   isActive: true,
+      //   withCounter: false,
+      //   count: 0,
+      //   name: SIDEBAR_ROUTES_NAMES.home,
+      //   trackEvent: 'Home page clicked'
+      // },
+      // {
+      //   route: '/profile/',
+      //   onClick: () => {
+      //     return navigate('/profile/0');
+      //   },
+      //   icon: ProfileIcons,
+      //   isActive: true,
+      //   withCounter: false,
+      //   count: 0,
+      //   name: SIDEBAR_ROUTES_NAMES.profile
+      // },
       {
         route: '/lands',
         onClick: () => {
@@ -186,28 +186,28 @@ const Sidebar = ({ isMobile }: { isMobile: boolean }) => {
         count: 0,
         name: SIDEBAR_ROUTES_NAMES.lands,
         trackEvent: 'Lands page clicked'
-      },
-      {
-        route: '/play/',
-        onClick: () => {
-          return navigate('/play/0');
-        },
-        icon: PlayIcon,
-        isActive: false,
-        withCounter: isMissionsAvailable,
-        count: availableMissionsCount as number,
-        name: SIDEBAR_ROUTES_NAMES.play,
-        trackEvent: 'Play page clicked'
-      },
-      {
-        route: '/xchange',
-        icon: DexIcon,
-        isActive: false,
-        withCounter: false,
-        count: 0,
-        name: SIDEBAR_ROUTES_NAMES.dex,
-        trackEvent: 'DEX page clicked (harmony only)'
       }
+      // {
+      //   route: '/play/',
+      //   onClick: () => {
+      //     return navigate('/play/0');
+      //   },
+      //   icon: PlayIcon,
+      //   isActive: false,
+      //   withCounter: isMissionsAvailable,
+      //   count: availableMissionsCount as number,
+      //   name: SIDEBAR_ROUTES_NAMES.play,
+      //   trackEvent: 'Play page clicked'
+      // },
+      // {
+      //   route: '/xchange',
+      //   icon: DexIcon,
+      //   isActive: false,
+      //   withCounter: false,
+      //   count: 0,
+      //   name: SIDEBAR_ROUTES_NAMES.dex,
+      //   trackEvent: 'DEX page clicked (harmony only)'
+      // }
       // {
       //   route: '/governance',
       //   icon: GovernanceIcon,

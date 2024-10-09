@@ -39,7 +39,8 @@ const polylineSymbol = {
 export const initView = (
   tokenRef: React.MutableRefObject<string | null>,
   handleClaim: (tokens: number[], address: string, web3: Web3) => void,
-  setCurToken: React.Dispatch<React.SetStateAction<string | null>>
+  setCurToken: React.Dispatch<React.SetStateAction<string | null>>,
+  setSelectedParcel: React.Dispatch<React.SetStateAction<string | null>>
 ): {
   tokenLayer: GraphicsLayer;
   hoverLayer: GraphicsLayer;
@@ -310,14 +311,16 @@ export const initView = (
     const point = view.toMap({ x: evt.x, y: evt.y }) ?? {};
     const { latitude, longitude } = point as any;
     const token = toTokenNumber(latitude, longitude);
-    setCurToken(token === null ? null : token.toString());
-    tokenRef.current = token === null ? null : token.toString();
+    // setCurToken(token === null ? null : token.toString());
+    // tokenRef.current = token === null ? null : token.toString();
   });
 
   view.on('click', (event) => {
     const point = view.toMap({ x: event.x, y: event.y }) ?? {};
     const { latitude, longitude } = point as any;
     const token = toTokenNumber(latitude, longitude);
+    setCurToken(token === null ? null : token.toString());
+    setSelectedParcel(token.toString());
     console.log('🚀 ~ view.on ~ token:', token);
   });
 

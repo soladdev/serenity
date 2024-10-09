@@ -39,6 +39,9 @@ export const PartedMars = ({
   currency
 }: Props) => {
   const [curToken, setCurToken] = React.useState<string | null>(null);
+  const [selectedParcel, setSelectedParcel] = React.useState<string | null>(
+    null
+  );
   const tokenRef = React.useRef<string | null>(null);
   const hoverLayer = React.useRef<GraphicsLayer>();
   const view = React.useRef<SceneView | null>(null);
@@ -49,14 +52,10 @@ export const PartedMars = ({
     if (!hoverLayer.current) {
       return;
     }
-    console.log('=============================');
     hoverLayer.current.removeAll();
-    console.log(myTokens);
-    console.log(allTokens);
-    if (myTokens === null || allTokens === null) {
-      return;
-    }
-    console.log('-----------------------------');
+    // if (myTokens === null || allTokens === null) {
+    //   return;
+    // }
     if (curToken !== null) {
       const { x, y } = parseTokenNumber(curToken) ?? {};
       if (x !== undefined && y !== undefined) {
@@ -75,27 +74,37 @@ export const PartedMars = ({
         };
 
         const simpleFillSymbolHover = !allTokens?.includes(curToken)
-          ? simpleFillSymbol([33, 222, 33, 0.5]) // Green
+          ? // ? simpleFillSymbol([33, 222, 33, 0.5]) // Green
+            simpleFillSymbol([8, 194, 255, 1])
           : simpleFillSymbol([200, 0, 0, 0.6]); // Red
+        const markerSymbol = {
+          type: 'simple-fill', // autocasts as new SimpleMarkerSymbol()
+          color: [8, 194, 255],
+          outline: {
+            // autocasts as new SimpleLineSymbol()
+            color: [255, 255, 255],
+            width: 2
+          }
+        };
 
         const _curToken = curToken;
         const polygonGraphic = new Graphic({
           geometry: polygon,
-          symbol: simpleFillSymbolHover,
-          popupTemplate: {
-            title: `Land Plot #${_curToken}`,
-            content: () =>
-              buildPopup({
-                longitudes,
-                latitudes,
-                token: +curToken,
-                occupied: allTokens.includes(`${curToken}`),
-                balance,
-                currency,
-                claim,
-                address
-              })
-          }
+          symbol: markerSymbol
+          // popupTemplate: {
+          //   title: `Land Plot #${_curToken}`,
+          //   content: () =>
+          //     buildPopup({
+          //       longitudes,
+          //       latitudes,
+          //       token: +curToken,
+          //       occupied: allTokens.includes(`${curToken}`),
+          //       balance,
+          //       currency,
+          //       claim,
+          //       address
+          //     })
+          // }
         });
         hoverLayer.current.add(polygonGraphic);
       }
@@ -111,7 +120,7 @@ export const PartedMars = ({
         tokenLayer: _tl,
         hoverLayer: _hl,
         view: _view
-      } = initView(tokenRef, handleClaim, setCurToken);
+      } = initView(tokenRef, handleClaim, setCurToken, setSelectedParcel);
       tokensLayer.current = _tl;
       hoverLayer.current = _hl;
       view.current = _view;
@@ -146,11 +155,7 @@ export const PartedMars = ({
                 [longitudes[0], latitudes[0]],
                 [longitudes[0], latitudes[1]],
                 [longitudes[1], latitudes[1]],
-                [longitudes[1], latitudes[0]],
-                [0, 500],
-                [6000, 1000],
-                [2000, 2000],
-                [1000, 0]
+                [longitudes[1], latitudes[0]]
               ],
               spatialReference: { wkid: 104971 }
             };
