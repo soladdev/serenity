@@ -116,13 +116,13 @@
           "isSigner": false
         },
         {
-          "name": "nftMasterEditionAccount",
-          "isMut": true,
+          "name": "tokenProgram",
+          "isMut": false,
           "isSigner": false
         },
         {
-          "name": "tokenProgram",
-          "isMut": false,
+          "name": "nftMasterEditionAccount",
+          "isMut": true,
           "isSigner": false
         },
         {
@@ -237,6 +237,6 @@
     }
   ],
   "metadata": {
-    "address": "5gZT3SRnSPNzUseR7zGMUN38niMXRByotAm6spNN39q2"
+    "address": "9XU7fRQAerWbwxXAem8gH8PBtzVijDa2k2d8QgtUyc1A"
   }
 }

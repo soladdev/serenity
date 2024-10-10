@@ -50,9 +50,7 @@ export const PartedMars = ({
   const tokensLayer = React.useRef<GraphicsLayer | null>(null);
   const address = useSelector(addressSelector);
 
-  const mintNft = (num: number) => {
-    console.log(num);
-  };
+  const mintNft = (num: string) => {};
   React.useEffect(() => {
     if (!hoverLayer.current) {
       return;
@@ -107,45 +105,63 @@ export const PartedMars = ({
             // content: () => {
             //   console.log(100);
             //   return buttonHTML;
-            //   // return buildPopup({
-            //   //   longitudes,
-            //   //   latitudes,
-            //   //   token: +curToken,
-            //   //   // occupied: allTokens.includes(`${curToken}`),
-            //   //   occupied: false,
-            //   //   balance,
-            //   //   currency,
-            //   //   claim,
-            //   //   address
-            //   // });
+            // return buildPopup({
+            //   longitudes,
+            //   latitudes,
+            //   token: +curToken,
+            //   // occupied: allTokens.includes(`${curToken}`),
+            //   occupied: false,
+            //   balance,
+            //   currency,
+            //   claim,
+            //   address
+            // });
             // }
             // content: '{Description}'
             outFields: ['*'],
             content: [
-              {
-                type: 'media', // Autocasts to MediaContent
-                title: 'Users can mint and own their NFTs.',
-                mediaInfos: [
-                  // Image from the US Census website regarding the national social and economic well-being.
-                  {
-                    type: 'image',
-                    caption: buttonHTML,
-                    value: {
-                      sourceURL:
-                        'https://img.freepik.com/free-vector/earth-inside-network-lines_1017-8010.jpg?size=626&ext=jpg&uid=R167766100&ga=GA1.1.1128358392.1728582105&semt=ais_hybrid-rr-similar'
-                    }
-                  }
-                ]
-              },
+              // {
+              //   type: 'media', // Autocasts to MediaContent
+              //   title: 'Users can mint and own their NFTs.',
+              //   mediaInfos: [
+              //     // Image from the US Census website regarding the national social and economic well-being.
+              //     {
+              //       type: 'image',
+              //       // caption: buttonHTML,
+              //       value: {
+              //         sourceURL:
+              //           'https://img.freepik.com/free-vector/earth-inside-network-lines_1017-8010.jpg?size=626&ext=jpg&uid=R167766100&ga=GA1.1.1128358392.1728582105&semt=ais_hybrid-rr-similar'
+              //       }
+              //     }
+              //   ]
+              // },
               {
                 type: 'custom',
                 creator: (graphic) => {
                   // could also check if button already created
                   // and just reuse it
                   btn = document.createElement('button');
-                  btn.innerText = 'Click me';
-                  btn.addEventListener('click', mintNft(11));
-                  return btn;
+                  btn.innerText = 'Mint Nft';
+                  btn.style.border = '2px solid #3498db'; // Example border
+                  btn.style.borderRadius = '5px'; // Rounded corners
+                  btn.style.fontFamily = 'Arial, sans-serif'; // Font family
+                  btn.style.fontSize = '16px'; // Font size
+                  btn.style.color = '#ffffff'; // Text color
+                  btn.style.backgroundColor = '#3498db'; // Background color
+                  btn.style.cursor = 'pointer'; // Change cursor on hover
+                  btn.style.padding = '10px 20px'; // Padding
+                  btn.style.margin = 'auto';
+                  btn.style.marginBottom = '5px';
+                  btn.addEventListener('click', () => mintNft(curToken));
+                  const btnWrapper = document.createElement('div');
+                  btnWrapper.style.borderTop = '1px gray solid';
+                  btnWrapper.style.borderBottom = '1px gray solid';
+                  btnWrapper.style.display = 'flex';
+                  btnWrapper.style.justifyContent = 'center';
+                  btnWrapper.style.padding = '5px';
+                  btnWrapper.style.paddingTop = '8px';
+                  btnWrapper.append(btn);
+                  return btnWrapper;
                 }
               }
             ]
