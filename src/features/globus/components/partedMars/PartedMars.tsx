@@ -94,6 +94,7 @@ export const PartedMars = ({
 
         const buttonHTML = `<button onclick="mintNft('${1}')">Mint Nft</button>`;
         const _curToken = curToken;
+        let btn;
         const polygonGraphic = new Graphic({
           geometry: polygon,
           symbol: markerSymbol,
@@ -120,151 +121,32 @@ export const PartedMars = ({
             // }
             // content: '{Description}'
             outFields: ['*'],
-            // Set the fieldInfos at the PopupTemplate level so all the
-            // popup elements have the desired field formatting.
-            // fieldInfos: [
-            //   {
-            //     fieldName: 'B19049_001E',
-            //     visible: false,
-            //     label: 'Median Household Income',
-            //     format: {
-            //       places: 2,
-            //       digitSeparator: true
-            //     }
-            //   },
-            //   {
-            //     fieldName: 'B19049_001M',
-            //     label: 'Median Household Income - Margin of error',
-            //     visible: false,
-            //     format: {
-            //       places: 2,
-            //       digitSeparator: true
-            //     }
-            //   },
-            //   {
-            //     fieldName: 'B19049_002E',
-            //     label: 'Householder under 25 years',
-            //     visible: false,
-            //     format: {
-            //       digitSeparator: true
-            //     }
-            //   },
-            //   {
-            //     fieldName: 'B19049_003E',
-            //     label: 'Householder 25 to 44 years',
-            //     visible: false,
-            //     format: {
-            //       digitSeparator: true
-            //     }
-            //   },
-            //   {
-            //     fieldName: 'B19049_004E',
-            //     label: 'Householder 45 to 64 years',
-            //     visible: false,
-            //     format: {
-            //       digitSeparator: true
-            //     }
-            //   },
-            //   {
-            //     fieldName: 'B19049_005E',
-            //     label: 'Householder 65 years and over',
-            //     visible: false,
-            //     format: {
-            //       digitSeparator: true
-            //     }
-            //   },
-            //   {
-            //     fieldName: 'B19053_calc_pctSelfempE',
-            //     label:
-            //       'Percentage of households with any self employment-income'
-            //   },
-            //   {
-            //     fieldName: 'B19053_002E',
-            //     label: 'Households with any self employment-income',
-            //     visible: false
-            //   },
-            //   {
-            //     fieldName: 'B19053_003E',
-            //     label: 'Households with no self employment-income',
-            //     visible: false
-            //   },
-            //   {
-            //     fieldName: 'ALAND',
-            //     label: 'Land area (square meters)',
-            //     format: {
-            //       digitSeparator: true
-            //     }
-            //   }
-            // ],
-            // Set content elements in the order to display.
-            // The first element displayed is fields.
             content: [
               {
-                // Displays a table of fields configured in the fieldInfos.
-                // If no fieldInfos is specifically set in the content,
-                // it defaults to whatever may be set within the popupTemplate.
-                type: 'fields' // Autocasts to FieldsContent
-              },
-
-              {
-                // A descriptive text element. This element uses an attribute
-                // from the feature layer which displays a
-                // sentence giving the median household income of the area.
-                // Text elements can only be set within the content and HTML formatting is supported.
-                type: 'text', // Autocasts to TextContent
-                text: 'The median household income in this area is estimated to be <b>${B19049_001E}</b> (±${B19049_001M}).'
-              },
-
-              {
-                // A media element. This can be either an image or a chart.
-                // You specify these within the mediaInfos. The following creates bar
-                // and pie chart along with an image.
-                // Similar to text elements, media can only be set within the content.
                 type: 'media', // Autocasts to MediaContent
-                title: 'Median income details for {Name}',
+                title: 'Users can mint and own their NFTs.',
                 mediaInfos: [
-                  // Column chart that uses custom chart colors to represent specified fields.
-                  {
-                    title: '<b>Income by householder age</b>',
-                    type: 'column-chart',
-                    caption: 'Median household income by householder age.',
-                    value: {
-                      fields: [
-                        'B19049_002E',
-                        'B19049_003E',
-                        'B19049_004E',
-                        'B19049_005E'
-                      ],
-                      // Set the colors array to various shades of green since the chart represents income.
-                      colors: [
-                        new Color('#598c58'),
-                        new Color('#dde8b2'),
-                        new Color('#637349'),
-                        new Color('#becc97')
-                      ]
-                    }
-                  },
-                  // Pie chart that uses the default chart colors to represent specified fields.
-                  {
-                    title: '<b>Self employment income</b>',
-                    type: 'pie-chart',
-                    caption:
-                      'Households with or without self employment-income.',
-                    value: {
-                      fields: ['B19053_002E', 'B19053_003E']
-                    }
-                  },
                   // Image from the US Census website regarding the national social and economic well-being.
                   {
                     type: 'image',
-                    caption:
-                      "Image showing data measuring the nation's social and economic well-being.",
+                    caption: buttonHTML,
                     value: {
                       sourceURL:
-                        'https://www.census.gov/library/visualizations/2023/comm/well-being/_jcr_content/root/responsivegrid/embeddableimage.coreimg.jpeg/1694484822013/measuring-social-economic-well-being.jpeg'
+                        'https://img.freepik.com/free-vector/earth-inside-network-lines_1017-8010.jpg?size=626&ext=jpg&uid=R167766100&ga=GA1.1.1128358392.1728582105&semt=ais_hybrid-rr-similar'
                     }
                   }
                 ]
+              },
+              {
+                type: 'custom',
+                creator: (graphic) => {
+                  // could also check if button already created
+                  // and just reuse it
+                  btn = document.createElement('button');
+                  btn.innerText = 'Click me';
+                  btn.addEventListener('click', mintNft(11));
+                  return btn;
+                }
               }
             ]
           }
