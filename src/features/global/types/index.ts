@@ -1,4 +1,5 @@
-import { Contract } from 'web3-eth-contract';
+import { PublicKey } from '@solana/web3.js';
+import * as anchor from '@coral-xyz/anchor';
 
 export type ConnectEventsType = 'click' | 'switch';
 
@@ -66,4 +67,11 @@ export enum SIDEBAR_ROUTES_NAMES {
   governance = 'Governance',
   referral = 'Referral',
   mining = 'Mining'
+}
+
+export interface GlobalState {
+  vault: PublicKey;
+  owner: PublicKey;
+  feeWallet: PublicKey;
+  price: anchor.BN;
 }

@@ -137,3 +137,7 @@ export const REACT_APP_RPC_URL = process.env.REACT_APP_RPC_URL;
 export const REACT_APP_RPC_URL_DEV = process.env.REACT_APP_RPC_URL_DEV;
 export const GENERATE_SOURCEMAP = process.env.GENERATE_SOURCEMAP;
 export const FEE_WALLET = process.env.FEE_WALLET;
+export const GLOBAL_STATE_SEED = 'GLOBAL-STATE-SEED';
+export const VAULT_SEED = 'VAULT-SEED';
+
+export const PROGRAM_ID = '9XU7fRQAerWbwxXAem8gH8PBtzVijDa2k2d8QgtUyc1A';
