@@ -118,7 +118,7 @@ export const NoLandsSidebarView = () => {
 
   const mintLandSolana = async () => {
     try {
-      await mintNft();
+      // await mintNft();
     } catch (error) {
       console.log(error);
     }

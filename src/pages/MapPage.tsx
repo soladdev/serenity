@@ -29,7 +29,7 @@ function MapPage() {
 
   return (
     <div className="wrapper">
-      <LandsSidebar />
+      {/* <LandsSidebar /> */}
       {NETWORK_DATA.GLOBE === 'arcgis' && (
         <>
           <PartedMars
