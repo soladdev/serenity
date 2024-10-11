@@ -293,7 +293,8 @@ export const initView = (
     spatialReference: view.spatialReference
   });
 
-  const overlayColor = [4, 145, 19, 0.5]; // RGBA array (red, green, blue, alpha)
+  // this colors the entire globe overlay
+  const overlayColor = [0, 102, 153, 0.5]; // RGBA array (red, green, blue, alpha)
   const symbol = new SimpleFillSymbol({
     color: overlayColor,
     outline: null
