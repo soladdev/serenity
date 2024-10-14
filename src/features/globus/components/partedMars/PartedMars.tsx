@@ -190,7 +190,7 @@ export const PartedMars = ({
     // STEP 2 - render my tokens as soon as we get them
     // STEP 3 - render all other tokens as soon we get them
     if (myTokens !== null && allTokens !== null) {
-      const simpleFillSymbolOrange = simpleFillSymbol([227, 15, 15, 0.5]);
+      const simpleFillSymbolOrange = simpleFillSymbol([103, 202, 223, 0.5]);
       const simpleFillSymbolGreen = new PolygonSymbol3D({
         symbolLayers: [
           {

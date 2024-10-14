@@ -172,41 +172,44 @@ export const initView = (
   }
 
   const map = new Map({
-    ground: { layers: [marsElevation] },
-    layers: [marsImagery, gridLayer]
+    // ground: { layers: [marsElevation] },
+    layers: [
+      // marsImagery,
+      // gridLayer
+    ]
   });
 
-  map.add(tokenLayer);
-  map.add(hoverLayer);
+  // map.add(tokenLayer);
+  // map.add(hoverLayer);
   // map.add(cratersLayer);
 
   const view = new SceneView({
     map: map,
-    container: 'viewDiv',
-    qualityProfile: 'high',
-    spatialReference: { wkid: 104971 },
-    camera: {
-      position: {
-        x: -51,
-        y: -29.6,
-        z: 6000000,
-        spatialReference: { wkid: 104971 }
-      },
-      heading: 350,
-      tilt: 12.3
-    },
-    environment: {
-      lighting: {
-        directShadowsEnabled: false
-        // ambientOcclusionEnabled: false
-        // cameraTrackingEnabled: false,
-      }
-    },
-    highlightOptions: {
-      haloColor: new Color([255, 38, 150]),
-      color: new Color([255, 255, 255]),
-      fillOpacity: 0.3
-    }
+    container: 'viewDiv'
+    // qualityProfile: 'low',
+    // spatialReference: { wkid: 104971 },
+    // camera: {
+    //   position: {
+    //     x: -51,
+    //     y: -29.6,
+    //     z: 6000000,
+    //     spatialReference: { wkid: 104971 }
+    //   },
+    //   heading: 350,
+    //   tilt: 12.3
+    // },
+    // environment: {
+    //   lighting: {
+    //     // directShadowsEnabled: false
+    //     // ambientOcclusionEnabled: false
+    //     // cameraTrackingEnabled: false,
+    //   }
+    // },
+    // highlightOptions: {
+    //   // haloColor: new Color([255, 38, 150]),
+    //   // color: new Color([255, 255, 255]),
+    //   // fillOpacity: 0.3
+    // }
   });
 
   // const loader = new FBXLoader();
@@ -254,7 +257,7 @@ export const initView = (
 
   graphicsLayer.add(new Graphic(graphic2));
 
-  map.add(graphicsLayer);
+  // map.add(graphicsLayer);
 
   // code for adding static images
   const imageUrl = pepe;
@@ -303,7 +306,7 @@ export const initView = (
     geometry: polygon,
     symbol: symbol
   });
-  view.graphics.add(graphic);
+  // view.graphics.add(graphic);
   // code for adding color layer
 
   // @ts-ignore
