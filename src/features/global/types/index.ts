@@ -75,3 +75,11 @@ export interface GlobalState {
   feeWallet: PublicKey;
   price: anchor.BN;
 }
+
+export interface NftData {
+  name: string;
+  symbol: string;
+  description: string;
+  sellerFeeBasisPoints: number;
+  imageFile: string;
+}
