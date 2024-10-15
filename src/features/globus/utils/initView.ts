@@ -65,13 +65,15 @@ export const initView = (
   }
 
   const marsImagery = new TileLayer({
-    url: 'https://astro.arcgis.com/arcgis/rest/services/OnMars/MDIM/MapServer',
+    // url: 'https://astro.arcgis.com/arcgis/rest/services/OnMars/MDIM/MapServer',
+    url: 'https://services.arcgisonline.com/arcgis/rest/services/World_Terrain_Base/MapServer',
     title: 'Imagery',
     copyright: 'USGS Astrogeology Science Center, NASA, JPL, Esri'
   });
 
   const marsElevation = new ElevationLayer({
-    url: 'https://astro.arcgis.com/arcgis/rest/services/OnMars/MDEM200M/ImageServer',
+    // url: 'https://astro.arcgis.com/arcgis/rest/services/OnMars/MDEM200M/ImageServer',
+    url: 'https://sampleserver6.arcgisonline.com/arcgis/rest/services/OsoLandslide/OsoLandslide_After_3DTerrain/ImageServer',
     copyright:
       'NASA, ESA, HRSC, Goddard Space Flight Center, USGS Astrogeology Science Center, Esri'
   });
@@ -172,43 +174,40 @@ export const initView = (
   }
 
   const map = new Map({
-    // ground: { layers: [marsElevation] },
-    layers: [
-      // marsImagery,
-      // gridLayer
-    ]
+    ground: { layers: [marsElevation] },
+    layers: [marsImagery, gridLayer]
   });
 
-  // map.add(tokenLayer);
-  // map.add(hoverLayer);
+  map.add(tokenLayer);
+  map.add(hoverLayer);
   // map.add(cratersLayer);
 
   const view = new SceneView({
     map: map,
-    container: 'viewDiv'
+    container: 'viewDiv',
     // qualityProfile: 'low',
     // spatialReference: { wkid: 104971 },
-    // camera: {
-    //   position: {
-    //     x: -51,
-    //     y: -29.6,
-    //     z: 6000000,
-    //     spatialReference: { wkid: 104971 }
-    //   },
-    //   heading: 350,
-    //   tilt: 12.3
-    // },
-    // environment: {
-    //   lighting: {
-    //     // directShadowsEnabled: false
-    //     // ambientOcclusionEnabled: false
-    //     // cameraTrackingEnabled: false,
-    //   }
-    // },
+    camera: {
+      position: {
+        x: -51,
+        y: -29.6,
+        z: 6000000,
+        spatialReference: { wkid: 104971 }
+      },
+      heading: 350,
+      tilt: 12.3
+    },
+    environment: {
+      lighting: {
+        // directShadowsEnabled: false
+        // ambientOcclusionEnabled: false
+        // cameraTrackingEnabled: false,
+      }
+    }
     // highlightOptions: {
-    //   // haloColor: new Color([255, 38, 150]),
-    //   // color: new Color([255, 255, 255]),
-    //   // fillOpacity: 0.3
+    //   haloColor: new Color([255, 38, 150]),
+    //   color: new Color([255, 255, 255]),
+    //   fillOpacity: 0.3
     // }
   });
 
