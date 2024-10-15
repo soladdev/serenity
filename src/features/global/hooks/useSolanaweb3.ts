@@ -41,8 +41,15 @@ import { publicKey } from '@metaplex-foundation/umi';
 import { walletAdapterIdentity } from '@metaplex-foundation/umi-signer-wallet-adapters';
 
 import { IDL, Uranus } from '../../../contracts/uranus';
-import { FEE_WALLET, PROGRAM_ID, REACT_APP_RPC_URL_DEV } from '../constants';
+import {
+  FEE_WALLET,
+  NETWORK,
+  PROGRAM_ID,
+  REACT_APP_RPC_URL_DEV
+} from '../constants';
 import { getGasIxs, getGlobalState } from '../utils/contract';
+import { uploadMetadata } from '../utils/metadata';
+import { Metaplex } from '@metaplex-foundation/js';
 
 const connection = new Connection(REACT_APP_RPC_URL_DEV, 'confirmed');
 const opts = {
@@ -100,6 +107,15 @@ const useSolanaWeb3 = () => {
         symbol: 'Uranus',
         uri: 'https://raw.githubusercontent.com/687c/solana-nft-native-client/main/metadata.json'
       };
+
+      // const metaplex = Metaplex.make(connection, { cluster: NETWORK }).use(keypairIdentity(user)).use(bundlrStorage({
+      //   address: 'https://node1.bundlr.network',
+      //   // address: 'https://devnet.bundlr.network',
+      //   providerUrl: RPC,
+      //   timeout: 60000,
+      // }));
+
+      // const uri = await uploadMetadata(metaplex, nftData[0])
 
       const rentSysvar = web3.SYSVAR_RENT_PUBKEY;
 
