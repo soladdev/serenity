@@ -5,7 +5,6 @@ import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 import GraphicsLayer from '@arcgis/core/layers/GraphicsLayer';
 import TileLayer from '@arcgis/core/layers/TileLayer';
 import Map from '@arcgis/core/Map';
-import Color from '@arcgis/core/Color.js';
 import SceneView from '@arcgis/core/views/SceneView';
 import { toLat, toLong, toTokenNumber } from '@features/globus/utils/methods';
 import { logDevInfo } from '@global/utils/analytics';
@@ -66,7 +65,8 @@ export const initView = (
 
   const marsImagery = new TileLayer({
     // url: 'https://astro.arcgis.com/arcgis/rest/services/OnMars/MDIM/MapServer',
-    url: 'https://services.arcgisonline.com/arcgis/rest/services/World_Terrain_Base/MapServer',
+    // url: 'https://services.arcgisonline.com/arcgis/rest/services/World_Terrain_Base/MapServer',
+    url: 'https://developers.arcgis.com/javascript/latest/sample-code/import-gltf/live/tent.glb',
     title: 'Imagery',
     copyright: 'USGS Astrogeology Science Center, NASA, JPL, Esri'
   });
@@ -185,8 +185,9 @@ export const initView = (
   const view = new SceneView({
     map: map,
     container: 'viewDiv',
-    // qualityProfile: 'low',
-    // spatialReference: { wkid: 104971 },
+    // qualityProfile: 'high',
+    spatialReference: { wkid: 104971 },
+    // spatialReference: null,
     camera: {
       position: {
         x: -51,
@@ -204,11 +205,6 @@ export const initView = (
         // cameraTrackingEnabled: false,
       }
     }
-    // highlightOptions: {
-    //   haloColor: new Color([255, 38, 150]),
-    //   color: new Color([255, 255, 255]),
-    //   fillOpacity: 0.3
-    // }
   });
 
   // const loader = new FBXLoader();
@@ -295,8 +291,7 @@ export const initView = (
     spatialReference: view.spatialReference
   });
 
-  // this colors the entire globe overlay
-  const overlayColor = [0, 102, 153, 0.5]; // RGBA array (red, green, blue, alpha)
+  const overlayColor = [4, 145, 19, 0.5]; // RGBA array (red, green, blue, alpha)
   const symbol = new SimpleFillSymbol({
     color: overlayColor,
     outline: null
@@ -323,7 +318,7 @@ export const initView = (
     const { latitude, longitude } = point as any;
     const token = toTokenNumber(latitude, longitude);
     setCurToken(token === null ? null : token.toString());
-    setSelectedParcel(token.toString());
+    token != null && setSelectedParcel(token.toString());
     console.log('🚀 ~ view.on ~ token:', token);
   });
 
