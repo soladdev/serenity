@@ -23,6 +23,9 @@ import Web3 from 'web3';
 import Color from '@arcgis/core/Color';
 import { toast } from 'react-toastify';
 import useSolanaWeb3 from '@features/global/hooks/useSolanaweb3';
+import { apiPosts } from '@root/api/apiPost';
+import { NftData } from '@features/global/types';
+import { useWallet } from '@solana/wallet-adapter-react';
 
 interface Props {
   allTokens: string[] | null;
@@ -54,16 +57,22 @@ export const PartedMars = ({
   const [tokenSymbol, setTokenSymbol] = React.useState<string | null>(null);
   const address = useSelector(addressSelector);
   const { mintNft } = useSolanaWeb3();
+  const wallet = useWallet();
 
   const mint = async (num: string) => {
-    const txId = await mintNft();
-    if (txId == null) {
+    const nftLink = await mintNft();
+    if (nftLink == null) {
       toast.warn('Nft mint failed');
       return;
     }
-
+    const nftData: NftData = {
+      wallet: wallet.publicKey.toBase58(),
+      mintAddress: nftLink.mintAddress,
+      position: num
+    };
+    const result = await apiPosts.post('/mint', nftData);
     toast(
-      `Nft mint successed\nhttps://solana.fm/tx/${txId}?cluster=devnet-alpha`
+      `Nft mint successed\nhttps://solana.fm/tx/${nftLink.txId}?cluster=devnet-alpha`
     );
   };
   React.useEffect(() => {

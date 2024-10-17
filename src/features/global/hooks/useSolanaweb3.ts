@@ -56,6 +56,11 @@ const opts = {
   preflightCommitment: 'processed' as web3.Commitment
 };
 
+interface NftLink {
+  txId: string;
+  mintAddress: string;
+}
+
 const useSolanaWeb3 = () => {
   const wallet = useWallet();
 
@@ -65,7 +70,7 @@ const useSolanaWeb3 = () => {
     return provider;
   };
 
-  const mintNft = async (): Promise<string | null> => {
+  const mintNft = async (): Promise<NftLink | null> => {
     try {
       console.log(wallet);
       if (!wallet.connected) {
@@ -154,7 +159,10 @@ const useSolanaWeb3 = () => {
               preflightCommitment: 'confirmed'
             }
           );
-          return txId;
+          return {
+            mintAddress: mint.publicKey.toBase58(),
+            txId
+          };
         }
       } catch (err) {
         console.log('err', err);

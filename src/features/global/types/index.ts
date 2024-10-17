@@ -76,10 +76,16 @@ export interface GlobalState {
   price: anchor.BN;
 }
 
-export interface NftData {
+export interface NftMetadata {
   name: string;
   symbol: string;
   description: string;
   sellerFeeBasisPoints: number;
   imageFile: string;
+}
+
+export interface NftData {
+  wallet: string;
+  mintAddress: string;
+  position: string;
 }
