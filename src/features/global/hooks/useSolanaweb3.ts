@@ -9,7 +9,8 @@ import {
   TransactionInstruction,
   SYSVAR_RENT_PUBKEY,
   SYSVAR_CLOCK_PUBKEY,
-  Keypair
+  Keypair,
+  sendAndConfirmTransaction
 } from '@solana/web3.js';
 import {
   TOKEN_PROGRAM_ID,
@@ -48,6 +49,7 @@ import {
   REACT_APP_RPC_URL_DEV
 } from '../constants';
 import { getGasIxs, getGlobalState } from '../utils/contract';
+import { toast } from 'react-toastify';
 import { uploadMetadata } from '../utils/metadata';
 import { Metaplex } from '@metaplex-foundation/js';
 
@@ -60,31 +62,41 @@ interface NftLink {
   txId: string;
   mintAddress: string;
 }
+let provider: anchor.Provider = null;
 
 const useSolanaWeb3 = () => {
   const wallet = useWallet();
 
-  const getProvider = () => {
-    console.log('get provider');
-    const provider = new AnchorProvider(connection, wallet, opts);
-    return provider;
-  };
+  // const getProvider = () => {
+  //   console.log('get provider');
+  //   provider = new AnchorProvider(connection, wallet, opts);
+  //   return provider;
+  // };
+
+  anchor.setProvider(
+    new anchor.AnchorProvider(connection, wallet, {
+      skipPreflight: true,
+      commitment: 'confirmed'
+    })
+  );
+  provider = anchor.getProvider();
 
   const mintNft = async (): Promise<NftLink | null> => {
     try {
       console.log(wallet);
       if (!wallet.connected) {
-        console.error('Wallet is not connected');
-        return;
+        toast.error('Wallet is not connected');
+        return null;
       }
 
-      const provider = getProvider();
+      // const provider = getProvider();
       const programId = new anchor.web3.PublicKey(PROGRAM_ID);
 
       const program = new anchor.Program(IDL as anchor.Idl, programId);
       const globalData = await getGlobalState(program);
 
-      const feeWallet = new PublicKey(FEE_WALLET);
+      // const feeWallet = new PublicKey(FEE_WALLET);
+      console.log('🚀 ~ mintNft ~ FEE_WALLET:', FEE_WALLET);
       // generate the mint account
       const mint = Keypair.generate();
       console.log('mint', mint.publicKey.toBase58());
@@ -147,6 +159,7 @@ const useSolanaWeb3 = () => {
         const { blockhash } = await connection.getLatestBlockhash();
         tx.recentBlockhash = blockhash;
         tx.feePayer = wallet.publicKey;
+        tx.sign(mint);
 
         if (wallet.signTransaction) {
           const signedTx = await wallet.signTransaction(tx);
@@ -159,6 +172,14 @@ const useSolanaWeb3 = () => {
               preflightCommitment: 'confirmed'
             }
           );
+          // const txId = await sendAndConfirmTransaction(connection,
+          //   signedTx.serialize(), [mint],
+          //   {
+          //     skipPreflight: true,
+          //     maxRetries: 3,
+          //     preflightCommitment: 'confirmed'
+          //   }
+          // );
           return {
             mintAddress: mint.publicKey.toBase58(),
             txId

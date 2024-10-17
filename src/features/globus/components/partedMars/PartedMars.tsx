@@ -70,10 +70,9 @@ export const PartedMars = ({
       mintAddress: nftLink.mintAddress,
       position: num
     };
-    const result = await apiPosts.post('/mint', nftData);
-    toast(
-      `Nft mint successed\nhttps://solana.fm/tx/${nftLink.txId}?cluster=devnet-alpha`
-    );
+    // const result = await apiPosts.post('/mint', nftData);
+    toast(`Nft mint successed`);
+    console.log(`https://solana.fm/tx/${nftLink.txId}?cluster=devnet-alpha`);
   };
   React.useEffect(() => {
     if (!hoverLayer.current) {

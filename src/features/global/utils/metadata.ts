@@ -1,10 +1,10 @@
 import { Metaplex, toMetaplexFile } from '@metaplex-foundation/js';
 import * as fs from 'fs';
-import { NftData } from '../types';
+import { NftMetadata } from '../types';
 
 export async function uploadMetadata(
   metaplex: Metaplex,
-  nftData: NftData
+  nftData: NftMetadata
 ): Promise<string> {
   // file to buffer
   const buffer = fs.readFileSync(nftData.imageFile);
