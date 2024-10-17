@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { createElement } from 'react';
 import { useSelector } from 'react-redux';
 import Graphic from '@arcgis/core/Graphic';
 import GraphicsLayer from '@arcgis/core/layers/GraphicsLayer';
@@ -21,6 +21,8 @@ import { NETWORK_DATA } from '@root/settings';
 import { addressSelector } from '@selectors/userStatsSelectors';
 import Web3 from 'web3';
 import Color from '@arcgis/core/Color';
+import { toast } from 'react-toastify';
+import useSolanaWeb3 from '@features/global/hooks/useSolanaweb3';
 
 interface Props {
   allTokens: string[] | null;
@@ -48,9 +50,22 @@ export const PartedMars = ({
   const hoverLayer = React.useRef<GraphicsLayer>();
   const view = React.useRef<SceneView | null>(null);
   const tokensLayer = React.useRef<GraphicsLayer | null>(null);
+  const [tokenName, setTokenName] = React.useState<string | null>(null);
+  const [tokenSymbol, setTokenSymbol] = React.useState<string | null>(null);
   const address = useSelector(addressSelector);
+  const { mintNft } = useSolanaWeb3();
 
-  const mintNft = (num: string) => {};
+  const mint = async (num: string) => {
+    const txId = await mintNft();
+    if (txId == null) {
+      toast.warn('Nft mint failed');
+      return;
+    }
+
+    toast(
+      `Nft mint successed\nhttps://solana.fm/tx/${txId}?cluster=devnet-alpha`
+    );
+  };
   React.useEffect(() => {
     if (!hoverLayer.current) {
       return;
@@ -90,15 +105,15 @@ export const PartedMars = ({
           }
         };
 
-        const buttonHTML = `<button onclick="mintNft('${1}')">Mint Nft</button>`;
+        // const buttonHTML = `<button onclick="mintNft('${1}')">Mint Nft</button>`;
         const _curToken = curToken;
         let btn;
         const polygonGraphic = new Graphic({
           geometry: polygon,
           symbol: markerSymbol,
           attributes: {
-            Name: 'Diagram Infos',
-            Description: buttonHTML
+            Name: 'Diagram Infos'
+            // Description: buttonHTML
           },
           popupTemplate: {
             title: `Land Plot #${_curToken}`,
@@ -140,6 +155,12 @@ export const PartedMars = ({
                 creator: (graphic) => {
                   // could also check if button already created
                   // and just reuse it
+                  // const mainDiv = document.createElement("div");
+                  // const nameSubDiv = document.createElement("div");
+                  // const nameSpan = document.createElement("span");
+                  // nameSpan.innerText = "Name: ";
+                  // const nameInput = document.createElement("input");
+                  // nameInput.addEventListener("change", (e) => )
                   btn = document.createElement('button');
                   btn.innerText = 'Mint Nft';
                   btn.style.border = '2px solid #3498db'; // Example border
@@ -152,7 +173,7 @@ export const PartedMars = ({
                   btn.style.padding = '10px 20px'; // Padding
                   btn.style.margin = 'auto';
                   btn.style.marginBottom = '5px';
-                  btn.addEventListener('click', () => mintNft(curToken));
+                  btn.addEventListener('click', () => mint(curToken));
                   const btnWrapper = document.createElement('div');
                   btnWrapper.style.borderTop = '1px gray solid';
                   btnWrapper.style.borderBottom = '1px gray solid';

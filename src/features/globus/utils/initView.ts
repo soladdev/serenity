@@ -28,6 +28,7 @@ import * as THREE from 'three';
 import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js';
 
 import Web3 from 'web3';
+const WKID = 104971;
 
 const polylineSymbol = {
   type: 'simple-line',
@@ -65,15 +66,15 @@ export const initView = (
 
   const marsImagery = new TileLayer({
     // url: 'https://astro.arcgis.com/arcgis/rest/services/OnMars/MDIM/MapServer',
-    // url: 'https://services.arcgisonline.com/arcgis/rest/services/World_Terrain_Base/MapServer',
-    url: 'https://developers.arcgis.com/javascript/latest/sample-code/import-gltf/live/tent.glb',
+    url: 'https://services.arcgisonline.com/arcgis/rest/services/World_Terrain_Base/MapServer',
+    // url: 'https://developers.arcgis.com/javascript/latest/sample-code/import-gltf/live/tent.glb',
     title: 'Imagery',
     copyright: 'USGS Astrogeology Science Center, NASA, JPL, Esri'
   });
 
   const marsElevation = new ElevationLayer({
-    // url: 'https://astro.arcgis.com/arcgis/rest/services/OnMars/MDEM200M/ImageServer',
-    url: 'https://sampleserver6.arcgisonline.com/arcgis/rest/services/OsoLandslide/OsoLandslide_After_3DTerrain/ImageServer',
+    url: 'https://astro.arcgis.com/arcgis/rest/services/OnMars/MDEM200M/ImageServer',
+    // url: 'https://sampleserver6.arcgisonline.com/arcgis/rest/services/OsoLandslide/OsoLandslide_After_3DTerrain/ImageServer',
     copyright:
       'NASA, ESA, HRSC, Goddard Space Flight Center, USGS Astrogeology Science Center, Esri'
   });
@@ -147,7 +148,7 @@ export const initView = (
         [long, toLat(0)],
         [long, -toLat(0)]
       ],
-      spatialReference: { wkid: 104971 }
+      spatialReference: { wkid: WKID }
     };
     const polygonGraphic = new Graphic({
       geometry: polyline,
@@ -164,7 +165,7 @@ export const initView = (
         [toLong(0), lat],
         [-toLong(0), lat]
       ],
-      spatialReference: { wkid: 104971 }
+      spatialReference: { wkid: WKID }
     };
     const polygonGraphic = new Graphic({
       geometry: polyline,
@@ -186,23 +187,23 @@ export const initView = (
     map: map,
     container: 'viewDiv',
     // qualityProfile: 'high',
-    spatialReference: { wkid: 104971 },
+    spatialReference: { wkid: WKID },
     // spatialReference: null,
     camera: {
       position: {
         x: -51,
         y: -29.6,
         z: 6000000,
-        spatialReference: { wkid: 104971 }
+        spatialReference: { wkid: WKID }
       },
       heading: 350,
       tilt: 12.3
     },
     environment: {
       lighting: {
-        // directShadowsEnabled: false
-        // ambientOcclusionEnabled: false
-        // cameraTrackingEnabled: false,
+        directShadowsEnabled: false,
+        // ambientOcclusionEnabled: false,
+        cameraTrackingEnabled: false
       }
     }
   });
@@ -291,16 +292,19 @@ export const initView = (
     spatialReference: view.spatialReference
   });
 
-  const overlayColor = [4, 145, 19, 0.5]; // RGBA array (red, green, blue, alpha)
+  const overlayColor = [0, 102, 153, 0.5]; // RGBA array (red, green, blue, alpha)
   const symbol = new SimpleFillSymbol({
     color: overlayColor,
-    outline: null
+    outline: {
+      color: 'white',
+      width: 10
+    }
   });
   const graphic = new Graphic({
     geometry: polygon,
     symbol: symbol
   });
-  // view.graphics.add(graphic);
+  view.graphics.add(graphic);
   // code for adding color layer
 
   // @ts-ignore

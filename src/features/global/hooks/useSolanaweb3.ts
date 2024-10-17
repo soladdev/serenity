@@ -65,7 +65,7 @@ const useSolanaWeb3 = () => {
     return provider;
   };
 
-  const mintNft = async (position: string) => {
+  const mintNft = async (): Promise<string | null> => {
     try {
       console.log(wallet);
       if (!wallet.connected) {
@@ -154,14 +154,11 @@ const useSolanaWeb3 = () => {
               preflightCommitment: 'confirmed'
             }
           );
-
-          console.log(
-            'txHash: ',
-            `https://solana.fm/tx/${txId}?cluster=devnet-alpha`
-          );
+          return txId;
         }
       } catch (err) {
         console.log('err', err);
+        return null;
       }
 
       // const tx = await program.rpc.mintNft(
