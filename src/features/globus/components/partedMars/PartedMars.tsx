@@ -71,6 +71,7 @@ export const PartedMars = ({
       position: num
     };
     const result = await apiPosts.post('/nft/mint', nftData);
+    console.log('🚀 ~ mint ~ apiPosts:', apiPosts);
     toast(`Nft mint successed`);
     console.log(`https://solana.fm/tx/${nftLink.txId}?cluster=devnet-alpha`);
   };

@@ -43,7 +43,7 @@ import { walletAdapterIdentity } from '@metaplex-foundation/umi-signer-wallet-ad
 
 import { IDL, Uranus } from '../../../contracts/uranus';
 import {
-  FEE_WALLET,
+  REACT_APP_FEE_WALLET,
   NETWORK,
   PROGRAM_ID,
   REACT_APP_RPC_URL_DEV
@@ -96,7 +96,7 @@ const useSolanaWeb3 = () => {
       const globalData = await getGlobalState(program);
 
       // const feeWallet = new PublicKey(FEE_WALLET);
-      console.log('🚀 ~ mintNft ~ FEE_WALLET:', FEE_WALLET);
+      console.log('🚀 ~ mintNft ~ FEE_WALLET:', REACT_APP_FEE_WALLET);
       // generate the mint account
       const mint = Keypair.generate();
       console.log('mint', mint.publicKey.toBase58());

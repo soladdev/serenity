@@ -127,19 +127,23 @@ export const REACT_APP_MIXPANEL_TOKEN = process.env.REACT_APP_MIXPANEL_TOKEN;
 export const REACT_APP_BALANCE_CHECK_AVAILABLE =
   process.env.REACT_APP_BALANCE_CHECK_AVAILABLE;
 export const REACT_APP_LIGHT = process.env.REACT_APP_LIGHT;
-export const TG_CHAT = process.env.TG_CHAT;
-export const NODE_ENV = process.env.NODE_ENV;
+export const REACT_APP_NODE_ENV = process.env.REACT_APP_NODE_ENV;
 export const REACT_APP_INFURA_ID = process.env.REACT_APP_INFURA_ID;
 export const REACT_APP_NETWORK = process.env.REACT_APP_NETWORK;
 export const REACT_APP_VERSION = process.env.REACT_APP_VERSION;
-export const PUBLIC_URL = process.env.PUBLIC_URL;
+export const REACT_APP_PUBLIC_URL = process.env.REACT_APP_PUBLIC_URL;
 export const REACT_APP_RPC_URL = process.env.REACT_APP_RPC_URL;
 export const REACT_APP_RPC_URL_DEV = process.env.REACT_APP_RPC_URL_DEV;
-export const GENERATE_SOURCEMAP = process.env.GENERATE_SOURCEMAP;
-export const FEE_WALLET = process.env.FEE_WALLET;
+console.log('🚀 ~ REACT_APP_RPC_URL_DEV:', REACT_APP_RPC_URL_DEV);
+export const REACT_APP_GENERATE_SOURCEMAP =
+  process.env.REACT_APP_GENERATE_SOURCEMAP;
+export const REACT_APP_FEE_WALLET = process.env.REACT_APP_FEE_WALLET;
 export const GLOBAL_STATE_SEED = 'GLOBAL-STATE-SEED';
 export const VAULT_SEED = 'VAULT-SEED';
 
 export const PROGRAM_ID = '9XU7fRQAerWbwxXAem8gH8PBtzVijDa2k2d8QgtUyc1A';
 
 export const NETWORK = 'mainnet-beta';
+
+export const REACT_APP_BASE_URL = process.env.REACT_APP_BASE_URL;
+console.log('🚀 ~ BASE_URL:', REACT_APP_BASE_URL);

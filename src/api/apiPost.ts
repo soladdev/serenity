@@ -1,6 +1,6 @@
+import { REACT_APP_BASE_URL } from '@features/global/constants';
 import axios from 'axios';
 
-const BASE_URL = process.env.BASE_URL;
 export const apiPosts = axios.create({
-  baseURL: `${BASE_URL}/api`
+  baseURL: `${REACT_APP_BASE_URL}/api`
 });
