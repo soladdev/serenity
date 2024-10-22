@@ -71,9 +71,11 @@ export const PartedMars = ({
       position: num
     };
     const result = await apiPosts.post('/nft/mint', nftData);
-    console.log('🚀 ~ mint ~ apiPosts:', apiPosts);
-    toast(`Nft mint successed`);
-    console.log(`https://solana.fm/tx/${nftLink.txId}?cluster=devnet-alpha`);
+    if (result) {
+      console.log('🚀 ~ mint ~ result:', result);
+      toast(`Nft mint successed`);
+      console.log(`https://solana.fm/tx/${nftLink.txId}?cluster=devnet-alpha`);
+    }
   };
   React.useEffect(() => {
     if (!hoverLayer.current) {
@@ -206,66 +208,74 @@ export const PartedMars = ({
     console.log('RENDERED MAP');
     tokensLayer.current?.removeAll();
     // STEP 1 - render a view as soon as possible
-    if (view.current === null) {
-      const {
-        tokenLayer: _tl,
-        hoverLayer: _hl,
-        view: _view
-      } = initView(tokenRef, handleClaim, setCurToken, setSelectedParcel);
-      tokensLayer.current = _tl;
-      hoverLayer.current = _hl;
-      view.current = _view;
-    }
+    const fetchData = async () => {
+      if (view.current === null) {
+        const {
+          tokenLayer: _tl,
+          hoverLayer: _hl,
+          view: _view
+        } = await initView(
+          tokenRef,
+          handleClaim,
+          setCurToken,
+          setSelectedParcel
+        );
+        tokensLayer.current = _tl;
+        hoverLayer.current = _hl;
+        view.current = _view;
+      }
 
-    // STEP 2 - render my tokens as soon as we get them
-    // STEP 3 - render all other tokens as soon we get them
-    if (myTokens !== null && allTokens !== null) {
-      const simpleFillSymbolOrange = simpleFillSymbol([103, 202, 223, 0.5]);
-      const simpleFillSymbolGreen = new PolygonSymbol3D({
-        symbolLayers: [
-          {
-            type: 'fill',
-            material: { color: [139, 227, 79, 0.4] }
-          }
-        ]
-      });
+      // STEP 2 - render my tokens as soon as we get them
+      // STEP 3 - render all other tokens as soon we get them
+      if (myTokens !== null && allTokens !== null) {
+        const simpleFillSymbolOrange = simpleFillSymbol([103, 202, 223, 0.5]);
+        const simpleFillSymbolGreen = new PolygonSymbol3D({
+          symbolLayers: [
+            {
+              type: 'fill',
+              material: { color: [139, 227, 79, 0.4] }
+            }
+          ]
+        });
 
-      // first draw myTokens in green, then allTokens in orange
-      for (const tokens of NETWORK_DATA.SOLDOUT
-        ? [myTokens]
-        : [myTokens, allTokens]) {
-        for (const token of Array.from(tokens)) {
-          const { x, y } = parseTokenNumber(token) ?? {};
-          if (x !== undefined && y !== undefined && y >= 0 && y < 140) {
-            const latitudes: [number, number] = [toLat(y), toLat(y + 1)];
-            const longitudes: [number, number] = [toLong(x), toLong(x + 1)];
+        // first draw myTokens in green, then allTokens in orange
+        for (const tokens of NETWORK_DATA.SOLDOUT
+          ? [myTokens]
+          : [myTokens, allTokens]) {
+          for (const token of Array.from(tokens)) {
+            const { x, y } = parseTokenNumber(token) ?? {};
+            if (x !== undefined && y !== undefined && y >= 0 && y < 140) {
+              const latitudes: [number, number] = [toLat(y), toLat(y + 1)];
+              const longitudes: [number, number] = [toLong(x), toLong(x + 1)];
 
-            const polygon = {
-              type: 'polygon',
-              rings: [
-                [longitudes[0], latitudes[0]],
-                [longitudes[0], latitudes[1]],
-                [longitudes[1], latitudes[1]],
-                [longitudes[1], latitudes[0]]
-              ],
-              spatialReference: { wkid: 104971 }
-            };
+              const polygon = {
+                type: 'polygon',
+                rings: [
+                  [longitudes[0], latitudes[0]],
+                  [longitudes[0], latitudes[1]],
+                  [longitudes[1], latitudes[1]],
+                  [longitudes[1], latitudes[0]]
+                ],
+                spatialReference: { wkid: 104971 }
+              };
 
-            const polygonGraphic = new Graphic({
-              geometry: polygon,
-              symbol: myTokens.includes(token)
-                ? simpleFillSymbolGreen
-                : simpleFillSymbolOrange
-              // popupTemplate: {
-              //   title: `Token #1${y.toString().padStart(3, '0')}${x.toString().padStart(3, '0')}`,
-              //   content: geoText(longitudes, latitudes),
-              // },
-            });
-            tokensLayer.current?.add(polygonGraphic);
+              const polygonGraphic = new Graphic({
+                geometry: polygon,
+                symbol: myTokens.includes(token)
+                  ? simpleFillSymbolGreen
+                  : simpleFillSymbolOrange
+                // popupTemplate: {
+                //   title: `Token #1${y.toString().padStart(3, '0')}${x.toString().padStart(3, '0')}`,
+                //   content: geoText(longitudes, latitudes),
+                // },
+              });
+              tokensLayer.current?.add(polygonGraphic);
+            }
           }
         }
       }
-    }
+    };
+    fetchData();
   }, [allTokens, myTokens, tokensLayer]);
 
   return (

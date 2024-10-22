@@ -28,6 +28,7 @@ import * as THREE from 'three';
 import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js';
 
 import Web3 from 'web3';
+import { apiPosts } from '@root/api/apiPost';
 const WKID = 104971;
 
 const polylineSymbol = {
@@ -36,18 +37,18 @@ const polylineSymbol = {
   width: 0.5
 };
 
-export const initView = (
+export const initView = async (
   tokenRef: React.MutableRefObject<string | null>,
   handleClaim: (tokens: number[], address: string, web3: Web3) => void,
   setCurToken: React.Dispatch<React.SetStateAction<string | null>>,
   setSelectedParcel: React.Dispatch<React.SetStateAction<string | null>>
-): {
+): Promise<{
   tokenLayer: GraphicsLayer;
   hoverLayer: GraphicsLayer;
   graphicsLayer: GraphicsLayer;
   imageLayer1: GraphicsLayer;
   view: SceneView;
-} => {
+}> => {
   const tokenLayer = new GraphicsLayer();
   const hoverLayer = new GraphicsLayer();
   const gridLayer = new GraphicsLayer();
@@ -63,6 +64,9 @@ export const initView = (
       view: new SceneView()
     };
   }
+
+  const mintedNfts = await apiPosts.get('/nft/all');
+  console.log('🚀 ~ mintedNfts:', mintedNfts.data);
 
   const marsImagery = new TileLayer({
     // url: 'https://astro.arcgis.com/arcgis/rest/services/OnMars/MDIM/MapServer',
