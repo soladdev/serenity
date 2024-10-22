@@ -6,7 +6,12 @@ import GraphicsLayer from '@arcgis/core/layers/GraphicsLayer';
 import TileLayer from '@arcgis/core/layers/TileLayer';
 import Map from '@arcgis/core/Map';
 import SceneView from '@arcgis/core/views/SceneView';
-import { toLat, toLong, toTokenNumber } from '@features/globus/utils/methods';
+import {
+  parseTokenNumber,
+  toLat,
+  toLong,
+  toTokenNumber
+} from '@features/globus/utils/methods';
 import { logDevInfo } from '@global/utils/analytics';
 import Polygon from '@arcgis/core/geometry/Polygon';
 import SimpleFillSymbol from '@arcgis/core/symbols/SimpleFillSymbol';
@@ -65,8 +70,54 @@ export const initView = async (
     };
   }
 
-  const mintedNfts = await apiPosts.get('/nft/all');
-  console.log('🚀 ~ mintedNfts:', mintedNfts.data);
+  try {
+    const mintedNfts = await apiPosts.get('/nft/all');
+    console.log('🚀 ~ mintedNfts:', mintedNfts.data);
+    if (mintedNfts) {
+      const nftDatas = mintedNfts.data;
+
+      const mintedTokens = [];
+      for (let i = 0; i < nftDatas.length; i++) {
+        mintedTokens.push(nftDatas[i].position);
+        const { x, y } = parseTokenNumber(nftDatas[i].position) ?? {};
+        if (x !== undefined && y !== undefined) {
+          const latitudes: [number, number] = [toLat(y), toLat(y + 1)];
+          const longitudes: [number, number] = [toLong(x), toLong(x + 1)];
+
+          const polygon = {
+            type: 'polygon',
+            rings: [
+              [longitudes[0], latitudes[0]],
+              [longitudes[0], latitudes[1]],
+              [longitudes[1], latitudes[1]],
+              [longitudes[1], latitudes[0]]
+            ],
+            spatialReference: { wkid: 104971 }
+          };
+          const markerSymbol = {
+            type: 'simple-fill', // autocasts as new SimpleMarkerSymbol()
+            color: [136, 96, 208],
+            outline: {
+              // autocasts as new SimpleLineSymbol()
+              color: [37, 39, 77],
+              width: 2
+            }
+          };
+          const polygonGraphic = new Graphic({
+            geometry: polygon,
+            symbol: markerSymbol,
+            attributes: {
+              Name: 'Diagram Infos'
+              // Description: buttonHTML
+            }
+          });
+          tokenLayer.add(polygonGraphic);
+        }
+      }
+    }
+  } catch (error) {
+    console.log(error);
+  }
 
   const marsImagery = new TileLayer({
     // url: 'https://astro.arcgis.com/arcgis/rest/services/OnMars/MDIM/MapServer',
@@ -308,7 +359,7 @@ export const initView = async (
     geometry: polygon,
     symbol: symbol
   });
-  view.graphics.add(graphic);
+  // view.graphics.add(graphic);
   // code for adding color layer
 
   // @ts-ignore
