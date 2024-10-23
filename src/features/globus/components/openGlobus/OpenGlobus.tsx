@@ -87,30 +87,9 @@ export const OpenGlobus = ({ height, allTokens, myTokens }: Props) => {
   }, []);
 
   React.useEffect(() => {
-    console.log('🚀 ~ React.useEffect ~ address:', address);
     if (!address) {
       return;
     }
-
-    const fetchData = async () => {
-      const mintedNfts = await apiPosts.get('/nft/all');
-      if (mintedNfts) {
-        const nftDatas = mintedNfts.data;
-        let tokens: string[];
-        let userTokens: string[];
-        for (let i = 0; i < nftDatas.length; i++) {
-          tokens.push(nftDatas[i].position);
-          if (nftDatas[i].wallet == address) {
-            userTokens.push(nftDatas[i].position);
-          }
-        }
-        dispatch(setMintedTokens(tokens));
-        dispatch(setUserTokens(userTokens));
-        console.log('🚀 ~ fetchData ~ tokens:', tokens);
-        console.log('🚀 ~ fetchData ~ userTokens:', userTokens);
-      }
-    };
-    fetchData();
 
     // dispatch(setMintedTokens())
     // makeCallRequest<string>({

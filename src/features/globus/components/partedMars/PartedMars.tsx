@@ -1,5 +1,5 @@
 import React, { createElement } from 'react';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import Graphic from '@arcgis/core/Graphic';
 import GraphicsLayer from '@arcgis/core/layers/GraphicsLayer';
 import PolygonSymbol3D from '@arcgis/core/symbols/PolygonSymbol3D';
@@ -26,6 +26,7 @@ import useSolanaWeb3 from '@features/global/hooks/useSolanaweb3';
 import { apiPosts } from '@root/api/apiPost';
 import { NftData } from '@features/global/types';
 import { useWallet } from '@solana/wallet-adapter-react';
+import { setMintedTokens, setUserTokens } from '@redux/slices/userStatsSlice';
 
 interface Props {
   allTokens: string[] | null;
@@ -55,9 +56,10 @@ export const PartedMars = ({
   const tokensLayer = React.useRef<GraphicsLayer | null>(null);
   const [tokenName, setTokenName] = React.useState<string | null>(null);
   const [tokenSymbol, setTokenSymbol] = React.useState<string | null>(null);
-  const address = useSelector(addressSelector);
+  // const address = useSelector(addressSelector);
   const { mintNft } = useSolanaWeb3();
   const wallet = useWallet();
+  const dispatch = useDispatch();
 
   const mint = async (num: string) => {
     const nftLink = await mintNft();
@@ -77,10 +79,40 @@ export const PartedMars = ({
       console.log(`https://solana.fm/tx/${nftLink.txId}?cluster=devnet-alpha`);
     }
   };
+
+  React.useEffect(() => {
+    if (!wallet.publicKey) {
+      return;
+    }
+    const address = wallet.publicKey.toBase58();
+    console.log('🚀 ~ React.useEffect ~ address:', address);
+
+    const fetchData = async () => {
+      const mintedNfts = await apiPosts.get('/nft/all');
+      if (mintedNfts) {
+        const nftDatas = mintedNfts.data;
+        const tokens: string[] = [];
+        const userTokens: string[] = [];
+        for (let i = 0; i < nftDatas.length; i++) {
+          tokens.push(nftDatas[i].position);
+          if (nftDatas[i].wallet == address) {
+            userTokens.push(nftDatas[i].position);
+          }
+        }
+        dispatch(setMintedTokens(tokens));
+        dispatch(setUserTokens(userTokens));
+        console.log('🚀 ~ fetchData ~ tokens:', tokens);
+        console.log('🚀 ~ fetchData ~ userTokens:', userTokens);
+      }
+    };
+    fetchData();
+  }, [wallet]);
+
   React.useEffect(() => {
     if (!hoverLayer.current) {
       return;
     }
+
     hoverLayer.current.removeAll();
     // if (myTokens === null || allTokens === null) {
     //   return;
@@ -146,21 +178,6 @@ export const PartedMars = ({
             // content: '{Description}'
             outFields: ['*'],
             content: [
-              // {
-              //   type: 'media', // Autocasts to MediaContent
-              //   title: 'Users can mint and own their NFTs.',
-              //   mediaInfos: [
-              //     // Image from the US Census website regarding the national social and economic well-being.
-              //     {
-              //       type: 'image',
-              //       // caption: buttonHTML,
-              //       value: {
-              //         sourceURL:
-              //           'https://img.freepik.com/free-vector/earth-inside-network-lines_1017-8010.jpg?size=626&ext=jpg&uid=R167766100&ga=GA1.1.1128358392.1728582105&semt=ais_hybrid-rr-similar'
-              //       }
-              //     }
-              //   ]
-              // },
               {
                 type: 'custom',
                 creator: (graphic) => {
@@ -202,7 +219,7 @@ export const PartedMars = ({
         hoverLayer.current.add(polygonGraphic);
       }
     }
-  }, [curToken, hoverLayer, allTokens, balance, myTokens, currency, address]);
+  }, [curToken, hoverLayer, allTokens, balance, myTokens, currency]);
 
   React.useEffect(() => {
     console.log('RENDERED MAP');

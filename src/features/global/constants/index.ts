@@ -134,7 +134,6 @@ export const REACT_APP_VERSION = process.env.REACT_APP_VERSION;
 export const REACT_APP_PUBLIC_URL = process.env.REACT_APP_PUBLIC_URL;
 export const REACT_APP_RPC_URL = process.env.REACT_APP_RPC_URL;
 export const REACT_APP_RPC_URL_DEV = process.env.REACT_APP_RPC_URL_DEV;
-console.log('🚀 ~ REACT_APP_RPC_URL_DEV:', REACT_APP_RPC_URL_DEV);
 export const REACT_APP_GENERATE_SOURCEMAP =
   process.env.REACT_APP_GENERATE_SOURCEMAP;
 export const REACT_APP_FEE_WALLET = process.env.REACT_APP_FEE_WALLET;
@@ -146,4 +145,3 @@ export const PROGRAM_ID = '9XU7fRQAerWbwxXAem8gH8PBtzVijDa2k2d8QgtUyc1A';
 export const NETWORK = 'mainnet-beta';
 
 export const REACT_APP_BASE_URL = process.env.REACT_APP_BASE_URL;
-console.log('🚀 ~ BASE_URL:', REACT_APP_BASE_URL);
