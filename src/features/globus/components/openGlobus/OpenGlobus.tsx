@@ -34,6 +34,9 @@ import { addressSelector } from '@selectors/userStatsSelectors';
 import { toggleMyLandPopup } from '@slices/appPartsSlice';
 import { addItemToCart } from '@slices/cartSlice';
 import Web3 from 'web3';
+import { setMintedTokens, setUserTokens } from '@redux/slices/userStatsSlice';
+import { apiPosts } from '@root/api/apiPost';
+import { useWallet } from '@solana/wallet-adapter-react';
 // import useMetamask from '@features/global/hooks/useMetamask';
 
 interface Props {
@@ -60,7 +63,9 @@ export const OpenGlobus = ({ height, allTokens, myTokens }: Props) => {
   const allTokensSet = React.useRef<Set<number>>(new Set());
   const onePlotFee = React.useRef<number>(0);
   const gm = useSelector(userGameManagerSelector);
-  const address = useSelector(addressSelector);
+  // const address = useSelector(addressSelector);
+  const wallet = useWallet();
+  const address = wallet.publicKey.toBase58();
   const isCartOpened = useSelector(cartStateSelector);
   const isMyLandsOpened = useSelector(isMyLandSelector);
   const cartItems = useSelector(cartItemsSelector);
@@ -82,10 +87,32 @@ export const OpenGlobus = ({ height, allTokens, myTokens }: Props) => {
   }, []);
 
   React.useEffect(() => {
+    console.log('🚀 ~ React.useEffect ~ address:', address);
     if (!address) {
       return;
     }
 
+    const fetchData = async () => {
+      const mintedNfts = await apiPosts.get('/nft/all');
+      if (mintedNfts) {
+        const nftDatas = mintedNfts.data;
+        let tokens: string[];
+        let userTokens: string[];
+        for (let i = 0; i < nftDatas.length; i++) {
+          tokens.push(nftDatas[i].position);
+          if (nftDatas[i].wallet == address) {
+            userTokens.push(nftDatas[i].position);
+          }
+        }
+        dispatch(setMintedTokens(tokens));
+        dispatch(setUserTokens(userTokens));
+        console.log('🚀 ~ fetchData ~ tokens:', tokens);
+        console.log('🚀 ~ fetchData ~ userTokens:', userTokens);
+      }
+    };
+    fetchData();
+
+    // dispatch(setMintedTokens())
     // makeCallRequest<string>({
     //   contract: gm,
     //   method: 'getFee',

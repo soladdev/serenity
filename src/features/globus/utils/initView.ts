@@ -72,7 +72,6 @@ export const initView = async (
 
   try {
     const mintedNfts = await apiPosts.get('/nft/all');
-    console.log('🚀 ~ mintedNfts:', mintedNfts.data);
     if (mintedNfts) {
       const nftDatas = mintedNfts.data;
 
@@ -349,17 +348,17 @@ export const initView = async (
 
   const overlayColor = [0, 102, 153, 0.5]; // RGBA array (red, green, blue, alpha)
   const symbol = new SimpleFillSymbol({
-    color: overlayColor,
-    outline: {
-      color: 'white',
-      width: 10
-    }
+    color: overlayColor
+    // outline: {
+    //   color: 'white',
+    //   width: 2
+    // }
   });
   const graphic = new Graphic({
     geometry: polygon,
     symbol: symbol
   });
-  // view.graphics.add(graphic);
+  view.graphics.add(graphic);
   // code for adding color layer
 
   // @ts-ignore
