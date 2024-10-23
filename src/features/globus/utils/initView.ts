@@ -34,6 +34,8 @@ import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js';
 
 import Web3 from 'web3';
 import { apiPosts } from '@root/api/apiPost';
+import { useSelector } from 'react-redux';
+// import { mintedTokensSelector } from '@redux/selectors/userStatsSelectors';
 const WKID = 104971;
 
 const polylineSymbol = {
@@ -41,6 +43,7 @@ const polylineSymbol = {
   color: [0, 0, 0],
   width: 0.5
 };
+// const allMintedTokens = useSelector(mintedTokensSelector);
 
 export const initView = async (
   tokenRef: React.MutableRefObject<string | null>,
@@ -68,54 +71,6 @@ export const initView = async (
       imageLayer1,
       view: new SceneView()
     };
-  }
-
-  try {
-    const mintedNfts = await apiPosts.get('/nft/all');
-    if (mintedNfts) {
-      const nftDatas = mintedNfts.data;
-
-      const mintedTokens = [];
-      for (let i = 0; i < nftDatas.length; i++) {
-        mintedTokens.push(nftDatas[i].position);
-        const { x, y } = parseTokenNumber(nftDatas[i].position) ?? {};
-        if (x !== undefined && y !== undefined) {
-          const latitudes: [number, number] = [toLat(y), toLat(y + 1)];
-          const longitudes: [number, number] = [toLong(x), toLong(x + 1)];
-
-          const polygon = {
-            type: 'polygon',
-            rings: [
-              [longitudes[0], latitudes[0]],
-              [longitudes[0], latitudes[1]],
-              [longitudes[1], latitudes[1]],
-              [longitudes[1], latitudes[0]]
-            ],
-            spatialReference: { wkid: 104971 }
-          };
-          const markerSymbol = {
-            type: 'simple-fill', // autocasts as new SimpleMarkerSymbol()
-            color: [136, 96, 208],
-            outline: {
-              // autocasts as new SimpleLineSymbol()
-              color: [37, 39, 77],
-              width: 2
-            }
-          };
-          const polygonGraphic = new Graphic({
-            geometry: polygon,
-            symbol: markerSymbol,
-            attributes: {
-              Name: 'Diagram Infos'
-              // Description: buttonHTML
-            }
-          });
-          tokenLayer.add(polygonGraphic);
-        }
-      }
-    }
-  } catch (error) {
-    console.log(error);
   }
 
   const marsImagery = new TileLayer({

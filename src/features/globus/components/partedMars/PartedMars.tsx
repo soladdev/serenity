@@ -18,7 +18,10 @@ import {
   toLong
 } from '@features/globus/utils/methods';
 import { NETWORK_DATA } from '@root/settings';
-import { addressSelector } from '@selectors/userStatsSelectors';
+import {
+  addressSelector,
+  mintedTokensSelector
+} from '@selectors/userStatsSelectors';
 import Web3 from 'web3';
 import Color from '@arcgis/core/Color';
 import { toast } from 'react-toastify';
@@ -60,6 +63,7 @@ export const PartedMars = ({
   const { mintNft } = useSolanaWeb3();
   const wallet = useWallet();
   const dispatch = useDispatch();
+  const allMintedTokens = useSelector(mintedTokensSelector);
 
   const mint = async (num: string) => {
     const nftLink = await mintNft();
@@ -250,7 +254,7 @@ export const PartedMars = ({
           symbolLayers: [
             {
               type: 'fill',
-              material: { color: [139, 227, 79, 0.4] }
+              material: { color: [136, 96, 208] }
             }
           ]
         });
