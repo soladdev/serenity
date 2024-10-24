@@ -1,4 +1,4 @@
-import React, { createElement } from 'react';
+import React, { createElement, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import Graphic from '@arcgis/core/Graphic';
 import GraphicsLayer from '@arcgis/core/layers/GraphicsLayer';
@@ -18,18 +18,12 @@ import {
   toLong
 } from '@features/globus/utils/methods';
 import { NETWORK_DATA } from '@root/settings';
-import {
-  addressSelector,
-  mintedTokensSelector
-} from '@selectors/userStatsSelectors';
 import Web3 from 'web3';
-import Color from '@arcgis/core/Color';
 import { toast } from 'react-toastify';
 import useSolanaWeb3 from '@features/global/hooks/useSolanaweb3';
 import { apiPosts } from '@root/api/apiPost';
 import { NftData } from '@features/global/types';
 import { useWallet } from '@solana/wallet-adapter-react';
-import { setMintedTokens, setUserTokens } from '@redux/slices/userStatsSlice';
 
 interface Props {
   allTokens: string[] | null;
@@ -62,8 +56,6 @@ export const PartedMars = ({
   // const address = useSelector(addressSelector);
   const { mintNft } = useSolanaWeb3();
   const wallet = useWallet();
-  const dispatch = useDispatch();
-  const allMintedTokens = useSelector(mintedTokensSelector);
 
   const mint = async (num: string) => {
     const nftLink = await mintNft();
@@ -83,34 +75,6 @@ export const PartedMars = ({
       console.log(`https://solana.fm/tx/${nftLink.txId}?cluster=devnet-alpha`);
     }
   };
-
-  React.useEffect(() => {
-    if (!wallet.publicKey) {
-      return;
-    }
-    const address = wallet.publicKey.toBase58();
-    console.log('🚀 ~ React.useEffect ~ address:', address);
-
-    const fetchData = async () => {
-      const mintedNfts = await apiPosts.get('/nft/all');
-      if (mintedNfts) {
-        const nftDatas = mintedNfts.data;
-        const tokens: string[] = [];
-        const userTokens: string[] = [];
-        for (let i = 0; i < nftDatas.length; i++) {
-          tokens.push(nftDatas[i].position);
-          if (nftDatas[i].wallet == address) {
-            userTokens.push(nftDatas[i].position);
-          }
-        }
-        dispatch(setMintedTokens(tokens));
-        dispatch(setUserTokens(userTokens));
-        console.log('🚀 ~ fetchData ~ tokens:', tokens);
-        console.log('🚀 ~ fetchData ~ userTokens:', userTokens);
-      }
-    };
-    fetchData();
-  }, [wallet]);
 
   React.useEffect(() => {
     if (!hoverLayer.current) {
@@ -155,72 +119,74 @@ export const PartedMars = ({
         // const buttonHTML = `<button onclick="mintNft('${1}')">Mint Nft</button>`;
         const _curToken = curToken;
         let btn;
-        const polygonGraphic = new Graphic({
-          geometry: polygon,
-          symbol: markerSymbol,
-          attributes: {
-            Name: 'Diagram Infos'
-            // Description: buttonHTML
-          },
-          popupTemplate: {
-            title: `Land Plot #${_curToken}`,
-            // content: () => {
-            //   console.log(100);
-            //   return buttonHTML;
-            // return buildPopup({
-            //   longitudes,
-            //   latitudes,
-            //   token: +curToken,
-            //   // occupied: allTokens.includes(`${curToken}`),
-            //   occupied: false,
-            //   balance,
-            //   currency,
-            //   claim,
-            //   address
-            // });
-            // }
-            // content: '{Description}'
-            outFields: ['*'],
-            content: [
-              {
-                type: 'custom',
-                creator: (graphic) => {
-                  // could also check if button already created
-                  // and just reuse it
-                  // const mainDiv = document.createElement("div");
-                  // const nameSubDiv = document.createElement("div");
-                  // const nameSpan = document.createElement("span");
-                  // nameSpan.innerText = "Name: ";
-                  // const nameInput = document.createElement("input");
-                  // nameInput.addEventListener("change", (e) => )
-                  btn = document.createElement('button');
-                  btn.innerText = 'Mint Nft';
-                  btn.style.border = '2px solid #3498db'; // Example border
-                  btn.style.borderRadius = '5px'; // Rounded corners
-                  btn.style.fontFamily = 'Arial, sans-serif'; // Font family
-                  btn.style.fontSize = '16px'; // Font size
-                  btn.style.color = '#ffffff'; // Text color
-                  btn.style.backgroundColor = '#3498db'; // Background color
-                  btn.style.cursor = 'pointer'; // Change cursor on hover
-                  btn.style.padding = '10px 20px'; // Padding
-                  btn.style.margin = 'auto';
-                  btn.style.marginBottom = '5px';
-                  btn.addEventListener('click', () => mint(curToken));
-                  const btnWrapper = document.createElement('div');
-                  btnWrapper.style.borderTop = '1px gray solid';
-                  btnWrapper.style.borderBottom = '1px gray solid';
-                  btnWrapper.style.display = 'flex';
-                  btnWrapper.style.justifyContent = 'center';
-                  btnWrapper.style.padding = '5px';
-                  btnWrapper.style.paddingTop = '8px';
-                  btnWrapper.append(btn);
-                  return btnWrapper;
+        if (!allTokens.includes(curToken)) {
+          const polygonGraphic = new Graphic({
+            geometry: polygon,
+            symbol: simpleFillSymbolHover,
+            attributes: {
+              Name: 'Diagram Infos'
+              // Description: buttonHTML
+            },
+            popupTemplate: {
+              title: `Land Plot #${_curToken}`,
+              // content: () => {
+              //   console.log(100);
+              //   return buttonHTML;
+              // return buildPopup({
+              //   longitudes,
+              //   latitudes,
+              //   token: +curToken,
+              //   // occupied: allTokens.includes(`${curToken}`),
+              //   occupied: false,
+              //   balance,
+              //   currency,
+              //   claim,
+              //   address
+              // });
+              // }
+              // content: '{Description}'
+              outFields: ['*'],
+              content: [
+                {
+                  type: 'custom',
+                  creator: (graphic) => {
+                    // could also check if button already created
+                    // and just reuse it
+                    // const mainDiv = document.createElement("div");
+                    // const nameSubDiv = document.createElement("div");
+                    // const nameSpan = document.createElement("span");
+                    // nameSpan.innerText = "Name: ";
+                    // const nameInput = document.createElement("input");
+                    // nameInput.addEventListener("change", (e) => )
+                    btn = document.createElement('button');
+                    btn.innerText = 'Mint Nft';
+                    btn.style.border = '2px solid #3498db'; // Example border
+                    btn.style.borderRadius = '5px'; // Rounded corners
+                    btn.style.fontFamily = 'Arial, sans-serif'; // Font family
+                    btn.style.fontSize = '16px'; // Font size
+                    btn.style.color = '#ffffff'; // Text color
+                    btn.style.backgroundColor = '#3498db'; // Background color
+                    btn.style.cursor = 'pointer'; // Change cursor on hover
+                    btn.style.padding = '10px 20px'; // Padding
+                    btn.style.margin = 'auto';
+                    btn.style.marginBottom = '5px';
+                    btn.addEventListener('click', () => mint(curToken));
+                    const btnWrapper = document.createElement('div');
+                    btnWrapper.style.borderTop = '1px gray solid';
+                    btnWrapper.style.borderBottom = '1px gray solid';
+                    btnWrapper.style.display = 'flex';
+                    btnWrapper.style.justifyContent = 'center';
+                    btnWrapper.style.padding = '5px';
+                    btnWrapper.style.paddingTop = '8px';
+                    btnWrapper.append(btn);
+                    return btnWrapper;
+                  }
                 }
-              }
-            ]
-          }
-        });
-        hoverLayer.current.add(polygonGraphic);
+              ]
+            }
+          });
+          hoverLayer.current.add(polygonGraphic);
+        }
       }
     }
   }, [curToken, hoverLayer, allTokens, balance, myTokens, currency]);
@@ -298,6 +264,8 @@ export const PartedMars = ({
     };
     fetchData();
   }, [allTokens, myTokens, tokensLayer]);
+
+  useEffect(() => {}, [curToken]);
 
   return (
     <PartedMarsMainWrapper>
