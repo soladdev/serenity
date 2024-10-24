@@ -214,8 +214,11 @@ export const PartedMars = ({
 
       // STEP 2 - render my tokens as soon as we get them
       // STEP 3 - render all other tokens as soon we get them
-      if (myTokens !== null && allTokens !== null) {
-        const simpleFillSymbolOrange = simpleFillSymbol([103, 202, 223, 0.5]);
+      // if (myTokens !== null && allTokens !== null) {
+      console.log('🚀 ~ fetchData ~ allTokens:', allTokens);
+      console.log('🚀 ~ fetchData ~ myTokens:', myTokens);
+      if (allTokens !== null) {
+        const simpleFillSymbolOrange = simpleFillSymbol([203, 202, 223, 1]);
         const simpleFillSymbolGreen = new PolygonSymbol3D({
           symbolLayers: [
             {
@@ -225,10 +228,13 @@ export const PartedMars = ({
           ]
         });
 
+        if (myTokens == null) myTokens = [];
         // first draw myTokens in green, then allTokens in orange
         for (const tokens of NETWORK_DATA.SOLDOUT
           ? [myTokens]
           : [myTokens, allTokens]) {
+          console.log('NETWORK_DATA.SOLDOUT: ', NETWORK_DATA.SOLDOUT);
+          console.log(tokens);
           for (const token of Array.from(tokens)) {
             const { x, y } = parseTokenNumber(token) ?? {};
             if (x !== undefined && y !== undefined && y >= 0 && y < 140) {

@@ -36,6 +36,15 @@ function MapPage() {
 
   useEffect(() => {
     if (!wallet.publicKey) {
+      const fetchAllNft = async () => {
+        const mintedNfts = await apiPosts.get('/nft/all');
+        if (mintedNfts) {
+          const nftDatas = mintedNfts.data;
+          const tokens: string[] = nftDatas.map((nft) => nft.position);
+          dispatch(setMintedTokens(tokens));
+        }
+      };
+      fetchAllNft();
       return;
     }
     const address = wallet.publicKey.toBase58();
@@ -55,8 +64,6 @@ function MapPage() {
         }
         dispatch(setMintedTokens(tokens));
         dispatch(setUserTokens(userTokens));
-        console.log('🚀 ~ fetchData ~ tokens:', tokens);
-        console.log('🚀 ~ fetchData ~ userTokens:', userTokens);
       }
     };
     fetchData();
