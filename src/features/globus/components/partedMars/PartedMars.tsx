@@ -218,7 +218,7 @@ export const PartedMars = ({
       console.log('🚀 ~ fetchData ~ allTokens:', allTokens);
       console.log('🚀 ~ fetchData ~ myTokens:', myTokens);
       if (allTokens !== null) {
-        const simpleFillSymbolOrange = simpleFillSymbol([203, 202, 223, 1]);
+        const simpleFillSymbolOrange = simpleFillSymbol([203, 22, 23, 1]);
         const simpleFillSymbolGreen = new PolygonSymbol3D({
           symbolLayers: [
             {

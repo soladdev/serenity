@@ -55,10 +55,13 @@ export const balanceStatsSlice = createSlice({
       state.clnyBalance = action.payload;
     },
     setMintedTokens: (state, action) => {
-      state.allMintedTokens = [
-        ...(state.allMintedTokens ?? []),
-        ...action.payload
-      ].flat();
+      // Merge the existing tokens and the new ones, removing duplicates using Set
+      state.allMintedTokens = Array.from(
+        new Set([
+          ...(state.allMintedTokens ?? []), // Existing tokens (if null/undefined, default to an empty array)
+          ...action.payload // New tokens from the action payload
+        ])
+      );
     },
     resetMintedTokens: (state, action) => {
       state.allMintedTokens = action.payload;
