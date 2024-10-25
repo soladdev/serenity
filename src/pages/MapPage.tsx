@@ -15,10 +15,7 @@ import { useDispatch } from 'react-redux';
 function MapPage() {
   const [search] = useSearchParams();
   const { tokens, allMintedTokens, claimToken, userBalance } = useBalance();
-  // const { allMintedTokens, claimToken, userBalance } = useBalance();
-  // const { claimToken, userBalance } = useBalance();
-  // const tokens = ['12322', '23432', '51614', '2342', '32423'];
-  // const allMintedTokens = ['12312', '43245', '23425', '2356', '12314', '6377'];
+
   const wallet = useWallet();
   const dispatch = useDispatch();
 

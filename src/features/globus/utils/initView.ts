@@ -154,8 +154,8 @@ export const initView = async (
     const polyline = {
       type: 'polyline',
       paths: [
-        [long, toLat(0)],
-        [long, -toLat(0)]
+        [long, 90],
+        [long, -90]
       ],
       spatialReference: { wkid: WKID }
     };
