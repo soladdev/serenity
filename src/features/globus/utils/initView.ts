@@ -154,8 +154,8 @@ export const initView = async (
     const polyline = {
       type: 'polyline',
       paths: [
-        [long, 90],
-        [long, -90]
+        [long, toLat(0)],
+        [long, -toLat(0)]
       ],
       spatialReference: { wkid: WKID }
     };
@@ -322,6 +322,12 @@ export const initView = async (
     const point = view.toMap({ x: evt.x, y: evt.y }) ?? {};
     const { latitude, longitude } = point as any;
     const token = toTokenNumber(latitude, longitude);
+    const mapEle = document.getElementById('viewDiv');
+    if (token == null) {
+      mapEle.style.cursor = 'no-drop';
+    } else {
+      mapEle.style.cursor = 'default';
+    }
     // setCurToken(token === null ? null : token.toString());
     // tokenRef.current = token === null ? null : token.toString();
   });
