@@ -1,6 +1,6 @@
 import { Metaplex, toMetaplexFile } from '@metaplex-foundation/js';
 import * as fs from 'fs';
-import { NftMetadata } from '../types';
+import { DetailMetadata, NftMetadata } from '../types';
 import { REACT_APP_RPC_URL_DEV } from '../constants';
 import { Connection, PublicKey } from '@solana/web3.js';
 
@@ -59,14 +59,46 @@ const fetchNFTMetadata = async (uri: string): Promise<any> => {
   return await metadataRes.json();
 };
 
-const getNFTMetadata = async (mintAddr: string) => {
-  const mintAddress = new PublicKey(mintAddr);
-  // METAPLEX;
-  const nft: any = await METAPLEX.nfts().findByMint({ mintAddress });
-  console.log('nft :>> ', nft);
-  // const res = await fetch(
-  //   `https://ipfs.io/ipfs/QmQLGGPvs7RaQ4s9AbJDcBXSXHPaKNoKgzAw7413jTWaMq`
-  // );
-  const metadata = await fetchNFTMetadata(nft.data.uri);
-  console.log('metadata :>> ', metadata);
+export const getNFTMetadata = async (
+  mintAddr: string
+): Promise<DetailMetadata | null> => {
+  try {
+    const mintAddress = new PublicKey(mintAddr);
+    // METAPLEX;
+    const nft: any = await METAPLEX.nfts().findByMint({ mintAddress });
+    console.log('nft :>> ', nft);
+    // const res = await fetch(
+    //   `https://ipfs.io/ipfs/QmQLGGPvs7RaQ4s9AbJDcBXSXHPaKNoKgzAw7413jTWaMq`
+    // );
+    const metadata = await fetchNFTMetadata(nft.data.uri);
+    const detailData: DetailMetadata = {
+      innerMetadata: {
+        name: metadata.json.name,
+        symbol: metadata.json.symbol,
+        description: metadata.json.description,
+        image: metadata.json.image
+      },
+      name: metadata.name,
+      symbol: metadata.symbol,
+      uri: metadata.uri,
+      creator: metadata.creators.map((creator) => ({
+        address: creator.address.toString(),
+        share: creator.share,
+        verified: creator.verified
+      })),
+      tokenStandard: metadata.tokenStandard,
+      collection: {
+        key: metadata.collection.key.toString(),
+        address: metadata.collection.key.address(),
+        verified: metadata.collection.verified
+      },
+      updateAuthority: metadata.updateAuthorityAddress,
+      mintAuthority: metadata.mint.mintAuthorityAddress,
+      freezeAuthority: metadata.mint.freezeAuthorityAddress
+    };
+
+    return detailData;
+  } catch (error) {
+    console.log(error);
+  }
 };

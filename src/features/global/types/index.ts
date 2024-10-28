@@ -89,3 +89,35 @@ export interface NftData {
   mintAddress: string;
   position: string;
 }
+
+export interface Creator {
+  address: string;
+  verified: boolean;
+  share: number;
+}
+
+export interface Collection {
+  key: string;
+  address: string;
+  verified: boolean;
+}
+
+export interface Metadata {
+  name: string;
+  symbol: string;
+  description: string;
+  image: string;
+}
+
+export interface DetailMetadata {
+  innerMetadata: Metadata;
+  name: string;
+  symbol: string;
+  uri: string;
+  creator: Creator[];
+  tokenStandard: number;
+  collection: Collection;
+  updateAuthority: string;
+  mintAuthority: string;
+  freezeAuthority: string;
+}

@@ -24,6 +24,7 @@ import useSolanaWeb3 from '@features/global/hooks/useSolanaweb3';
 import { apiPosts } from '@root/api/apiPost';
 import { NftData } from '@features/global/types';
 import { useWallet } from '@solana/wallet-adapter-react';
+import { getNFTMetadata } from '@features/global/utils/metadata';
 
 interface Props {
   allTokens: string[] | null;
@@ -72,7 +73,11 @@ export const PartedMars = ({
       mintAddress: nftLink.mintAddress,
       position: num
     };
-    const result = await apiPosts.post('/nft/mint', nftData);
+    const metadata = getNFTMetadata(nftLink.mintAddress);
+    const result = await apiPosts.post('/nft/mint', {
+      ...nftData,
+      ...metadata
+    });
     if (result) {
       console.log('🚀 ~ mint ~ result:', result);
       toast(`Nft mint successed`);
