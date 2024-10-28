@@ -1,6 +1,11 @@
 import { Metaplex, toMetaplexFile } from '@metaplex-foundation/js';
 import * as fs from 'fs';
 import { NftMetadata } from '../types';
+import { REACT_APP_RPC_URL_DEV } from '../constants';
+import { Connection, PublicKey } from '@solana/web3.js';
+
+const connection = new Connection(REACT_APP_RPC_URL_DEV, 'confirmed');
+const METAPLEX = Metaplex.make(connection);
 
 export async function uploadMetadata(
   metaplex: Metaplex,
@@ -45,3 +50,23 @@ export async function uploadMetadata(
   console.log('metadata uri:', uri);
   return uri;
 }
+
+const fetchNFTMetadata = async (uri: string): Promise<any> => {
+  const metadataRes = await fetch(uri);
+  if (!metadataRes.ok) {
+    throw new Error('Failed to fetch metadata from URI');
+  }
+  return await metadataRes.json();
+};
+
+const getNFTMetadata = async (mintAddr: string) => {
+  const mintAddress = new PublicKey(mintAddr);
+  // METAPLEX;
+  const nft: any = await METAPLEX.nfts().findByMint({ mintAddress });
+  console.log('nft :>> ', nft);
+  // const res = await fetch(
+  //   `https://ipfs.io/ipfs/QmQLGGPvs7RaQ4s9AbJDcBXSXHPaKNoKgzAw7413jTWaMq`
+  // );
+  const metadata = await fetchNFTMetadata(nft.data.uri);
+  console.log('metadata :>> ', metadata);
+};

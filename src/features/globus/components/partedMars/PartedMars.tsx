@@ -223,12 +223,12 @@ export const PartedMars = ({
       console.log('🚀 ~ fetchData ~ allTokens:', allTokens);
       console.log('🚀 ~ fetchData ~ myTokens:', myTokens);
       if (allTokens !== null) {
-        const simpleFillSymbolOrange = simpleFillSymbol([203, 22, 23, 1]);
+        const simpleFillSymbolBlue = simpleFillSymbol([3, 70, 250, 1]);
         const simpleFillSymbolGreen = new PolygonSymbol3D({
           symbolLayers: [
             {
               type: 'fill',
-              material: { color: [136, 96, 208] }
+              material: { color: [97, 137, 47] }
             }
           ]
         });
@@ -261,7 +261,7 @@ export const PartedMars = ({
                 geometry: polygon,
                 symbol: myTokens.includes(token)
                   ? simpleFillSymbolGreen
-                  : simpleFillSymbolOrange
+                  : simpleFillSymbolBlue
                 // popupTemplate: {
                 //   title: `Token #1${y.toString().padStart(3, '0')}${x.toString().padStart(3, '0')}`,
                 //   content: geoText(longitudes, latitudes),
