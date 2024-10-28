@@ -58,6 +58,10 @@ export const PartedMars = ({
   const wallet = useWallet();
 
   const mint = async (num: string) => {
+    if (!wallet.connected) {
+      toast.error('Wallet is not connected');
+      return;
+    }
     const nftLink = await mintNft();
     if (nftLink == null) {
       toast.warn('Nft mint failed');
@@ -82,9 +86,10 @@ export const PartedMars = ({
     }
 
     hoverLayer.current.removeAll();
-    // if (myTokens === null || allTokens === null) {
-    //   return;
-    // }
+    console.log(myTokens, allTokens);
+    if (allTokens === null) {
+      return;
+    }
     if (curToken !== null) {
       const { x, y } = parseTokenNumber(curToken) ?? {};
       if (x !== undefined && y !== undefined) {

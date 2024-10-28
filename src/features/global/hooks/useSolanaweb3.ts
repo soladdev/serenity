@@ -83,12 +83,6 @@ const useSolanaWeb3 = () => {
 
   const mintNft = async (): Promise<NftLink | null> => {
     try {
-      console.log(wallet);
-      if (!wallet.connected) {
-        toast.error('Wallet is not connected');
-        return null;
-      }
-
       // const provider = getProvider();
       const programId = new anchor.web3.PublicKey(PROGRAM_ID);
 

@@ -328,6 +328,8 @@ export const initView = async (
     } else {
       mapEle.style.cursor = 'default';
     }
+    setCurToken(token === null ? null : token.toString());
+    token != null && setSelectedParcel(token.toString());
     // setCurToken(token === null ? null : token.toString());
     // tokenRef.current = token === null ? null : token.toString();
   });

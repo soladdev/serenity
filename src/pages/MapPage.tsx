@@ -62,6 +62,7 @@ function MapPage() {
         dispatch(setMintedTokens(tokens));
         dispatch(setUserTokens(userTokens));
       }
+      console.log('🚀 ~ fetchData ~ tokens:', tokens);
     };
     fetchData();
   }, [wallet]);
