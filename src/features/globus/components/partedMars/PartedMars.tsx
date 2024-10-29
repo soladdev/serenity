@@ -25,6 +25,7 @@ import { apiPosts } from '@root/api/apiPost';
 import { NftData } from '@features/global/types';
 import { useWallet } from '@solana/wallet-adapter-react';
 import { getNFTMetadata } from '@features/global/utils/metadata';
+import { setMintedTokens, setUserTokens } from '@redux/slices/userStatsSlice';
 
 interface Props {
   allTokens: string[] | null;
@@ -54,16 +55,20 @@ export const PartedMars = ({
   const tokensLayer = React.useRef<GraphicsLayer | null>(null);
   const [tokenName, setTokenName] = React.useState<string | null>(null);
   const [tokenSymbol, setTokenSymbol] = React.useState<string | null>(null);
+  const [isMinting, setIsMinting] = React.useState<boolean>(false);
   // const address = useSelector(addressSelector);
   const { mintNft } = useSolanaWeb3();
   const wallet = useWallet();
+  const dispatch = useDispatch();
 
   const mint = async (num: string) => {
     if (!wallet.connected) {
       toast.error('Wallet is not connected');
       return;
     }
+    setIsMinting(true);
     const nftLink = await mintNft();
+    console.log('🚀 ~ mint ~ nftLink:', nftLink);
     if (nftLink == null) {
       toast.warn('Nft mint failed');
       return;
@@ -73,15 +78,19 @@ export const PartedMars = ({
       mintAddress: nftLink.mintAddress,
       position: num
     };
-    const metadata = getNFTMetadata(nftLink.mintAddress);
+    // const metadata = await getNFTMetadata(nftLink.mintAddress);
+    // console.log("🚀 ~ mint ~ metadata:", metadata)
     const result = await apiPosts.post('/nft/mint', {
-      ...nftData,
-      ...metadata
+      ...nftData
+      // ...metadata
     });
     if (result) {
       console.log('🚀 ~ mint ~ result:', result);
+      dispatch(setMintedTokens(num));
+      dispatch(setUserTokens(num));
       toast(`Nft mint successed`);
       console.log(`https://solana.fm/tx/${nftLink.txId}?cluster=devnet-alpha`);
+      setIsMinting(false);
     }
   };
 
@@ -91,7 +100,7 @@ export const PartedMars = ({
     }
 
     hoverLayer.current.removeAll();
-    console.log(myTokens, allTokens);
+    // console.log("🚀 ~ React.useEffect ~ allTokens:", allTokens)
     if (allTokens === null) {
       return;
     }
@@ -169,7 +178,7 @@ export const PartedMars = ({
                     // const nameInput = document.createElement("input");
                     // nameInput.addEventListener("change", (e) => )
                     btn = document.createElement('button');
-                    btn.innerText = 'Mint Nft';
+                    btn.innerText = !isMinting ? 'Mint Nft' : 'Minting...';
                     btn.style.border = '2px solid #3498db'; // Example border
                     btn.style.borderRadius = '5px'; // Rounded corners
                     btn.style.fontFamily = 'Arial, sans-serif'; // Font family
@@ -180,6 +189,7 @@ export const PartedMars = ({
                     btn.style.padding = '10px 20px'; // Padding
                     btn.style.margin = 'auto';
                     btn.style.marginBottom = '5px';
+                    isMinting && (btn.disabled = true);
                     btn.addEventListener('click', () => mint(curToken));
                     const btnWrapper = document.createElement('div');
                     btnWrapper.style.borderTop = '1px gray solid';
@@ -199,7 +209,7 @@ export const PartedMars = ({
         }
       }
     }
-  }, [curToken, hoverLayer, allTokens, balance, myTokens, currency]);
+  }, [curToken, hoverLayer, allTokens, balance, myTokens, currency, isMinting]);
 
   React.useEffect(() => {
     console.log('RENDERED MAP');
@@ -225,8 +235,6 @@ export const PartedMars = ({
       // STEP 2 - render my tokens as soon as we get them
       // STEP 3 - render all other tokens as soon we get them
       // if (myTokens !== null && allTokens !== null) {
-      console.log('🚀 ~ fetchData ~ allTokens:', allTokens);
-      console.log('🚀 ~ fetchData ~ myTokens:', myTokens);
       if (allTokens !== null) {
         const simpleFillSymbolBlue = simpleFillSymbol([3, 70, 250, 1]);
         const simpleFillSymbolGreen = new PolygonSymbol3D({
@@ -244,7 +252,6 @@ export const PartedMars = ({
           ? [myTokens]
           : [myTokens, allTokens]) {
           console.log('NETWORK_DATA.SOLDOUT: ', NETWORK_DATA.SOLDOUT);
-          console.log(tokens);
           for (const token of Array.from(tokens)) {
             const { x, y } = parseTokenNumber(token) ?? {};
             if (x !== undefined && y !== undefined && y >= 0 && y < 140) {

@@ -98,7 +98,6 @@ export const useBalance = () => {
 
   // GLOBAL BALANCE
   const allMintedTokens = useSelector(mintedTokensSelector);
-  console.log('🚀 ~ useBalance ~ allMintedTokens:', allMintedTokens);
 
   // APP PARTS
   const userAddress = useSelector(addressSelector);
