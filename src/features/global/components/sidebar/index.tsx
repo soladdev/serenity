@@ -274,7 +274,7 @@ const Sidebar = ({ isMobile }: { isMobile: boolean }) => {
         </SidebarMobileControl>
       )}
       {isMobileOverlay && <SidebarBackOverlay />}
-      <SidebarWrapper isHidden={isHidden} ref={sidebarRef}>
+      <SidebarWrapper ishidden={isHidden} ref={sidebarRef}>
         <SidebarTitle>
           COLONY
           {isMobile && <CloseIcon onClick={() => setIsOpen(false)} />}

@@ -10,7 +10,7 @@ import {
 } from '@global/styles/variables';
 import styled, { css } from 'styled-components';
 
-const SidebarWrapper = styled.div<{ isHidden?: boolean }>`
+const SidebarWrapper = styled.div<{ ishidden?: boolean }>`
   box-sizing: border-box;
   padding: 12px 8.5px;
   // background: ${COMMON_GRAY};
@@ -37,8 +37,8 @@ const SidebarWrapper = styled.div<{ isHidden?: boolean }>`
     min-width: 92px;
   }
 
-  ${({ isHidden }) => {
-    if (isHidden) {
+  ${({ ishidden }) => {
+    if (ishidden) {
       return css`
         left: -100px;
         opacity: 0;

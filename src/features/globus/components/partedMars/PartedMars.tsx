@@ -78,11 +78,11 @@ export const PartedMars = ({
       mintAddress: nftLink.mintAddress,
       position: num
     };
-    // const metadata = await getNFTMetadata(nftLink.mintAddress);
-    // console.log("🚀 ~ mint ~ metadata:", metadata)
+    const metadata = await getNFTMetadata(nftLink.mintAddress, 3);
+    console.log('🚀 ~ mint ~ metadata:', metadata);
     const result = await apiPosts.post('/nft/mint', {
-      ...nftData
-      // ...metadata
+      ...nftData,
+      ...metadata
     });
     if (result) {
       console.log('🚀 ~ mint ~ result:', result);

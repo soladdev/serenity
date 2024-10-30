@@ -128,22 +128,6 @@ const useSolanaWeb3 = () => {
 
       // const uri = await uploadMetadata(metaplex, nftData[0])
 
-      // const rentSysvar = web3.SYSVAR_RENT_PUBKEY;
-      console.log({
-        user: wallet.publicKey.toBase58(),
-        globalState: globalData.key.toBase58(),
-        vault: globalData.data.vault.toBase58(),
-        feeWallet: globalData.data.feeWallet.toBase58(),
-        nftMint: mint.publicKey.toBase58(),
-        userNftTokenAccount: nftTokenAccount.toBase58(),
-        nftMetadataAccount: metadataAccount,
-        nftMasterEditionAccount: masterEditionAccount,
-        tokenProgram: TOKEN_PROGRAM_ID,
-        associatedTokenProgram: ASSOCIATED_TOKEN_PROGRAM_ID,
-        tokenMetadataProgram: MPL_TOKEN_METADATA_PROGRAM_ID,
-        systemProgram: SystemProgram.programId
-      });
-
       try {
         const ix = await program.methods
           .mintNft(metadata.name, metadata.symbol, metadata.uri)
