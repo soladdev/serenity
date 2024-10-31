@@ -51,7 +51,7 @@ const NavbarBackButton = styled.button<{ dimension?: string }>`
 
 const MyAccountIconWrapper = styled.div<{
   mr?: string;
-  isCartOpened?: boolean;
+  iscartopened?: boolean;
 }>`
   width: 33px;
   height: 33px;
@@ -69,8 +69,8 @@ const MyAccountIconWrapper = styled.div<{
     left: 0.5px;
   }
 
-  ${({ isCartOpened }) => {
-    if (isCartOpened)
+  ${({ iscartopened }) => {
+    if (iscartopened)
       return css`
         outline: 2px solid ${TOXIC_GREEN};
       `;

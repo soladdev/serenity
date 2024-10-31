@@ -45,7 +45,6 @@ function MapPage() {
       return;
     }
     const address = wallet.publicKey.toBase58();
-    console.log('🚀 ~ React.useEffect ~ address:', address);
 
     const fetchData = async () => {
       const mintedNfts = await apiPosts.get('/nft/all');

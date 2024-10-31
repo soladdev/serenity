@@ -26,6 +26,9 @@ import { NftData } from '@features/global/types';
 import { useWallet } from '@solana/wallet-adapter-react';
 import { getNFTMetadata } from '@features/global/utils/metadata';
 import { setMintedTokens, setUserTokens } from '@redux/slices/userStatsSlice';
+import 'react-responsive-modal/styles.css';
+import { Modal } from 'react-responsive-modal';
+import { FiX } from 'react-icons/fi';
 
 interface Props {
   allTokens: string[] | null;
@@ -49,6 +52,7 @@ export const PartedMars = ({
   const [selectedParcel, setSelectedParcel] = React.useState<string | null>(
     null
   );
+  const [open, setOpen] = React.useState(false);
   const tokenRef = React.useRef<string | null>(null);
   const hoverLayer = React.useRef<GraphicsLayer>();
   const view = React.useRef<SceneView | null>(null);
@@ -58,6 +62,8 @@ export const PartedMars = ({
   const [isMinting, setIsMinting] = React.useState<boolean>(false);
   // const address = useSelector(addressSelector);
   const { mintNft } = useSolanaWeb3();
+  const onOpenModal = () => setOpen(true);
+  const onCloseModal = () => setOpen(false);
   const wallet = useWallet();
   const dispatch = useDispatch();
 
@@ -145,65 +151,65 @@ export const PartedMars = ({
             attributes: {
               Name: 'Diagram Infos'
               // Description: buttonHTML
-            },
-            popupTemplate: {
-              title: `Land Plot #${_curToken}`,
-              // content: () => {
-              //   console.log(100);
-              //   return buttonHTML;
-              // return buildPopup({
-              //   longitudes,
-              //   latitudes,
-              //   token: +curToken,
-              //   // occupied: allTokens.includes(`${curToken}`),
-              //   occupied: false,
-              //   balance,
-              //   currency,
-              //   claim,
-              //   address
-              // });
-              // }
-              // content: '{Description}'
-              outFields: ['*'],
-              content: [
-                {
-                  type: 'custom',
-                  creator: (graphic) => {
-                    // could also check if button already created
-                    // and just reuse it
-                    // const mainDiv = document.createElement("div");
-                    // const nameSubDiv = document.createElement("div");
-                    // const nameSpan = document.createElement("span");
-                    // nameSpan.innerText = "Name: ";
-                    // const nameInput = document.createElement("input");
-                    // nameInput.addEventListener("change", (e) => )
-                    btn = document.createElement('button');
-                    btn.innerText = !isMinting ? 'Mint Nft' : 'Minting...';
-                    btn.style.border = '2px solid #3498db'; // Example border
-                    btn.style.borderRadius = '5px'; // Rounded corners
-                    btn.style.fontFamily = 'Arial, sans-serif'; // Font family
-                    btn.style.fontSize = '16px'; // Font size
-                    btn.style.color = '#ffffff'; // Text color
-                    btn.style.backgroundColor = '#3498db'; // Background color
-                    btn.style.cursor = 'pointer'; // Change cursor on hover
-                    btn.style.padding = '10px 20px'; // Padding
-                    btn.style.margin = 'auto';
-                    btn.style.marginBottom = '5px';
-                    isMinting && (btn.disabled = true);
-                    btn.addEventListener('click', () => mint(curToken));
-                    const btnWrapper = document.createElement('div');
-                    btnWrapper.style.borderTop = '1px gray solid';
-                    btnWrapper.style.borderBottom = '1px gray solid';
-                    btnWrapper.style.display = 'flex';
-                    btnWrapper.style.justifyContent = 'center';
-                    btnWrapper.style.padding = '5px';
-                    btnWrapper.style.paddingTop = '8px';
-                    btnWrapper.append(btn);
-                    return btnWrapper;
-                  }
-                }
-              ]
             }
+            // popupTemplate: {
+            //   title: `Land Plot #${_curToken}`,
+            //   // content: () => {
+            //   //   console.log(100);
+            //   //   return buttonHTML;
+            //   // return buildPopup({
+            //   //   longitudes,
+            //   //   latitudes,
+            //   //   token: +curToken,
+            //   //   // occupied: allTokens.includes(`${curToken}`),
+            //   //   occupied: false,
+            //   //   balance,
+            //   //   currency,
+            //   //   claim,
+            //   //   address
+            //   // });
+            //   // }
+            //   // content: '{Description}'
+            //   outFields: ['*'],
+            //   content: [
+            //     {
+            //       type: 'custom',
+            //       creator: (graphic) => {
+            //         // could also check if button already created
+            //         // and just reuse it
+            //         // const mainDiv = document.createElement("div");
+            //         // const nameSubDiv = document.createElement("div");
+            //         // const nameSpan = document.createElement("span");
+            //         // nameSpan.innerText = "Name: ";
+            //         // const nameInput = document.createElement("input");
+            //         // nameInput.addEventListener("change", (e) => )
+            //         btn = document.createElement('button');
+            //         btn.innerText = !isMinting ? 'Mint Nft' : 'Minting...';
+            //         btn.style.border = '2px solid #3498db'; // Example border
+            //         btn.style.borderRadius = '5px'; // Rounded corners
+            //         btn.style.fontFamily = 'Arial, sans-serif'; // Font family
+            //         btn.style.fontSize = '16px'; // Font size
+            //         btn.style.color = '#ffffff'; // Text color
+            //         btn.style.backgroundColor = '#3498db'; // Background color
+            //         btn.style.cursor = 'pointer'; // Change cursor on hover
+            //         btn.style.padding = '10px 20px'; // Padding
+            //         btn.style.margin = 'auto';
+            //         btn.style.marginBottom = '5px';
+            //         isMinting && (btn.disabled = true);
+            //         btn.addEventListener('click', () => mint(curToken));
+            //         const btnWrapper = document.createElement('div');
+            //         btnWrapper.style.borderTop = '1px gray solid';
+            //         btnWrapper.style.borderBottom = '1px gray solid';
+            //         btnWrapper.style.display = 'flex';
+            //         btnWrapper.style.justifyContent = 'center';
+            //         btnWrapper.style.padding = '5px';
+            //         btnWrapper.style.paddingTop = '8px';
+            //         btnWrapper.append(btn);
+            //         return btnWrapper;
+            //       }
+            //     }
+            //   ]
+            // }
           });
           hoverLayer.current.add(polygonGraphic);
         }
@@ -225,6 +231,7 @@ export const PartedMars = ({
           tokenRef,
           handleClaim,
           setCurToken,
+          onOpenModal,
           setSelectedParcel
         );
         tokensLayer.current = _tl;
@@ -293,6 +300,59 @@ export const PartedMars = ({
   return (
     <PartedMarsMainWrapper>
       <PartedMarsViewWrapper id="viewDiv" height={height} />
+      <Modal
+        open={open}
+        onClose={onCloseModal}
+        styles={{
+          overlay: {
+            background: '#171923C8' // Customize background color and opacity
+          },
+          modal: {
+            padding: '2rem' // Set custom padding
+          },
+          closeButton: {
+            width: '28px',
+            height: '28px',
+            backgroundColor: '#2D3748',
+            borderRadius: '50%', // Circle shape
+            color: '#ffffff',
+            top: '20px',
+            right: '20px'
+          }
+        }}
+        classNames={{
+          modal:
+            'dark:bg-gray-8 dark:border-gray-7 rounded-lg p-10 shadow-lg md:w-[400px] h-[244px]', // Tailwind classes for modal content
+          closeButton:
+            'hover:border hover:scale-110 transition-transform duration-200 ease-in-out'
+        }}
+        closeIcon={
+          <FiX className="text-gray-dark w-4 h-4 m-auto dark:hover:text-teal-4 hover:w-4.5 hover:h-4.5 hover:font-medium" />
+        }
+        center
+      >
+        <h2 className="text-[24px] dark:text-[#E7F6FF] text-center mt-4 font-bold">
+          Remove Account
+        </h2>
+
+        <div className="mt-9">
+          <span className="text-[16px] dark:text-white">
+            Are you sure you want to delete X accounts?
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 mt-8 gap-12 md:grid-cols-2 w-full">
+          <button
+            className="w-full h-10 rounded-[8px] text-[14px] px-3 dark:text-white dark:bg-[#222836] dark:hover:border-teal-4 dark:hover:border hover:scale-105 transition-transform duration-200 ease-in-out"
+            onClick={onCloseModal}
+          >
+            Cancel
+          </button>
+          <button className="w-full h-10 rounded-[8px] text-[14px] px-3 dark:text-white dark:bg-custom_red-0 dark:hover:border dark:hover:border-gray-4 hover:scale-105 transition-transform duration-200 ease-in-out">
+            Submit
+          </button>
+        </div>
+      </Modal>
     </PartedMarsMainWrapper>
   );
 };

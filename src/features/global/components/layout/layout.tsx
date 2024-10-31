@@ -45,7 +45,7 @@ const Layout: FC = ({ children }) => {
         {isCartButtonShown && (
           <MyAccountIconWrapper
             onClick={onOpenCart}
-            isCartOpened={isCartOpened}
+            iscartopened={isCartOpened}
           >
             <CartIconCounter>{cartItems.length}</CartIconCounter>
             <CartIcon />

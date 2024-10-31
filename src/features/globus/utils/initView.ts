@@ -49,6 +49,7 @@ export const initView = async (
   tokenRef: React.MutableRefObject<string | null>,
   handleClaim: (tokens: number[], address: string, web3: Web3) => void,
   setCurToken: React.Dispatch<React.SetStateAction<string | null>>,
+  onOpenModal: () => void,
   setSelectedParcel: React.Dispatch<React.SetStateAction<string | null>>
 ): Promise<{
   tokenLayer: GraphicsLayer;
@@ -340,6 +341,7 @@ export const initView = async (
     const token = toTokenNumber(latitude, longitude);
     setCurToken(token === null ? null : token.toString());
     token != null && setSelectedParcel(token.toString());
+    onOpenModal();
     console.log('🚀 ~ view.on ~ token:', token);
   });
 
