@@ -8,7 +8,13 @@ import { buildPopup } from '@features/globus/components/globePopup/popupNodeBuil
 import {
   PartedMarsMainWrapper,
   PartedMarsViewWrapper,
-  MintButton
+  MintButton,
+  CloseIcon,
+  ModalHeader,
+  ModalHeaderDescription,
+  ModalButtonGroup,
+  ModalCancelButton,
+  ModalMintButton
 } from '@features/globus/styles/partedMars.styles';
 import { initView } from '@features/globus/utils/initView';
 import {
@@ -308,50 +314,40 @@ export const PartedMars = ({
             background: '#171923C8' // Customize background color and opacity
           },
           modal: {
-            padding: '2rem' // Set custom padding
-          },
-          closeButton: {
-            width: '28px',
-            height: '28px',
-            backgroundColor: '#2D3748',
-            borderRadius: '50%', // Circle shape
-            color: '#ffffff',
-            top: '20px',
-            right: '20px'
+            padding: '2rem', // Set custom padding
+            background: '#1A202C',
+            border: '1px #2D3748',
+            borderRadius: '12px',
+            width: '400px'
           }
         }}
-        classNames={{
-          modal:
-            'dark:bg-gray-8 dark:border-gray-7 rounded-lg p-10 shadow-lg md:w-[400px] h-[244px]', // Tailwind classes for modal content
-          closeButton:
-            'hover:border hover:scale-110 transition-transform duration-200 ease-in-out'
-        }}
         closeIcon={
-          <FiX className="text-gray-dark w-4 h-4 m-auto dark:hover:text-teal-4 hover:w-4.5 hover:h-4.5 hover:font-medium" />
+          <CloseIcon>
+            <FiX size={16} />
+          </CloseIcon>
         }
         center
       >
-        <h2 className="text-[24px] dark:text-[#E7F6FF] text-center mt-4 font-bold">
-          Remove Account
-        </h2>
-
-        <div className="mt-9">
-          <span className="text-[16px] dark:text-white">
-            Are you sure you want to delete X accounts?
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 mt-8 gap-12 md:grid-cols-2 w-full">
-          <button
-            className="w-full h-10 rounded-[8px] text-[14px] px-3 dark:text-white dark:bg-[#222836] dark:hover:border-teal-4 dark:hover:border hover:scale-105 transition-transform duration-200 ease-in-out"
-            onClick={onCloseModal}
+        <ModalHeader>
+          Nft mint
+          <span
+            style={{ fontSize: '12px', color: '#4A5568', paddingLeft: '15px' }}
           >
-            Cancel
-          </button>
-          <button className="w-full h-10 rounded-[8px] text-[14px] px-3 dark:text-white dark:bg-custom_red-0 dark:hover:border dark:hover:border-gray-4 hover:scale-105 transition-transform duration-200 ease-in-out">
-            Submit
-          </button>
+            {' '}
+            Pos: {curToken}
+          </span>
+        </ModalHeader>
+
+        <div>
+          <ModalHeaderDescription>
+            Are you want to mint nft?
+          </ModalHeaderDescription>
         </div>
+
+        <ModalButtonGroup>
+          <ModalCancelButton onClick={onCloseModal}>Cancel</ModalCancelButton>
+          <ModalMintButton>Mint</ModalMintButton>
+        </ModalButtonGroup>
       </Modal>
     </PartedMarsMainWrapper>
   );

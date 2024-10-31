@@ -19,4 +19,92 @@ const MintButton = styled.button`
   border: 1px solid blue;
 `;
 
-export { PartedMarsMainWrapper, PartedMarsViewWrapper, MintButton };
+const CloseIcon = styled.div`
+  width: 24px;
+  height: 24px;
+  background-color: #2d3748;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease;
+
+  &:hover {
+    background-color: #5750f1; // Change background color on hover
+    transform: scale(1.1); // Slight zoom effect
+  }
+`;
+
+const ModalHeader = styled.h2`
+  font-size: 25px;
+  color: white;
+  text-align: center;
+  margin-top: 10px;
+`;
+
+const ModalHeaderDescription = styled.span`
+  text-align: center;
+  color: #a0aec0;
+  width: 100%;
+`;
+
+const ModalButtonGroup = styled.div`
+  margin-top: 15px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px; // Optional: Add space between buttons
+`;
+
+const ModalCancelButton = styled.button`
+  flex: 1;
+  border: 1px solid #4a5568;
+  border-radius: 5px;
+  background: #718096;
+  color: white;
+  padding: 5px 10px;
+  text-align: center;
+  cursor: pointer; // Adds a pointer cursor on hover
+  transition: all 0.3s ease; // Smooth transition for hover effects
+
+  &:hover {
+    background: #4a5568; // Darker background on hover
+    border-color: #4a5568a0; // Change border color on hover
+    color: #e2e8f0; // Change text color on hover
+    transform: scale(1.05); // Slight zoom effect on hover
+  }
+`;
+
+const ModalMintButton = styled.button`
+  flex: 1; // Make each button take up equal space
+  border: 1px solid #5750f1c0;
+  border-radius: 5px;
+  background: #5750f1;
+  color: white;
+  padding: 5px 10px 5px 10px; // Optional: Add padding for button content
+  text-align: center; // Center-align text
+  cursor: pointer; // Adds a pointer cursor on hover
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: #5750f1b0; // Darker background on hover
+    border-color: #5750f190; // Change border color on hover
+    color: #e2e8f0; // Change text color on hover
+    transform: scale(1.05); // Slight zoom effect on hover
+  }
+`;
+
+export {
+  PartedMarsMainWrapper,
+  PartedMarsViewWrapper,
+  MintButton,
+  CloseIcon,
+  ModalHeader,
+  ModalHeaderDescription,
+  ModalButtonGroup,
+  ModalCancelButton,
+  ModalMintButton
+};
