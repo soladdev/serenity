@@ -97,6 +97,16 @@ const ModalMintButton = styled.button`
   }
 `;
 
+const ModalMintingButton = styled.button`
+  flex: 1; // Make each button take up equal space
+  border: 1px solid #5750f180;
+  border-radius: 5px;
+  background: #292669;
+  color: white;
+  padding: 5px 10px 5px 10px; // Optional: Add padding for button content
+  text-align: center;
+`;
+
 export {
   PartedMarsMainWrapper,
   PartedMarsViewWrapper,
@@ -106,5 +116,6 @@ export {
   ModalHeaderDescription,
   ModalButtonGroup,
   ModalCancelButton,
-  ModalMintButton
+  ModalMintButton,
+  ModalMintingButton
 };

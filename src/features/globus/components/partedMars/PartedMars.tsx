@@ -14,7 +14,8 @@ import {
   ModalHeaderDescription,
   ModalButtonGroup,
   ModalCancelButton,
-  ModalMintButton
+  ModalMintButton,
+  ModalMintingButton
 } from '@features/globus/styles/partedMars.styles';
 import { initView } from '@features/globus/utils/initView';
 import {
@@ -28,7 +29,7 @@ import Web3 from 'web3';
 import { toast } from 'react-toastify';
 import useSolanaWeb3 from '@features/global/hooks/useSolanaweb3';
 import { apiPosts } from '@root/api/apiPost';
-import { NftData } from '@features/global/types';
+import { DetailMetadata, NftData } from '@features/global/types';
 import { useWallet } from '@solana/wallet-adapter-react';
 import { getNFTMetadata } from '@features/global/utils/metadata';
 import { setMintedTokens, setUserTokens } from '@redux/slices/userStatsSlice';
@@ -66,10 +67,15 @@ export const PartedMars = ({
   const [tokenName, setTokenName] = React.useState<string | null>(null);
   const [tokenSymbol, setTokenSymbol] = React.useState<string | null>(null);
   const [isMinting, setIsMinting] = React.useState<boolean>(false);
+  const [isMinted, setIsMinted] = React.useState<boolean>(false);
+  const [nftMetadata, setNftMetadata] = React.useState<DetailMetadata | null>(
+    null
+  );
   // const address = useSelector(addressSelector);
   const { mintNft } = useSolanaWeb3();
   const onOpenModal = () => setOpen(true);
   const onCloseModal = () => setOpen(false);
+
   const wallet = useWallet();
   const dispatch = useDispatch();
 
@@ -301,7 +307,33 @@ export const PartedMars = ({
     fetchData();
   }, [allTokens, myTokens, tokensLayer]);
 
-  useEffect(() => {}, [curToken]);
+  useEffect(() => {
+    const fetchData = async () => {
+      if (allTokens.includes(curToken)) {
+        setIsMinted(true);
+        const nftData: any = await apiPosts.post('/nft/metadata', {
+          position: curToken
+        });
+        console.log('🚀 ~ fetchData ~ nftData:', nftData);
+        const detailMetadata: DetailMetadata = {
+          innerMetadata: nftData.data.innerMetadata,
+          name: nftData.data.name,
+          symbol: nftData.data.symbol,
+          uri: nftData.data.uri,
+          creator: nftData.data.creator,
+          tokenStandard: nftData.data.tokenStandard,
+          collection: nftData.data.nftCollection,
+          updateAuthority: nftData.data.updateAuthority,
+          mintAuthority: nftData.data.mintAuthority,
+          freezeAuthority: nftData.data.freezeAuthority
+        };
+        console.log('🚀 ~ fetchData ~ detailMetadata:', detailMetadata);
+        setNftMetadata(detailMetadata);
+      }
+    };
+
+    fetchData();
+  }, [curToken]);
 
   return (
     <PartedMarsMainWrapper>
@@ -316,7 +348,7 @@ export const PartedMars = ({
           modal: {
             padding: '2rem', // Set custom padding
             background: '#1A202C',
-            border: '1px #2D3748',
+            border: '1px #718096',
             borderRadius: '12px',
             width: '400px'
           }
@@ -328,26 +360,38 @@ export const PartedMars = ({
         }
         center
       >
-        <ModalHeader>
-          Nft mint
-          <span
-            style={{ fontSize: '12px', color: '#4A5568', paddingLeft: '15px' }}
-          >
-            {' '}
-            Pos: {curToken}
-          </span>
-        </ModalHeader>
-
         <div>
-          <ModalHeaderDescription>
-            Are you want to mint nft?
-          </ModalHeaderDescription>
-        </div>
+          <ModalHeader>
+            Nft mint
+            <span
+              style={{
+                fontSize: '12px',
+                color: '#4A5568',
+                paddingLeft: '15px'
+              }}
+            >
+              {' '}
+              Pos: {curToken}
+            </span>
+          </ModalHeader>
 
-        <ModalButtonGroup>
-          <ModalCancelButton onClick={onCloseModal}>Cancel</ModalCancelButton>
-          <ModalMintButton>Mint</ModalMintButton>
-        </ModalButtonGroup>
+          <div>
+            <ModalHeaderDescription>
+              Are you want to mint nft?
+            </ModalHeaderDescription>
+          </div>
+
+          <ModalButtonGroup>
+            <ModalCancelButton onClick={onCloseModal}>Cancel</ModalCancelButton>
+            {isMinting ? (
+              <ModalMintingButton disabled>Minting...</ModalMintingButton>
+            ) : (
+              <ModalMintButton onClick={() => mint(curToken)}>
+                Mint
+              </ModalMintButton>
+            )}
+          </ModalButtonGroup>
+        </div>
       </Modal>
     </PartedMarsMainWrapper>
   );
