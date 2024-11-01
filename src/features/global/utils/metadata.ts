@@ -102,7 +102,8 @@ export const getNFTMetadata = async (
         },
         updateAuthority: nft.updateAuthorityAddress.toBase58(),
         mintAuthority: nft.mint.mintAuthorityAddress.toBase58(),
-        freezeAuthority: nft.mint.freezeAuthorityAddress.toBase58()
+        freezeAuthority: nft.mint.freezeAuthorityAddress.toBase58(),
+        mintAddress: mintAddr
       };
 
       return detailData;

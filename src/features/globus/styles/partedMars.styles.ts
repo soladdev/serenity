@@ -107,6 +107,48 @@ const ModalMintingButton = styled.button`
   text-align: center;
 `;
 
+const ModalOverviewWrapper = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: white;
+  font-size: 20px;
+`;
+
+const ModalOverviewHeader = styled.h2`
+  width: 100%;
+  font-size: 15px;
+  color: white;
+  margin: 10px 0 10px 0;
+`;
+
+const ModalOverviewItem = styled.div`
+  width: 100%;
+  font-size: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  padding: 3px 0 3px 0;
+`;
+
+const ModalOverviewSubItem = styled.span`
+  flex: 1;
+`;
+
+const ModalOverviewImageWrapper = styled.div`
+  flex: 1;
+`;
+
+const ModalOverviewContentWrapper = styled.div`
+  flex: 1;
+`;
+
+const ModalSummaryWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  color: white;
+  margin-top: 20px;
+`;
+
 export {
   PartedMarsMainWrapper,
   PartedMarsViewWrapper,
@@ -117,5 +159,12 @@ export {
   ModalButtonGroup,
   ModalCancelButton,
   ModalMintButton,
-  ModalMintingButton
+  ModalMintingButton,
+  ModalOverviewItem,
+  ModalOverviewWrapper,
+  ModalOverviewImageWrapper,
+  ModalOverviewContentWrapper,
+  ModalOverviewHeader,
+  ModalOverviewSubItem,
+  ModalSummaryWrapper
 };

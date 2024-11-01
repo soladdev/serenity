@@ -120,4 +120,6 @@ export interface DetailMetadata {
   updateAuthority: string;
   mintAuthority: string;
   freezeAuthority: string;
+  mintAddress: string;
+  owner?: string;
 }

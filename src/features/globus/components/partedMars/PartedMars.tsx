@@ -15,7 +15,14 @@ import {
   ModalButtonGroup,
   ModalCancelButton,
   ModalMintButton,
-  ModalMintingButton
+  ModalMintingButton,
+  ModalOverviewWrapper,
+  ModalOverviewItem,
+  ModalOverviewImageWrapper,
+  ModalOverviewContentWrapper,
+  ModalOverviewHeader,
+  ModalOverviewSubItem,
+  ModalSummaryWrapper
 } from '@features/globus/styles/partedMars.styles';
 import { initView } from '@features/globus/utils/initView';
 import {
@@ -325,10 +332,14 @@ export const PartedMars = ({
           collection: nftData.data.nftCollection,
           updateAuthority: nftData.data.updateAuthority,
           mintAuthority: nftData.data.mintAuthority,
-          freezeAuthority: nftData.data.freezeAuthority
+          freezeAuthority: nftData.data.freezeAuthority,
+          mintAddress: nftData.data.mintAddress,
+          owner: nftData.data.wallet
         };
         console.log('🚀 ~ fetchData ~ detailMetadata:', detailMetadata);
         setNftMetadata(detailMetadata);
+      } else {
+        setIsMinted(false);
       }
     };
 
@@ -350,7 +361,7 @@ export const PartedMars = ({
             background: '#1A202C',
             border: '1px #718096',
             borderRadius: '12px',
-            width: '400px'
+            width: isMinted ? '600px' : '400px'
           }
         }}
         closeIcon={
@@ -360,38 +371,133 @@ export const PartedMars = ({
         }
         center
       >
-        <div>
-          <ModalHeader>
-            Nft mint
-            <span
-              style={{
-                fontSize: '12px',
-                color: '#4A5568',
-                paddingLeft: '15px'
-              }}
-            >
-              {' '}
-              Pos: {curToken}
-            </span>
-          </ModalHeader>
-
+        {isMinted ? (
           <div>
-            <ModalHeaderDescription>
-              Are you want to mint nft?
-            </ModalHeaderDescription>
-          </div>
-
-          <ModalButtonGroup>
-            <ModalCancelButton onClick={onCloseModal}>Cancel</ModalCancelButton>
-            {isMinting ? (
-              <ModalMintingButton disabled>Minting...</ModalMintingButton>
-            ) : (
-              <ModalMintButton onClick={() => mint(curToken)}>
-                Mint
-              </ModalMintButton>
+            <ModalHeader>
+              Nft Information
+              <span
+                style={{
+                  fontSize: '12px',
+                  color: '#4A5568',
+                  paddingLeft: '15px'
+                }}
+              >
+                {' '}
+                Pos: {curToken}
+              </span>
+            </ModalHeader>
+            {nftMetadata && (
+              <div>
+                <ModalOverviewWrapper>
+                  <ModalOverviewHeader>NFT Overview</ModalOverviewHeader>
+                  <ModalOverviewImageWrapper>
+                    <img
+                      src={nftMetadata.innerMetadata.image}
+                      alt="Logo"
+                      style={{ width: '100%', borderRadius: '10px' }}
+                    />
+                  </ModalOverviewImageWrapper>
+                  <ModalOverviewContentWrapper>
+                    <ModalOverviewItem>
+                      <ModalOverviewSubItem>Name:</ModalOverviewSubItem>
+                      <ModalOverviewSubItem>
+                        {nftMetadata.name}
+                      </ModalOverviewSubItem>
+                    </ModalOverviewItem>
+                    <ModalOverviewItem>
+                      <ModalOverviewSubItem>Symbol:</ModalOverviewSubItem>
+                      <ModalOverviewSubItem>
+                        {nftMetadata.symbol}
+                      </ModalOverviewSubItem>
+                    </ModalOverviewItem>
+                    <ModalOverviewItem>
+                      <ModalOverviewSubItem>
+                        Token Standard:
+                      </ModalOverviewSubItem>
+                      <ModalOverviewSubItem>
+                        {nftMetadata.tokenStandard == 0
+                          ? 'Master Edition'
+                          : 'Edition'}
+                      </ModalOverviewSubItem>
+                    </ModalOverviewItem>
+                  </ModalOverviewContentWrapper>
+                </ModalOverviewWrapper>
+                <ModalOverviewHeader>Profile Summary</ModalOverviewHeader>
+                <ModalSummaryWrapper>
+                  <ModalOverviewItem>
+                    <ModalOverviewSubItem>Mint Address:</ModalOverviewSubItem>
+                    <ModalOverviewSubItem>
+                      {nftMetadata.mintAddress}
+                    </ModalOverviewSubItem>
+                  </ModalOverviewItem>
+                  <ModalOverviewItem>
+                    <ModalOverviewSubItem>Owner:</ModalOverviewSubItem>
+                    <ModalOverviewSubItem>
+                      {nftMetadata.owner}
+                    </ModalOverviewSubItem>
+                  </ModalOverviewItem>
+                  <ModalOverviewItem>
+                    <ModalOverviewSubItem>Mint Authority:</ModalOverviewSubItem>
+                    <ModalOverviewSubItem>
+                      {nftMetadata.mintAuthority}
+                    </ModalOverviewSubItem>
+                  </ModalOverviewItem>
+                  <ModalOverviewItem>
+                    <ModalOverviewSubItem>
+                      Update Authority:
+                    </ModalOverviewSubItem>
+                    <ModalOverviewSubItem>
+                      {nftMetadata.updateAuthority}
+                    </ModalOverviewSubItem>
+                  </ModalOverviewItem>
+                  <ModalOverviewItem>
+                    <ModalOverviewSubItem>
+                      Freeze Authority:
+                    </ModalOverviewSubItem>
+                    <ModalOverviewSubItem>
+                      {nftMetadata.freezeAuthority}
+                    </ModalOverviewSubItem>
+                  </ModalOverviewItem>
+                </ModalSummaryWrapper>
+              </div>
             )}
-          </ModalButtonGroup>
-        </div>
+          </div>
+        ) : (
+          <div>
+            <ModalHeader>
+              Nft mint
+              <span
+                style={{
+                  fontSize: '12px',
+                  color: '#4A5568',
+                  paddingLeft: '15px'
+                }}
+              >
+                {' '}
+                Pos: {curToken}
+              </span>
+            </ModalHeader>
+
+            <div>
+              <ModalHeaderDescription>
+                Do you want to mint nft?
+              </ModalHeaderDescription>
+            </div>
+
+            <ModalButtonGroup>
+              <ModalCancelButton onClick={onCloseModal}>
+                Cancel
+              </ModalCancelButton>
+              {isMinting ? (
+                <ModalMintingButton disabled>Minting...</ModalMintingButton>
+              ) : (
+                <ModalMintButton onClick={() => mint(curToken)}>
+                  Mint
+                </ModalMintButton>
+              )}
+            </ModalButtonGroup>
+          </div>
+        )}
       </Modal>
     </PartedMarsMainWrapper>
   );
