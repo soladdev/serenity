@@ -4,7 +4,6 @@ import Graphic from '@arcgis/core/Graphic';
 import GraphicsLayer from '@arcgis/core/layers/GraphicsLayer';
 import PolygonSymbol3D from '@arcgis/core/symbols/PolygonSymbol3D';
 import SceneView from '@arcgis/core/views/SceneView';
-import { buildPopup } from '@features/globus/components/globePopup/popupNodeBuilder';
 import {
   PartedMarsMainWrapper,
   PartedMarsViewWrapper,
@@ -160,7 +159,6 @@ export const PartedMars = ({
           }
         };
 
-        // const buttonHTML = `<button onclick="mintNft('${1}')">Mint Nft</button>`;
         const _curToken = curToken;
         let btn;
         if (!allTokens.includes(curToken)) {
@@ -171,64 +169,6 @@ export const PartedMars = ({
               Name: 'Diagram Infos'
               // Description: buttonHTML
             }
-            // popupTemplate: {
-            //   title: `Land Plot #${_curToken}`,
-            //   // content: () => {
-            //   //   console.log(100);
-            //   //   return buttonHTML;
-            //   // return buildPopup({
-            //   //   longitudes,
-            //   //   latitudes,
-            //   //   token: +curToken,
-            //   //   // occupied: allTokens.includes(`${curToken}`),
-            //   //   occupied: false,
-            //   //   balance,
-            //   //   currency,
-            //   //   claim,
-            //   //   address
-            //   // });
-            //   // }
-            //   // content: '{Description}'
-            //   outFields: ['*'],
-            //   content: [
-            //     {
-            //       type: 'custom',
-            //       creator: (graphic) => {
-            //         // could also check if button already created
-            //         // and just reuse it
-            //         // const mainDiv = document.createElement("div");
-            //         // const nameSubDiv = document.createElement("div");
-            //         // const nameSpan = document.createElement("span");
-            //         // nameSpan.innerText = "Name: ";
-            //         // const nameInput = document.createElement("input");
-            //         // nameInput.addEventListener("change", (e) => )
-            //         btn = document.createElement('button');
-            //         btn.innerText = !isMinting ? 'Mint Nft' : 'Minting...';
-            //         btn.style.border = '2px solid #3498db'; // Example border
-            //         btn.style.borderRadius = '5px'; // Rounded corners
-            //         btn.style.fontFamily = 'Arial, sans-serif'; // Font family
-            //         btn.style.fontSize = '16px'; // Font size
-            //         btn.style.color = '#ffffff'; // Text color
-            //         btn.style.backgroundColor = '#3498db'; // Background color
-            //         btn.style.cursor = 'pointer'; // Change cursor on hover
-            //         btn.style.padding = '10px 20px'; // Padding
-            //         btn.style.margin = 'auto';
-            //         btn.style.marginBottom = '5px';
-            //         isMinting && (btn.disabled = true);
-            //         btn.addEventListener('click', () => mint(curToken));
-            //         const btnWrapper = document.createElement('div');
-            //         btnWrapper.style.borderTop = '1px gray solid';
-            //         btnWrapper.style.borderBottom = '1px gray solid';
-            //         btnWrapper.style.display = 'flex';
-            //         btnWrapper.style.justifyContent = 'center';
-            //         btnWrapper.style.padding = '5px';
-            //         btnWrapper.style.paddingTop = '8px';
-            //         btnWrapper.append(btn);
-            //         return btnWrapper;
-            //       }
-            //     }
-            //   ]
-            // }
           });
           hoverLayer.current.add(polygonGraphic);
         }
@@ -300,10 +240,6 @@ export const PartedMars = ({
                 symbol: myTokens.includes(token)
                   ? simpleFillSymbolGreen
                   : simpleFillSymbolBlue
-                // popupTemplate: {
-                //   title: `Token #1${y.toString().padStart(3, '0')}${x.toString().padStart(3, '0')}`,
-                //   content: geoText(longitudes, latitudes),
-                // },
               });
               tokensLayer.current?.add(polygonGraphic);
             }

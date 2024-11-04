@@ -17,33 +17,20 @@ import Polygon from '@arcgis/core/geometry/Polygon';
 import SimpleFillSymbol from '@arcgis/core/symbols/SimpleFillSymbol';
 import Point from '@arcgis/core/geometry/Point';
 import PictureMarkerSymbol from '@arcgis/core/symbols/PictureMarkerSymbol';
-import PictureFillSymbol from '@arcgis/core/symbols/PictureFillSymbol';
-import ImageryLayer from '@arcgis/core/layers/ImageryLayer.js';
 import { PointSymbol3D, ObjectSymbol3DLayer } from '@arcgis/core/symbols';
 
 import SceneLayer from '@arcgis/core/layers/SceneLayer';
-import LabelClass from '@arcgis/core/layers/support/LabelClass';
-import LabelSymbol3D from '@arcgis/core/symbols/LabelSymbol3D';
-import TextSymbol3DLayer from '@arcgis/core/symbols/TextSymbol3DLayer';
-
 import pepe from '../../../images/pepe1.png';
 // import pepe2 from '../../../images/char.obj';
 
-import * as THREE from 'three';
-import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js';
-
 import Web3 from 'web3';
-import { apiPosts } from '@root/api/apiPost';
-import { useSelector } from 'react-redux';
-// import { mintedTokensSelector } from '@redux/selectors/userStatsSelectors';
-const WKID = 104971;
 
+const WKID = 104971;
 const polylineSymbol = {
   type: 'simple-line',
   color: [0, 0, 0],
   width: 0.5
 };
-// const allMintedTokens = useSelector(mintedTokensSelector);
 
 export const initView = async (
   tokenRef: React.MutableRefObject<string | null>,
@@ -75,16 +62,13 @@ export const initView = async (
   }
 
   const marsImagery = new TileLayer({
-    // url: 'https://astro.arcgis.com/arcgis/rest/services/OnMars/MDIM/MapServer',
     url: 'https://services.arcgisonline.com/arcgis/rest/services/World_Terrain_Base/MapServer',
-    // url: 'https://developers.arcgis.com/javascript/latest/sample-code/import-gltf/live/tent.glb',
     title: 'Imagery',
     copyright: 'USGS Astrogeology Science Center, NASA, JPL, Esri'
   });
 
   const marsElevation = new ElevationLayer({
     url: 'https://astro.arcgis.com/arcgis/rest/services/OnMars/MDEM200M/ImageServer',
-    // url: 'https://sampleserver6.arcgisonline.com/arcgis/rest/services/OsoLandslide/OsoLandslide_After_3DTerrain/ImageServer',
     copyright:
       'NASA, ESA, HRSC, Goddard Space Flight Center, USGS Astrogeology Science Center, Esri'
   });
@@ -217,16 +201,6 @@ export const initView = async (
       }
     }
   });
-
-  // const loader = new FBXLoader();
-  // loader.load('../../../images/plant.fbx', (fbx) => {
-  //   const layer = new SceneLayer({
-  //     elevationInfo: { mode: 'on-the-ground' },
-  //   });
-  //   view.map.add(layer);
-  // });
-
-  // view.map.add(loader);
 
   const sceneLayer = new SceneLayer({
     url: 'https://avaxguitars.com/guitarsmeta/0/char.obj',
