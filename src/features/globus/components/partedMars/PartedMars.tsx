@@ -396,6 +396,11 @@ export const PartedMars = ({
                       {nftMetadata.freezeAuthority}
                     </ModalOverviewSubItem>
                   </ModalOverviewItem>
+                  <ModalOverviewItem>
+                    <ModalOverviewSubItem>
+                      {`https://solscan.io/token/${nftMetadata.mintAddress}?cluster=devnet`}
+                    </ModalOverviewSubItem>
+                  </ModalOverviewItem>
                 </ModalSummaryWrapper>
               </div>
             )}

@@ -169,8 +169,15 @@ export const initView = async (
   }
 
   const map = new Map({
-    ground: { layers: [marsElevation] },
-    layers: [marsImagery, gridLayer]
+    ground: {
+      layers: [
+        // marsElevation
+      ]
+    },
+    layers: [
+      // marsImagery,
+      gridLayer
+    ]
   });
 
   map.add(tokenLayer);
