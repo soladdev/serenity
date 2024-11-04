@@ -110,8 +110,9 @@ export const PartedMars = ({
     });
     if (result) {
       console.log('🚀 ~ mint ~ result:', result);
-      dispatch(setMintedTokens(num));
-      dispatch(setUserTokens(num));
+      console.log('🚀 ~ mint ~ num:', num);
+      dispatch(setMintedTokens([num]));
+      dispatch(setUserTokens([num]));
       toast(`Nft mint successed`);
       console.log(`https://solana.fm/tx/${nftLink.txId}?cluster=devnet-alpha`);
       setIsMinting(false);
@@ -198,6 +199,7 @@ export const PartedMars = ({
         view.current = _view;
       }
 
+      console.log('🚀 ~ fetchData ~ allTokens:', allTokens);
       // STEP 2 - render my tokens as soon as we get them
       // STEP 3 - render all other tokens as soon we get them
       // if (myTokens !== null && allTokens !== null) {
