@@ -21,7 +21,8 @@ import {
   ModalOverviewContentWrapper,
   ModalOverviewHeader,
   ModalOverviewSubItem,
-  ModalSummaryWrapper
+  ModalSummaryWrapper,
+  ModalSolscanLink
 } from '@features/globus/styles/partedMars.styles';
 import { initView } from '@features/globus/utils/initView';
 import {
@@ -398,7 +399,22 @@ export const PartedMars = ({
                   </ModalOverviewItem>
                   <ModalOverviewItem>
                     <ModalOverviewSubItem>
-                      {`https://solscan.io/token/${nftMetadata.mintAddress}?cluster=devnet`}
+                      <ModalSolscanLink
+                        href={`https://solscan.io/token/${nftMetadata.mintAddress}?cluster=devnet`}
+                        target="_blank"
+                      >
+                        {`solscan.io/token/${nftMetadata.mintAddress}?cluster=devnet`}
+                      </ModalSolscanLink>
+                    </ModalOverviewSubItem>
+                  </ModalOverviewItem>
+                  <ModalOverviewItem>
+                    <ModalOverviewSubItem>
+                      <ModalSolscanLink
+                        href={`https://solana.fm/address/${nftMetadata.mintAddress}/metadata?cluster=devnet-alpha`}
+                        target="_blank"
+                      >
+                        {`solana.fm/address/${nftMetadata.mintAddress}/metadata?cluster=devnet-alpha`}
+                      </ModalSolscanLink>
                     </ModalOverviewSubItem>
                   </ModalOverviewItem>
                 </ModalSummaryWrapper>

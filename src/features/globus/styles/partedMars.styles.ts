@@ -149,6 +149,12 @@ const ModalSummaryWrapper = styled.div`
   margin-top: 20px;
 `;
 
+const ModalSolscanLink = styled.a`
+  display: inline-block;
+  margin-top: 15px;
+  color: dodgerblue;
+`;
+
 export {
   PartedMarsMainWrapper,
   PartedMarsViewWrapper,
@@ -166,5 +172,6 @@ export {
   ModalOverviewContentWrapper,
   ModalOverviewHeader,
   ModalOverviewSubItem,
-  ModalSummaryWrapper
+  ModalSummaryWrapper,
+  ModalSolscanLink
 };
