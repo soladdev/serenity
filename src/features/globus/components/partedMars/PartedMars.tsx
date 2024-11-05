@@ -255,6 +255,7 @@ export const PartedMars = ({
 
   useEffect(() => {
     const fetchData = async () => {
+      if (allTokens == null) return;
       if (allTokens.includes(curToken)) {
         setIsMinted(true);
         const nftData: any = await apiPosts.post('/nft/metadata', {

@@ -116,7 +116,7 @@ const useSolanaWeb3 = () => {
       const metadata = {
         name: 'Basic Uranus',
         symbol: 'Uranus',
-        uri: 'https://raw.githubusercontent.com/687c/solana-nft-native-client/main/metadata.json'
+        uri: 'https://raw.githubusercontent.com/defihook/Burning-Contract-main/main/metadata.json'
       };
 
       // const metaplex = Metaplex.make(connection, { cluster: NETWORK }).use(keypairIdentity(user)).use(bundlrStorage({
