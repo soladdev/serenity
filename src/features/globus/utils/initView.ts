@@ -170,6 +170,7 @@ export const initView = async (
 
   const map = new Map({
     ground: {
+      surfaceColor: [0, 102, 153, 0.5],
       layers: [
         // marsElevation
       ]
@@ -204,8 +205,14 @@ export const initView = async (
       lighting: {
         directShadowsEnabled: false,
         // ambientOcclusionEnabled: false,
-        cameraTrackingEnabled: false
-      }
+        cameraTrackingEnabled: false,
+        // date: new Date(), // Date-based lighting (optional)
+        type: 'sun'
+      },
+      // atmosphere: {
+      //   quality: "high"
+      // },
+      atmosphereEnabled: false
     }
   });
 

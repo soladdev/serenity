@@ -43,6 +43,7 @@ import { setMintedTokens, setUserTokens } from '@redux/slices/userStatsSlice';
 import 'react-responsive-modal/styles.css';
 import { Modal } from 'react-responsive-modal';
 import { FiX } from 'react-icons/fi';
+import { ExtrudeSymbol3DLayer } from '@arcgis/core/symbols';
 
 interface Props {
   allTokens: string[] | null;
@@ -147,9 +148,22 @@ export const PartedMars = ({
           spatialReference: { wkid: 104971 }
         };
 
+        const simpleFillSymbolGreen = new PolygonSymbol3D({
+          symbolLayers: [
+            new ExtrudeSymbol3DLayer({
+              size: 20000, // Height of extrusion (adjust as needed)
+              material: { color: [8, 194, 255] }, // Color of the parcel
+              edges: {
+                size: 10,
+                extensionLength: 10,
+                color: [0, 0, 0, 0.8]
+              }
+            })
+          ]
+        });
         const simpleFillSymbolHover = !allTokens?.includes(curToken)
           ? // ? simpleFillSymbol([33, 222, 33, 0.5]) // Green
-            simpleFillSymbol([8, 194, 255, 1])
+            simpleFillSymbolGreen
           : simpleFillSymbol([200, 0, 0, 0.6]); // Red
         const markerSymbol = {
           type: 'simple-fill', // autocasts as new SimpleMarkerSymbol()
@@ -205,13 +219,42 @@ export const PartedMars = ({
       // STEP 3 - render all other tokens as soon we get them
       // if (myTokens !== null && allTokens !== null) {
       if (allTokens !== null) {
-        const simpleFillSymbolBlue = simpleFillSymbol([3, 70, 250, 1]);
+        const simpleFillSymbolBlue = new PolygonSymbol3D({
+          symbolLayers: [
+            new ExtrudeSymbol3DLayer({
+              size: 10000, // Height of extrusion (adjust as needed)
+              material: { color: [3, 70, 250] }, // Color of the parcel
+              edges: {
+                size: 10,
+                color: [0, 0, 0, 0.8]
+              }
+            })
+          ]
+        });
+        // const simpleFillSymbolGreen = new PolygonSymbol3D({
+        //   symbolLayers: [
+        //     {
+        //       type: 'fill',
+        //       material: { color: [97, 137, 47] },
+        //       outline: {
+        //         color: [102, 252, 241, 1], // Black border color
+        //         size: 2 // Border width in pixels
+        //       }
+        //     }
+        //   ]
+        // });
+
         const simpleFillSymbolGreen = new PolygonSymbol3D({
           symbolLayers: [
-            {
-              type: 'fill',
-              material: { color: [97, 137, 47] }
-            }
+            new ExtrudeSymbol3DLayer({
+              size: 30000, // Height of extrusion (adjust as needed)
+              material: { color: [97, 137, 47] }, // Color of the parcel
+              edges: {
+                size: 10,
+                extensionLength: 10,
+                color: [0, 0, 0, 0.8]
+              }
+            })
           ]
         });
 
@@ -261,7 +304,6 @@ export const PartedMars = ({
         const nftData: any = await apiPosts.post('/nft/metadata', {
           position: curToken
         });
-        console.log('🚀 ~ fetchData ~ nftData:', nftData);
         const detailMetadata: DetailMetadata = {
           innerMetadata: nftData.data.innerMetadata,
           name: nftData.data.name,
