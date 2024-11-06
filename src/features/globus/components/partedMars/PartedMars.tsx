@@ -44,6 +44,8 @@ import 'react-responsive-modal/styles.css';
 import { Modal } from 'react-responsive-modal';
 import { FiX } from 'react-icons/fi';
 import { ExtrudeSymbol3DLayer } from '@arcgis/core/symbols';
+import { Connection, ParsedAccountData, PublicKey } from '@solana/web3.js';
+import { REACT_APP_RPC_URL_DEV } from '@features/global/constants';
 
 interface Props {
   allTokens: string[] | null;
@@ -79,6 +81,7 @@ export const PartedMars = ({
   const [nftMetadata, setNftMetadata] = React.useState<DetailMetadata | null>(
     null
   );
+  const connection = new Connection(REACT_APP_RPC_URL_DEV);
   // const address = useSelector(addressSelector);
   const { mintNft } = useSolanaWeb3();
   const onOpenModal = () => setOpen(true);
@@ -319,6 +322,19 @@ export const PartedMars = ({
           owner: nftData.data.wallet
         };
         console.log('🚀 ~ fetchData ~ detailMetadata:', detailMetadata);
+        const largestAccounts = await connection.getTokenLargestAccounts(
+          new PublicKey(detailMetadata.mintAddress)
+        );
+        const largestAccountInfo = await connection.getParsedAccountInfo(
+          largestAccounts.value[0].address
+        );
+
+        const owner = (largestAccountInfo?.value?.data as ParsedAccountData)
+          .parsed.info.owner;
+        console.log('🚀 ~ fetchData ~ owner:', owner);
+        if (owner != detailMetadata.owner) {
+          detailMetadata.owner = owner;
+        }
         setNftMetadata(detailMetadata);
       } else {
         setIsMinted(false);
