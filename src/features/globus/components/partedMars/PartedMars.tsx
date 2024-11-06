@@ -366,6 +366,16 @@ export const PartedMars = ({
               >
                 {' '}
                 Pos: {curToken}
+                <span
+                  style={{
+                    fontSize: '13px',
+                    color: 'dodgerblue',
+                    float: 'right',
+                    lineHeight: '30px'
+                  }}
+                >
+                  {`(${parseTokenNumber(curToken).x}, ${parseTokenNumber(curToken).y})`}
+                </span>
               </span>
             </ModalHeader>
             {nftMetadata && (
@@ -453,10 +463,10 @@ export const PartedMars = ({
                   <ModalOverviewItem>
                     <ModalOverviewSubItem>
                       <ModalSolscanLink
-                        href={`https://solana.fm/address/${nftMetadata.mintAddress}/metadata?cluster=devnet-alpha`}
+                        href={`https://solana.fm/address/${nftMetadata.mintAddress}?cluster=devnet-alpha`}
                         target="_blank"
                       >
-                        {`solana.fm/address/${nftMetadata.mintAddress}/metadata?cluster=devnet-alpha`}
+                        {`solana.fm/address/${nftMetadata.mintAddress}?cluster=devnet-alpha`}
                       </ModalSolscanLink>
                     </ModalOverviewSubItem>
                   </ModalOverviewItem>
