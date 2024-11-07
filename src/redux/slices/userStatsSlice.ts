@@ -66,6 +66,14 @@ export const balanceStatsSlice = createSlice({
     resetMintedTokens: (state, action) => {
       state.allMintedTokens = action.payload;
     },
+    removeUserTokens: (state, action) => {
+      state.tokens = state.tokens.filter((token) => token != action.payload);
+    },
+    removeMintedTokens: (state, action) => {
+      state.allMintedTokens = state.allMintedTokens.filter(
+        (token) => token != action.payload
+      );
+    },
     resetUserBalance: (state) => {
       state.allMintedTokens = null;
       state.tokens = null;
@@ -105,6 +113,8 @@ export const {
   resetMintedTokens,
   setAddress,
   resetUserTokens,
+  removeUserTokens,
+  removeMintedTokens,
   setLandsStats,
   setLandsMissionsLimits,
   setAvatarsMissionsLimits

@@ -39,7 +39,12 @@ import { apiPosts } from '@root/api/apiPost';
 import { DetailMetadata, NftData } from '@features/global/types';
 import { useWallet } from '@solana/wallet-adapter-react';
 import { getNFTMetadata } from '@features/global/utils/metadata';
-import { setMintedTokens, setUserTokens } from '@redux/slices/userStatsSlice';
+import {
+  removeMintedTokens,
+  removeUserTokens,
+  setMintedTokens,
+  setUserTokens
+} from '@redux/slices/userStatsSlice';
 import 'react-responsive-modal/styles.css';
 import { Modal } from 'react-responsive-modal';
 import { FiX } from 'react-icons/fi';
@@ -329,11 +334,33 @@ export const PartedMars = ({
           largestAccounts.value[0].address
         );
 
-        const owner = (largestAccountInfo?.value?.data as ParsedAccountData)
-          .parsed.info.owner;
+        const owner = largestAccountInfo?.value?.data
+          ? (largestAccountInfo?.value?.data as ParsedAccountData).parsed.info
+              .owner
+          : null;
+        if (owner == null) {
+          toast.warning('This nft is burned');
+          apiPosts
+            .post('/nft/burn', { mintAddress: detailMetadata.mintAddress })
+            .then((res) => {
+              const burnedNft = res.data;
+              removeMintedTokens(burnedNft.position);
+              if (burnedNft.wallet == wallet.publicKey.toBase58()) {
+                removeUserTokens(burnedNft.position);
+              }
+            });
+        }
         console.log('🚀 ~ fetchData ~ owner:', owner);
         if (owner != detailMetadata.owner) {
           detailMetadata.owner = owner;
+          apiPosts
+            .post('/nft/metadata/update', {
+              owner,
+              mintAddress: detailMetadata.mintAddress
+            })
+            .then((res) => {
+              const updateData = res.data;
+            });
         }
         setNftMetadata(detailMetadata);
       } else {
