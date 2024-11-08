@@ -105,6 +105,8 @@ export const PartedMars = ({
     console.log('🚀 ~ mint ~ nftLink:', nftLink);
     if (nftLink == null) {
       toast.warn('Nft mint failed');
+      setIsMinting(false);
+      onCloseModal();
       return;
     }
     const nftData: NftData = {
@@ -124,6 +126,7 @@ export const PartedMars = ({
       dispatch(setMintedTokens([num]));
       dispatch(setUserTokens([num]));
       toast(`Nft mint successed`);
+      onCloseModal();
       console.log(`https://solana.fm/tx/${nftLink.txId}?cluster=devnet-alpha`);
       setIsMinting(false);
     }
@@ -230,7 +233,7 @@ export const PartedMars = ({
         const simpleFillSymbolBlue = new PolygonSymbol3D({
           symbolLayers: [
             new ExtrudeSymbol3DLayer({
-              size: 10000, // Height of extrusion (adjust as needed)
+              size: 30000, // Height of extrusion (adjust as needed)
               material: { color: [3, 70, 250] }, // Color of the parcel
               edges: {
                 size: 10,
@@ -427,7 +430,7 @@ export const PartedMars = ({
                   <ModalOverviewHeader>NFT Overview</ModalOverviewHeader>
                   <ModalOverviewImageWrapper>
                     <img
-                      src={nftMetadata.innerMetadata.image}
+                      src={nftMetadata.innerMetadata?.image}
                       alt="Logo"
                       style={{ width: '100%', borderRadius: '10px' }}
                     />
